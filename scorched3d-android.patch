@@ -1863557,7 +1863557,7 @@ index 6674d1c..e575d69 100644
  	const char* getName() { return name_.c_str(); }
  
 diff --git a/src/client/GLW/GLWTankViewer.cpp b/src/client/GLW/GLWTankViewer.cpp
-index c75b18e..bdd8570 100644
+index c75b18e..bc71b4b 100644
 --- a/src/client/GLW/GLWTankViewer.cpp
 +++ b/src/client/GLW/GLWTankViewer.cpp
 @@ -25,12 +25,16 @@
@@ -1863751,7 +1863751,7 @@ index c75b18e..bdd8570 100644
  				{
  					toolTip_.setText(
  						ToolTip::ToolTipInfo, 
-@@ -320,7 +400,7 @@ void GLWTankViewer::draw()
+@@ -320,13 +400,13 @@ void GLWTankViewer::draw()
  						LANG_STRING(models_[vectorPos].model->getTankModelID().getType()));	
  				}
  
@@ -1863760,6 +1863760,13 @@ index c75b18e..bdd8570 100644
  				glPushMatrix();
  					glTranslatef(posX, posY - 5.0f, 0.0f);
  					glLightfv(GL_LIGHT1, GL_POSITION, sunPosition);
+ 
+ 					glRotatef(-45.0f, 1.0f, 0.0f, 0.0f);
+-					if (currselected) glRotatef(rot_, 0.0f, 0.0f, 1.0f);
++					glRotatef(180.0f + (currselected ? rot_ : 0.0f), 0.0f, 0.0f, 1.0f);
+ 					glScalef(scale, scale, scale);
+ 
+ 					drawItem(vectorPos, currselected);
 @@ -338,16 +418,19 @@ void GLWTankViewer::draw()
  	if (selected_ >= 0 &&
  		selected_ < (int) models_.size())
@@ -1863776,8 +1863783,9 @@ index c75b18e..bdd8570 100644
  
 -			drawCaption(selected_);
  			glRotatef(-45.0f, 1.0f, 0.0f, 0.0f);
- 			glRotatef(rot_, 0.0f, 0.0f, 1.0f);
+-			glRotatef(rot_, 0.0f, 0.0f, 1.0f);
 -			glScalef(100.0f, 100.0f, 100.0f);
++			glRotatef(rot_ + 180.0f, 0.0f, 0.0f, 1.0f);
 +			float big = 100.0f * infoSize / TankInfo;
 +			glScalef(big, big, big);
  	
@@ -1882518,7 +1882526,7 @@ index 0000000..db3aa2e
 +#endif // __INCLUDE_MobileProfile_hpp_INCLUDE__
 diff --git a/src/client/touch/MobileProfileScreen.cpp b/src/client/touch/MobileProfileScreen.cpp
 new file mode 100644
-index 0000000..1b713e8
+index 0000000..b8abf9d
 --- /dev/null
 +++ b/src/client/touch/MobileProfileScreen.cpp
 @@ -0,0 +1,266 @@
@@ -1882631,7 +1882639,7 @@ index 0000000..1b713e8
 +	glTranslatef(x + w * 0.5f, y + h * 0.5f - scale * (top + bottom) * 0.5f, 0.0f);
 +	glLightfv(GL_LIGHT1, GL_POSITION, sunPosition);
 +	glRotatef(-55.0f, 1.0f, 0.0f, 0.0f);
-+	glRotatef(turn, 0.0f, 0.0f, 1.0f);
++	glRotatef(turn + 180.0f, 0.0f, 0.0f, 1.0f);
 +	glScalef(scale, scale, scale);
 +	glTranslatef(-middleX, -middleY, 0.0f);
 +	mesh->draw(0.0f, matrix, tankPos, 0.0f, 0.0f, kGunUp);
@@ -1896983,7 +1896991,7 @@ index f626567..b6b8f12 100644
  			false,
  			false
 diff --git a/src/common/common/DefinesScorched.hpp b/src/common/common/DefinesScorched.hpp
-index ba91420..dcdd9ac 100644
+index ba91420..b49c4e8 100644
 --- a/src/common/common/DefinesScorched.hpp
 +++ b/src/common/common/DefinesScorched.hpp
 @@ -35,6 +35,28 @@ namespace S3D
@@ -1897010,7 +1897018,7 @@ index ba91420..dcdd9ac 100644
 +	// (Plain characters and not a string like its neighbours: this file is
 +	// read into every one of the game's sources, and a string here is one
 +	// more thing for each of them to build as the game starts.)
-+	const char *const ScorchedPortVersion = "29";
++	const char *const ScorchedPortVersion = "30";
 +
  	#ifdef __DATE__
  	const std::string ScorchedBuildTime = __DATE__;

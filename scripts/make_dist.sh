@@ -6,8 +6,8 @@ set -euo pipefail
 PORT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${WORK:-$HOME/work}
 OUT=${1:?usage: make_dist.sh <outdir>}
-VERSION_NAME=${VERSION_NAME:-44.3-mobile.29}
-VERSION_CODE=${VERSION_CODE:-29}
+VERSION_NAME=${VERSION_NAME:-44.3-mobile.30}
+VERSION_CODE=${VERSION_CODE:-30}
 LIB=$WORK/build-android-arm64/game/libscorched3d.so
 if [ -n "${ANDROID_NDK:-}" ]; then
   SYSROOT_LIBS=${SYSROOT_LIBS:-$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/24}
@@ -40,7 +40,7 @@ git -C "$PORT/game" diff -M --binary HEAD -- . ':(exclude)data/lang/lang_undefin
   > "$PORT/scorched3d-android.patch"
 SRC="$STAGE/scorched3d-android-port"
 mkdir -p "$SRC/symbols"
-( cd "$PORT" && tar --exclude=./game --exclude='__pycache__' --exclude='./tests/tools/*.so' -cf - . ) | tar -xf - -C "$SRC"
+( cd "$PORT" && tar --exclude=./game --exclude=./signing --exclude=./.git --exclude='__pycache__' --exclude='./tests/tools/*.so' -cf - . ) | tar -xf - -C "$SRC"
 cp "$LIB" "$SRC/symbols/libscorched3d.so"
 ( cd "$STAGE" && rm -f "$OUT/scorched3d-android-port-src.zip" \
   && zip -qr -9 "$OUT/scorched3d-android-port-src.zip" scorched3d-android-port )

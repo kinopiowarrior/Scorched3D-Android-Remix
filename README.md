@@ -2,7 +2,7 @@
 
 An unofficial, native Android remix of Scorched3D 44.3. Aim your turret, set your power, and trade shots across destructible terrain. This edition brings nearby multiplayer, new round rules, and short single-player challenges together with maps, weapons, and tank models from six community modpacks.
 
-[Download the latest Android APK](../../releases/latest) · [Build instructions and version history](PORT-NOTES.md#building)
+[Download the latest Android APK](https://github.com/kinopiowarrior/Scorched3D-Android-Remix/releases/latest) · [Build instructions and version history](PORT-NOTES.md#building)
 
 ## How it plays
 
@@ -10,7 +10,7 @@ An unofficial, native Android remix of Scorched3D 44.3. Aim your turret, set you
 - **Standard** uses giant tanks and a hoop at the muzzle for aiming by eye. **Easy** uses smaller tanks and draws the shot trajectory. Optional round twists change the rules, including low gravity and meteor showers.
 - **Campaign** is an 18-stop tour with one-round challenges and up to three stars per stop. Target practice and custom matches against computer opponents are also available.
 - **79 maps and 250 playable tank models.** Tap a map to inspect the terrain or a tank to see its rotating model before confirming. All 250 models appear at every graphics detail level. In team games, Cannon belongs to Red and Tiger II to Blue.
-- **Android 7.0 or newer, ARM64.** Version 29 is a native C++ build with touch controls and OpenGL ES graphics.
+- **Android 7.0 or newer, ARM64.** Version 30 is a native C++ build with touch controls and OpenGL ES graphics.
 
 ## Original creators and community contributions
 

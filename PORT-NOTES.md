@@ -16,10 +16,14 @@ beside them (`game/data/globalmods/none/data/modlands/`; one folder up
 `mod-weapons.txt` and, for the Apocalypse mod, `apoc-weapons.txt`,
 `apoc-authors.txt`, `apoc-license.txt` and `apoc-readme-android.txt`).
 
-* `Scorched3D-44.3-mobile.29-arm64.apk` - the game, for 64-bit ARM phones and
+* `Scorched3D-44.3-mobile.30-arm64.apk` - the game, for 64-bit ARM phones and
   tablets (arm64-v8a) running Android 7.0 or newer.  It is a native app (C++,
   OpenGL ES through a NativeActivity): no WebView, no Java code.
 * this archive - everything needed to rebuild it.
+
+**Version 30**
+
+Tank thumbnails and enlarged previews turn 180 degrees from their previous angle.
 
 **Version 29**
 

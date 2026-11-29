@@ -1879116,10 +1879116,10 @@ index 0000000..5e76560
 +#endif // __INCLUDE_MobileHome_hpp_INCLUDE__
 diff --git a/src/client/touch/MobileLands.cpp b/src/client/touch/MobileLands.cpp
 new file mode 100644
-index 0000000..e422e08
+index 0000000..98f7795
 --- /dev/null
 +++ b/src/client/touch/MobileLands.cpp
-@@ -0,0 +1,454 @@
+@@ -0,0 +1,453 @@
 +////////////////////////////////////////////////////////////////////////////////
 +//    Scorched3D (c) 2000-2011 / Android port additions
 +//
@@ -1879415,7 +1879415,6 @@ index 0000000..e422e08
 +		std::stable_sort(ids[g].begin(), ids[g].end(), [&lands](int a, int b)
 +		{
 +			const MobileLands::Land &la = lands[size_t(a - 1)], &lb = lands[size_t(b - 1)];
-+			if (la.random != lb.random) return la.random;
 +			return sortKey(la.title) < sortKey(lb.title);
 +		});
 +		groups_[g].clear();
@@ -1882150,10 +1882149,10 @@ index 0000000..fb39898
 +#endif // __INCLUDE_MobileNetDialog_hpp_INCLUDE__
 diff --git a/src/client/touch/MobileProfile.cpp b/src/client/touch/MobileProfile.cpp
 new file mode 100644
-index 0000000..e2a38b9
+index 0000000..9d2401f
 --- /dev/null
 +++ b/src/client/touch/MobileProfile.cpp
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,226 @@
 +////////////////////////////////////////////////////////////////////////////////
 +//    Scorched3D (c) 2000-2011 / Android port additions
 +//
@@ -1882345,37 +1882344,6 @@ index 0000000..e2a38b9
 +// ---------------------------------------------------------------------------
 +// tanks
 +
-+namespace
-+{
-+	// plain tanks first, the fancy ones last
-+	int tankWeight(TankModel *model)
-+	{
-+		// (the plainest of all)
-+		static const char *starters[] = { "Tank 2", "M1A1", "T-55 (Europe)", "Panzer III",
-+			"Howitzer", "Hawk", "Mark 1", "Paladin" };
-+		for (size_t i = 0; i < sizeof(starters) / sizeof(starters[0]); i++)
-+			if (0 == strcmp(model->getName(), starters[i])) return -1;
-+		if (model->isOfCatagory("Pro")) return 6;
-+		if (model->isOfCatagory("Future")) return 5;
-+		if (model->isOfCatagory("Helicopters")) return 4;
-+		if (model->isOfCatagory("High Def")) return 3;
-+		if (model->isOfCatagory("Tank") || model->isOfCatagory("Artillery") ||
-+			model->isOfCatagory("Missile")) return 0;
-+		return 2;
-+	}
-+
-+	struct Weighted
-+	{
-+		int weight;
-+		std::string name;
-+		bool operator<(const Weighted &other) const
-+		{
-+			if (weight != other.weight) return weight < other.weight;
-+			return name < other.name;
-+		}
-+	};
-+}
-+
 +void MobileProfile::tanksChanged()
 +{
 +	tankListValid = false;
@@ -1882388,18 +1882356,17 @@ index 0000000..e2a38b9
 +	tankList.clear();
 +	tankListValid = true;
 +
-+	std::vector<Weighted> usable;
 +	for (size_t i = 0; i < models.size(); i++)
 +	{
 +		TankModel *model = models[i];
 +		if (strcmp(model->getName(), "Random") == 0) continue;
 +		if (!model->isOfAi(false)) continue;            // computer players only
 +		if (model->isOfCatagory("TestCat")) continue;
-+		Weighted w = { tankWeight(model), model->getName() };
-+		usable.push_back(w);
++		tankList.push_back(model->getName());
 +	}
-+	std::sort(usable.begin(), usable.end());
-+	for (size_t i = 0; i < usable.size(); i++) tankList.push_back(usable[i].name);
++	std::stable_sort(tankList.begin(), tankList.end(), [](const std::string &a, const std::string &b) {
++		return stricmp(a.c_str(), b.c_str()) < 0;
++	});
 +	return tankList;
 +}
 +
@@ -1901229,6 +1901196,19 @@ index f140678..0c71abc 100644
  };  // namespace TankLib
  
  #endif  // __INCLUDE_TankLib_hpp_INCLUDE__
+diff --git a/src/common/tank/TankModel.cpp b/src/common/tank/TankModel.cpp
+index 37559e2..c739820 100644
+--- a/src/common/tank/TankModel.cpp
++++ b/src/common/tank/TankModel.cpp
+@@ -114,7 +114,7 @@ bool TankModel::loadImage(XMLNode *node, const char *nodeName,
+ 
+ bool TankModel::lessThan(TankModel *other)
+ {
+-	return (strcmp(getName(), other->getName()) < 0);
++	return stricmp(getName(), other->getName()) < 0;
+ }
+ 
+ bool TankModel::isOfCatagory(const char *catagory)
 diff --git a/src/common/tank/TankModel.hpp b/src/common/tank/TankModel.hpp
 index d323213..51ac976 100644
 --- a/src/common/tank/TankModel.hpp

@@ -22,6 +22,7 @@ beside them (`game/data/globalmods/none/data/modlands/`; one folder up
 * this archive - everything needed to rebuild it.
 
 **Version 30**
+- Tank models are sorted A–Z. Maps are sorted A–Z in each player-count section, including maps with randomized terrain.
 
 Tank thumbnails and enlarged previews turn 180 degrees from their previous angle.
 

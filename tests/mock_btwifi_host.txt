@@ -1,0 +1,26 @@
+# "Bluetooth + Wi-Fi Direct", the host (S3D_TEST_BT=1 S3D_TEST_BT_ADDRESS=AA:00:00:00:00:01 S3D_TEST_P2P=1
+# S3D_TEST_TUNNEL_IPS=192.168.49.1 S3D_TEST_TUNNEL_DROP=20000 S3D_TEST_TUNNEL_RETRY=8000):
+# Play with Friends, Connect over: Bluetooth + Wi-Fi Direct, Start hosting.  The other phone
+# (mock_btwifi_join.txt) comes by Bluetooth; this phone's Wi-Fi Direct group is made, its name and passphrase go
+# over Bluetooth, the other phone joins the group and the game's connection moves onto Wi-Fi - then the test
+# takes the Wi-Fi way away (S3D_TEST_TUNNEL_DROP: twenty seconds after it came up, every time) and the game
+# goes on over Bluetooth until Wi-Fi is back.  tests/tools/mocknet15.sh checks the two logs for all of that.
+60 shot menu
++1000 waita Play with Friends
++300 tapa Play with Friends
++2000 waita Start hosting
++1000 tapa toggle:Bluetooth + Wi-Fi Direct
++2000 shot host_page
++500 tapa Start hosting
++3000 waita Leave
++3000 shot host_wait
+# (the other phone joins: both are in the shop before the first round, then in the game)
++40000 waita BuyFirst
++3000 shot host_shop
++500 tapa Play
++5000 waita MENU
++3000 shot host_round1
++25000 shot host_game
++30000 shot host_game2
++30000 shot host_game3
++1000 destroy

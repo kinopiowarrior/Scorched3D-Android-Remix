@@ -1,0 +1,48 @@
+# Settings: the "Play" page (three kinds of graphics, how to aim, the small map), then a game with the choices made
+60 waita Settings
++5 tapa Settings
++30 shot settings_play
++5 tapa Battery
++30 shot settings_battery
++5 tapa Quality
++40 shot settings_quality
++5 tapa Balanced
++20 tapa Aim pad
+# (with the "Aim mark" row of version 20 the small map's row is under the edge of a phone on its side: rolled up)
++20 seeka 0 -120 12 toggle:Follow shots | toggle:Small map
++10 tapa toggle:Small map
++20 shot settings_changed
++5 draga 0 -400 20 toggle:Small map
++30 shot settings_scrolled
++5 tapa toggle:All settings
++30 shot settings_all
++5 tapa tab:Display
++30 shot settings_display
++5 tapa tab:Play
++10 seeka 0 -120 12 toggle:Follow shots | toggle:Small map
++10 draga 0 -400 20 toggle:Small map
++30 tapa toggle:All settings
++30 shot settings_simple_again
++5 tapa Done
++10 waita Play
++5 tapa Play
++10 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++40 shot game_pad
++5 draga 120 0 20 AimPad
++20 draga 0 80 20 AimPad
++30 shot game_pad_aimed
++5 tapa MENU
++10 tapa Settings
++30 shot settings_in_game
++5 tapa Swipe the view
++10 seeka 0 -120 12 toggle:Follow shots | toggle:Small map
++10 tapa toggle:Small map
++10 tapa Done
++30 shot game_swipe
++10 quit

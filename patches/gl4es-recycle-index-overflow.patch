@@ -1,0 +1,18 @@
+diff --git a/src/gl/listrl.c b/src/gl/listrl.c
+index cda392e..1a03e65 100644
+--- a/src/gl/listrl.c
++++ b/src/gl/listrl.c
+@@ -519,7 +519,13 @@ void rlTexEnviv(renderlist_t *list, GLenum target, GLenum pname, const GLint * p
+ #undef realloc_sublist
+ 
+ renderlist_t* NewDrawStage(renderlist_t* l, GLenum m) {
++    /* Lists are drawn with GLushort indices: stop appending glBegin/glEnd
++       blocks to a list before it can grow past 65536 vertices, otherwise the
++       indices wrap around and connect unrelated vertices (huge stray
++       triangles, very slow frames).  Same idea as the 60000 limit in
++       islistscompatible_renderlist(). */
+     if(globals4es.mergelist && !glstate->polygon_mode
++        && l->len < 32768
+         && ((isempty_renderlist(l) && l->prev && l->prev->open && l->prev->mode==m && l->prev->mode_init==m)
+             || (l->stage==STAGE_POSTDRAW && l->open))
+         && ((l->mode_dimension==rendermode_dimensions(m) && l->mode_dimension>0)))

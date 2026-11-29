@@ -1,0 +1,27 @@
+# The phone's menu and its screens (no game is started): the small panel of buttons and the game's name
+# burning over the island; the player's page - every tank there to choose; the set-up of a game; the
+# Settings and, from there, the credits (the game this is a port of, its licence, its music).
+60 waita Play
++40 shot home
++15 shot home_later
++5 tapa Profile
++5 waita Your name
++60 shot profile
++5 tapa Done
++10 tapa Play
++10 waita Start game
++10 shot play
++5 tapa Back
++10 tapa Settings
++20 tapa Credits
++5 waita CreditsOpen
++20 shot credits
++5 draga 0 300 15 CreditsOpen
++20 shot credits_more
++5 tapa Close
++10 gonea CreditsOpen
++5 tapa Done
++10 key 27
++10 shot quit
++5 tapa Stay
++10 quit

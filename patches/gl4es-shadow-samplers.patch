@@ -1,0 +1,164 @@
+GL_ARB_shadow on GL_EXT_shadow_samplers: depth compare texture parameters,
+sampler2DShadow / shadow2D() / shadow2DProj() in shaders (Scorched3D shadow maps).
+
+--- a/src/glx/hardext.h
++++ b/src/glx/hardext.h
+@@ -31,6 +31,7 @@
+     int multidraw;      // GL_EXT_multi_draw_arrays
+     int bgra8888;       // GL_EXT_texture_format_BGRA8888
+     int depthtex;       // GL_OES_depth_texture
++    int shadowsamplers; // GL_EXT_shadow_samplers (depth compare in GLSL ES 1.00)
+     int stenciltex;     // GL_OES_texture_stencil8
+     int cubemap;        // GL_OES_texture_cube_map
+     int drawtex;        // GL_OES_draw_texture
+--- a/src/glx/hardext.c
++++ b/src/glx/hardext.c
+@@ -383,6 +383,8 @@
+     if(!globals4es.nodepthtex) {
+         S("GL_OES_depth_texture ", depthtex, 1);
+         S("GL_OES_texture_stencil8 ", stenciltex, 1);
++        if(hardext.depthtex && hardext.esversion>1)
++            S("GL_EXT_shadow_samplers ", shadowsamplers, 1);
+     }
+     S("GL_OES_draw_texture ", drawtex, 1);
+     S("GL_EXT_texture_rg ", rgtex, 1);
+--- a/src/gl/getter.c
++++ b/src/gl/getter.c
+@@ -196,6 +196,11 @@
+             strcat(extensions, "GL_EXT_depth_texture ");
+             strcat(extensions, "GL_ARB_depth_texture ");
+         }
++        if(hardext.shadowsamplers) {
++            // depth compare: texture parameters and sampler2DShadow/shadow2D*()
++            // in shaders, on top of GL_EXT_shadow_samplers
++            strcat(extensions, "GL_ARB_shadow ");
++        }
+         if(hardext.esversion>1) {
+             strcat(extensions, "GL_EXT_fog_coord ");
+             strcat(extensions, "GL_EXT_separate_specular_color ");
+--- a/src/gl/shaderconv.c
++++ b/src/gl/shaderconv.c
+@@ -377,6 +377,44 @@
+ " return mod(f, float(a));\n"
+ "}\n";
+ 
++// GL_ARB_shadow on GL_EXT_shadow_samplers: GLSL ES has shadow2DEXT() and
++// shadow2DProjEXT() returning a float where desktop GLSL's shadow2D() and
++// shadow2DProj() return a vec4 (the depth texture mode is not on GLES either:
++// luminance, intensity and alpha all read the same in the usual .r / .x / .a)
++static const char* shadowSamplerAlt =
++"vec4 _gl4es_shadow2D(lowp sampler2DShadow s, vec3 c) {\n"
++" return vec4(shadow2DEXT(s, c));\n"
++"}\n"
++"vec4 _gl4es_shadow2DProj(lowp sampler2DShadow s, vec4 c) {\n"
++" return vec4(shadow2DProjEXT(s, c));\n"
++"}\n";
++
++// GLSL ES has no default precision for sampler2DShadow, and some compilers
++// refuse a "precision lowp sampler2DShadow;" statement: qualify every
++// declaration that has no precision of its own
++static char* qualify_shadow_samplers(char* Tmp, int* tmpsize) {
++    const char* S = "sampler2DShadow";
++    const int lS = strlen(S);
++    char* p = Tmp;
++    while((p = strstr(p, S))) {
++        if(strchr(AllSeparators, p[lS])!=NULL && (p==Tmp || strchr(AllSeparators, p[-1])!=NULL)) {
++            char* q = p;
++            while(q>Tmp && (q[-1]==' ' || q[-1]=='\t')) --q;
++            char* w = q;
++            while(w>Tmp && ((w[-1]>='a' && w[-1]<='z') || (w[-1]>='A' && w[-1]<='Z') || (w[-1]>='0' && w[-1]<='9') || w[-1]=='_')) --w;
++            int qualified = (q-w==4 && !strncmp(w, "lowp", 4)) || (q-w==7 && !strncmp(w, "mediump", 7))
++                         || (q-w==5 && !strncmp(w, "highp", 5));
++            if(!qualified) {
++                int off = p - Tmp;
++                Tmp = gl4es_inplace_insert(p, "lowp ", Tmp, tmpsize);
++                p = Tmp + off + 5;
++            }
++        }
++        p += lS;
++    }
++    return Tmp;
++}
++
+ static const char* texture2DLodAlt =
+ "vec4 _gl4es_texture2DLod(sampler2D sampler, vec2 coord, float lod) {\n"
+ " return texture2D(sampler, coord);\n"
+@@ -604,6 +642,15 @@
+       const char* GLESUseShaderLod = "#extension GL_EXT_shader_texture_lod : enable\n";
+       Tmp = gl4es_inplace_insert(gl4es_getline(Tmp, 1), GLESUseShaderLod, Tmp, &tmpsize);
+   }
++  if(hardext.shadowsamplers && gl4es_find_string(Tmp, "sampler2DShadow")) {
++      const char* GLESUseShadowSamplers = "#extension GL_EXT_shadow_samplers : enable\n";
++      Tmp = gl4es_inplace_insert(gl4es_getline(Tmp, 1), GLESUseShadowSamplers, Tmp, &tmpsize);
++      headline++;
++      Tmp = gl4es_inplace_replace(Tmp, &tmpsize, "shadow2DProj", "_gl4es_shadow2DProj");
++      Tmp = gl4es_inplace_replace(Tmp, &tmpsize, "shadow2D", "_gl4es_shadow2D");
++      Tmp = qualify_shadow_samplers(Tmp, &tmpsize);
++      Tmp = gl4es_inplace_insert(gl4es_getline(Tmp, headline), shadowSamplerAlt, Tmp, &tmpsize);
++  }
+   if(!isVertex && (gl4es_find_string(Tmp, "texture2DLod"))) {
+       if(hardext.shaderlod) {
+         Tmp = gl4es_inplace_replace(Tmp, &tmpsize, "texture2DLod", "texture2DLodEXT");
+--- a/src/gl/texture_params.c
++++ b/src/gl/texture_params.c
+@@ -25,6 +25,9 @@
+ #define DBG(a)
+ #endif
+ 
++#ifndef GL_DEPTH_TEXTURE_MODE
++#define GL_DEPTH_TEXTURE_MODE                                   0x884B
++#endif
+ #ifndef GL_TEXTURE_STREAM_IMG  
+ #define GL_TEXTURE_STREAM_IMG                                   0x8C0D     
+ #endif
+@@ -311,6 +314,8 @@
+                 return;            // not on GLES
+             case GL_TEXTURE_LOD_BIAS:
+                 return;            // not on GLES
++            case GL_DEPTH_TEXTURE_MODE:
++                return;            // not on GLES (shadow2D*() results are expanded in the shader)
+             case GL_GENERATE_MIPMAP:
+                 if(globals4es.automipmap==3)
+                     return; // no mipmap, so no need to generate any
+@@ -839,6 +844,41 @@
+         gles_glTexParameteri(target, GL_TEXTURE_WRAP_T, param);
+         tex->actual.wrap_t=param;
+     }
++    if(hardext.shadowsamplers) {
++        // GL_ARB_shadow on GL_EXT_shadow_samplers (same enums)
++        param = (sampler->compare==GL_COMPARE_REF_TO_TEXTURE)?GL_COMPARE_REF_TO_TEXTURE:GL_NONE;
++        if(tex->actual.compare!=param) {
++            if(wantedTMU==-1) {
++                realize_textures(0);
++                gltexture_t *bound = glstate->texture.bound[TMU][ENABLED_TEX2D];
++                oldtex = bound->glname;
++                if (oldtex!=tex->glname) gles_glBindTexture(GL_TEXTURE_2D, tex->glname);
++                wantedTMU=-2;
++            }
++            if(glstate->gleshard->active!=TMU) {
++                glstate->gleshard->active = TMU;
++                gles_glActiveTexture(GL_TEXTURE0+TMU);
++            }
++            gles_glTexParameteri(target, GL_TEXTURE_COMPARE_MODE, param);
++            tex->actual.compare=param;
++        }
++        param = sampler->func?sampler->func:GL_LEQUAL;
++        if(tex->actual.func!=param && (param!=GL_LEQUAL || tex->actual.func)) {
++            if(wantedTMU==-1) {
++                realize_textures(0);
++                gltexture_t *bound = glstate->texture.bound[TMU][ENABLED_TEX2D];
++                oldtex = bound->glname;
++                if (oldtex!=tex->glname) gles_glBindTexture(GL_TEXTURE_2D, tex->glname);
++                wantedTMU=-2;
++            }
++            if(glstate->gleshard->active!=TMU) {
++                glstate->gleshard->active = TMU;
++                gles_glActiveTexture(GL_TEXTURE0+TMU);
++            }
++            gles_glTexParameteri(target, GL_TEXTURE_COMPARE_FUNC, param);
++            tex->actual.func=param;
++        }
++    }
+     if(wantedTMU==-2) {
+         if (oldtex!=tex->glname) gles_glBindTexture(GL_TEXTURE_2D, oldtex);
+     }

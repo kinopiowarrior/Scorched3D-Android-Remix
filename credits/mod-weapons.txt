@@ -1,0 +1,148 @@
+Six weapons after three old Scorched3D mods
+===========================================
+
+Since version 23 of Scorched3D for Android the shop sells six weapons that
+come from three mods made for Scorched3D 40.x and 41.  (Version 23 had two
+games, the classic one and the Apocalypse mod's, and both sold them; since
+version 24 there is the one game.)
+
+    Roller MIRV, Roller Pit, Angry Mole, Inferno Cage
+        after ShockMod v4, Copyright 2004 Michael Carwile ("ShockWave"), with
+        help from Bobirov and the authors named in the mod's authors.txt.
+        Creative Commons Attribution-ShareAlike 2.0
+        (data/modlands/shockmod/license.txt and authors.txt).
+
+    Infiltrator
+        after Scavenger Hunt, (c) 2006 Paul Vint ("cbx550f").
+        GNU General Public License (data/modlands/scavenger/COPYING).
+
+    RPG
+        after Operation: Scorched v0.2.  GNU General Public License
+        (data/modlands/opscorch/license.txt).  The mod's files name no
+        author.
+
+They are three of the four mods that thirty-nine of the game's lands come
+from (data/modlands/README.txt).  The six are the ones of those mods' shops
+that do something nothing in this game's did.
+
+What each does is the mod's idea, and each keeps the mod's name.  How it is
+built was written anew for this game (tools/add_v23_items.py of the port's
+source writes it into accessories.xml, marked there with a comment): the mods' own files are for an older engine, for tanks of 100
+life and for other money.  The six are made of this engine's parts and for
+this game's rules - tanks of 150 life, damage by the size of a blast, a
+shot that never takes a whole tank at once.  Because they follow the mods'
+work they are passed on here as the mods' terms ask for work made after
+theirs: with the authors named, and under the same licence as the mod each
+comes from.
+
+
+What is the mod's and what was changed
+--------------------------------------
+
+Roller MIRV (ShockMod)
+    The mod's: splits at the top of its flight into five warheads in a
+    line, three rollers from each (rollers that live 8 seconds, blasts of
+    6).
+    Here: the same five and three; the rollers live 4 to 6 seconds and
+    their blasts are of 5.
+    The mod's bigger one, Roller Army (twelve warheads, two heavy rollers
+    each), was left out.
+
+Roller Pit (ShockMod)
+    The mod's: a pit of 20 that hurts nobody, and six times three rollers
+    (blasts of 10) dropped into it.
+    Here: a pit of 16 that hurts nobody; six pieces thrown up out of it
+    come down as three rollers each, eighteen in all, that live 3 to 4
+    seconds and end in blasts of 7.
+
+Angry Mole (ShockMod)
+    The mod's: a mound of 10 and a hole of 7.8 where it lands and again 10
+    further on, twice, then a ball of dirt and a hole of 9 - about three
+    falls for a tank it lands on.
+    Here: it stays under the tank it landed on.  Three times, three
+    seconds apart, a mound of 6 heaves the land up - the tank is set on
+    top of it (by WeaponReseat, the part this port's Pillar is made
+    with) - and a moment later a hole of 6 takes the mound away again:
+    three drops of about 6, each one a parachute or a fall.  Neither the
+    mounds nor the holes hurt.  The mole works from the ground straight
+    under where its shell went off - also when that was on a shield, over
+    the tank: a shield does not keep it out.
+    (The mod's way - digging on - loses its last fall on low land, where
+    this engine does not dig below the lowest land.)
+
+Inferno Cage (ShockMod)
+    The mod's: fire where it lands (8 seconds), one big roller that lives
+    5 seconds and ends in a blast of 14 and six fire bombs thrown at the
+    tanks within 40.
+    Here: fire where it lands (4 seconds), one roller - a cage with fire
+    in it - that lives 5 seconds and ends in a blast of 12 and six fire
+    bombs thrown at the tanks within 40, each a blast of 4 and 3 seconds
+    of fire.
+
+Infiltrator (Scavenger Hunt)
+    The mod's: not sold - an event of its lands.  A soldier where the
+    shell lands fires six bursts of a machine gun, 1.25 seconds apart,
+    level, each in one of twelve directions picked at random.
+    Here: sold.  The figure stands where the shell lands and fires six
+    bursts of three bullets, 1.2 seconds apart, at the nearest tank within
+    80 that is not its owner's nor of the owner's team; with nobody in
+    reach it fires where it faces.  A bullet is a blast of 2 that digs
+    nothing.  The part that does it is new: WeaponSentry
+    (src/common/weapons/WeaponPhone.hpp, src/common/actions/
+    PhoneActions.hpp).
+    The figure is the mod's own model, with another face: see below.
+
+RPG (Operation: Scorched)
+    The mod's: a rocket that leaves at one speed whatever the power, with
+    a motor that burns 2.5 seconds; it goes off after 5 seconds if it has
+    met nothing: a blast of 16 that digs nothing, a crater of 6 and ten
+    pieces of shrapnel.
+    Here: the same speed and motor, but it goes off after 1.6 seconds:
+    it reaches about 160 and no further (with the mod's five seconds it
+    would cross a whole land of this game).  A blast of 8 that digs, and
+    six pieces, each a blast of 4 that digs nothing.
+    The aim help knows its flight (a hoop by the gun; the spotter says
+    "Power does not count here").
+
+
+Files
+-----
+
+Made for these six by tools/make_v23_assets.py of the port's source - none
+of them is a file of the mods:
+
+    data/accessories/phone/rpg/         the rocket's model and its picture
+    data/accessories/phone/cage/        the cage's model and its pictures
+    data/accessories/phone/mole/        the mole's model and its picture
+    data/textures/wicons/rpg.bmp, rmirv.bmp, rpit.bmp, mole.bmp,
+        inferno.bmp, infil.bmp          the shop's pictures of the six
+    data/wav/misc/burst.wav             three shots in a row
+
+From Scavenger Hunt (GNU General Public License):
+
+    data/accessories/phone/infiltrator/infiltrator.txt
+    data/accessories/phone/infiltrator/guns.bmp
+    data/accessories/phone/infiltrator/infiltrator.bmp
+
+The model and guns.bmp are the mod's files as they were.  infiltrator.bmp
+had a photograph of a real person's face where the figure's head is; a
+drawn face - nobody's - is painted over it, as over the faces of the mods'
+other figures (data/modlands/README.txt).  The rest of the picture is the
+mod's.  README.txt beside the three says the same.
+
+Everything else the six use - the rollers' model, the fire, the sounds of
+the blasts - is the game's own.
+
+All of this is in the game's data (globalmods/none); the six entries
+themselves are in its data/accessories.xml.  What they cost:
+
+                    arms level   price
+    RPG             7            $9000 for 3
+    Roller MIRV     5            $12000 for 2
+    Roller Pit      4            $14000 for 2
+    Angry Mole      7            $5000 for 2
+    Inferno Cage    3            $24000 for 1
+    Infiltrator     5            $12000 for 1
+
+(The Apocalypse mod's game, while there was one, had prices of its own for
+them.)

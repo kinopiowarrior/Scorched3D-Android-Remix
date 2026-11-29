@@ -1,0 +1,42 @@
+# Two phones on a land that came from a mod (Scorched3D for Android 19).  As headless_friends_land_host.txt, but
+# the host chooses Airfield - Scavenger Hunt's, with its hangars, parked aircraft, fences and vehicles - and a
+# match of one round, with two computer players; the phone that joins (headless_friends_land_join.txt) is told
+# nothing but the game's options.  Both fire at what is nearest.  What stands on the land is set down the same
+# on both phones and goes down the same: the logs' blasts are the same line for line.
+# The host's log has "Landscape: Airfield"; the first scores are the last ("Final scores").
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Land
++20 waita land:any
++10 shot h_picker
++5 seeka 0 -300 12 LandList | land:Airfield
++5 tapa land:Airfield
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start hosting
++5 tapa Rounds:1
++10 shot h_page
++20 tapa Start hosting
++10 waita BuyFirst
++20 tapa Play
++10 waita TurnHere
++5 shot h_turn
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestAim 8
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++30 option TestKillAll 1
++5 waita Play again
++20 shot h_results
++120 quit

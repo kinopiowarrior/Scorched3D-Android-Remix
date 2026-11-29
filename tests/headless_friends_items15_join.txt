@@ -1,0 +1,51 @@
+# Play with Friends with version 15's things, the other phone (see headless_friends_items15_host.txt): joins,
+# buys and fires a Thunder Cloud, Fireworks, a Snowball, a Pillar and a Bounty, one a turn, in the turns in
+# which the host fires its five.
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++20 shot j_shop
++5 tapa buy:Snowball
++5 tapa buy:Fireworks
++5 draga 0 -330 12 buy:Tornado
++20 tapa buy:Thunder Cloud
++5 tapa buy:Bounty
++5 tapa buy:Pillar
++10 shot j_bought
++10 tapa Play
++10 waita TurnHere
++10 option TestWeapon Thunder Cloud
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Fireworks
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Snowball
++5 option TestAim 12
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Pillar
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Bounty
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot j_after
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++5 waita ResultsMenu
++20 shot j_results
++60 quit

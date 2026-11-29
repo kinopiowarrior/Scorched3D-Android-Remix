@@ -1,0 +1,32 @@
+# portrait, second start: the player's name typed in the profile with the
+# on-screen keyboard (the helper DEX's text view and input connection), the
+# keyboard going away with Done and with a tap elsewhere
+100 shot menu
++500 waita Profile
++300 tapa Profile
++3000 waita Your name
++1500 shot profile
++300 tapa Your name
++600 expect_keyboard 1
++0 ime_delete 8
++300 ime_compose Bo
++100 ime_compose Bob
++100 ime_commit Bobby
++100 ime_key 29
++100 ime_key 67
++100 ime_compose zz
++100 ime_compose z
++100 ime_finish
++100 ime_done
++300 expect_keyboard 0
++0 shot typed
++300 tapa Your name
++600 expect_keyboard 1
++0 tap 400 150
++600 expect_keyboard 0
++300 shot after
++300 expect_keyboard 0
++300 tapa Done
++1500 waita Play with Friends
++1000 shot menu_named
++800 expect_keyboard 0

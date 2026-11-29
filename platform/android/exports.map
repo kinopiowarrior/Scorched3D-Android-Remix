@@ -1,0 +1,7 @@
+/* Only the NativeActivity entry point is exported from libscorched3d.so */
+{
+  global:
+    ANativeActivity_onCreate;
+  local:
+    *;
+};

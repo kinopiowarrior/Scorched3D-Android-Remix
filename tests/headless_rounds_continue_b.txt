@@ -1,0 +1,23 @@
+# ... part two (same home directory as headless_rounds_continue_a.txt): "Continue" takes the game up in its second
+# round of three, on the Castle; rounds two and three are played, each on the Castle, and the third is the last.
+# The log: "Landscape: Castle" twice; "rules of this round: ... land \"Castle\" ... rounds 3".
+60 waita Continue
++30 shot home_continue
++5 tapa Continue
++10 waita Play
++30 shot continued_shop
++5 tapa Play
++30 waita FIRE
++30 shot continued_round2
++10 option TestKillAll 1
++5 waita Next round
++20 shot scores_2
++5 tapa Next round
++10 waita Play
++10 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++5 gonea Next round
++30 shot over
++10 quit

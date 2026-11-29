@@ -1,0 +1,40 @@
+# The camera with two fingers (nothing needs them any more - ZOOM - / + and the eye do it all, see
+# headless_views.txt - but they still work): in the aiming view they zoom and tilt; the eye changes to
+# the look around (one finger turns it, two zoom and tilt it), then to the free view (one finger slides it over
+# the land, two that move sideways together turn it) and back
+60 waita Play
++5 tapa Play
++10 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++40 shot c0_aim
++5 pinch 800 300 200 420 20
++40 shot c1_aim_zoomed_in
++5 pinch 800 300 420 120 20
++40 shot c2_aim_zoomed_out
++5 drag2 700 250 900 250 0 160 20
++40 shot c3_aim_tilted
++5 tapa VIEW
++60 shot c4_look
++5 drag 1 800 300 500 340 20
++40 shot c5_look_turned
++5 pinch 800 300 200 420 20
++40 shot c6_look_zoomed
++5 drag2 700 250 900 250 150 60 20
++40 shot c7_look_tilted
++5 tapa VIEW
++30 shot c7b_free
++5 drag 1 800 300 500 340 20
++40 shot c7c_free_slid
++5 drag2 700 250 900 250 150 0 20
++40 shot c7d_free_turned
++5 tapa VIEW
++60 shot c8_aim_again
++5 tapa FIRE
++5 gonea FIRE
++40 shot c9_flight
++10 quit

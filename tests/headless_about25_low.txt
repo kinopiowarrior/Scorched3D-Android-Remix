@@ -1,0 +1,30 @@
+# The small print of "Mode" and "Twists" (Scorched3D for Android 25, see headless_about25.txt) on a screen too low
+# for the two pages: a phone on its side with "Size of everything" at its largest (run at 1334x600 on a home whose
+# display.xml has UIScale 130 - 461 units of height).  The Play screen's rows and the host's roll there, as they
+# did before, and what is under the fold has to be brought up before it is tapped: a row out of view is not
+# there to tap.  Pictures of each page as it opens and rolled to its end; the twists switched off and on again on
+# the Play screen once their row is in view.  No game is started.  tests/tools/about25.py lines <log> wide nogame
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 waita About:Mode
++10 shot play_top
++5 draga 0 -300 20 Mode:Standard
++25 shot play_end
++5 waita About:Twists
++5 tapa Off
++10 shot play_off
++5 tapa On
++10 shot play_on
++5 tapa Back
++10 waita Play with Friends
++5 tapa Play with Friends
++30 waita Start hosting
++5 waita About:Twists
++5 waita About:Mode
++10 shot host_top
++5 draga 0 -500 20 Mode:Standard
++25 shot host_end
++5 tapa Close
++10 waita Play
++10 quit

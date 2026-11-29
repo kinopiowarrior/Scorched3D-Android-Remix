@@ -1,0 +1,31 @@
+# A game of three rounds on a chosen land, left in its second round (Scorched3D for Android 18), part one: the
+# automatic save has to remember both.  Classic, Castle, three rounds, three computer players; round one is
+# ended ("option TestKillAll 1"), round two begun; then the app goes to the background and away.
+# Part two with the same home directory: headless_rounds_continue_b.txt.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Land
++20 waita land:any
++5 seeka 0 -300 12 LandList | land:Castle
++5 tapa land:Castle
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start game
++5 tapa Rounds:3
++5 tapa 3
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++5 waita Next round
++10 tapa Next round
++10 waita Play
++10 tapa Play
++30 waita FIRE
++30 pause
++30 shot before_quit
++10 quit

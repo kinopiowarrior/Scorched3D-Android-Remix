@@ -1,0 +1,8 @@
+# The reporter: the game's thread hangs for ten seconds while on screen.  The watchdog notes that no frame came and
+# where the thread was (it asks with a signal); the game goes on afterwards as if nothing had been.
++2500 waita Play
++9000 hang 10000
++13000 waita Play
++300 tapa Play
++800 waita Start game
++300 destroy

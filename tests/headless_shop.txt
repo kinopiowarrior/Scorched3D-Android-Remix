@@ -1,0 +1,68 @@
+# The shop: open before every round, the first included, and what it sells is drawn anew every round - for
+# every tank a selection of its own (three small weapons, two middling, two big - now and then a monster -
+# three tools, four of the defences and the gear).  Nobody is handed anything: the weapon list of the first turn has the small weapon
+# that never runs out, the Riot Bomb to dig with, and what was bought.  The log has what each shop had ("MobileShop:
+# player ...'s shop (round 1): ..." for this phone's player, "TankAI - Fred's shop (round 1): ..." for the
+# computer players) and what the computer players took from theirs ("TankAI - Fred buys: ...").  A thing the
+# player's shop does not have cannot be bought behind its back: the test asks the game for a Death's Head and a
+# Nuke, and the game's side refuses what the shop has not ("... which its shop does not sell this round:
+# refused").  Run with S3D_TEST_SHOP=<number> for the shops of that number.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa 3
++5 tapa Hard
++5 tapa Off
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++20 shot shop1
++5 tapa BuyFirst
++10 draga 0 -500 20 BuyFirst
++20 shot shop1_more
++5 draga 0 -500 20 Play
++20 shot shop1_end
++5 option TestBuy Death's Head
++5 option TestBuy Nuke
++5 option TestBuy Shield
++10 tapa Sell
++20 shot shop1_sell
++5 tapa SellFirst
++20 shot shop1_sold
++5 tapa Buy
++10 tapa BuyFirst
++10 tapa Play
++30 waita FIRE
++30 shot turn1
++5 tapa Weapon
++20 shot weapons1
++5 trya Close
++10 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++30 waita TurnOrScore
++10 option TestKillAll 1
++5 waita Next round
++10 tapa Next round
++10 waita BuyFirst
++20 shot shop2
++5 tapa Sell
++20 shot shop2_sell
++5 tapa Buy
++10 tapa Play
++30 waita FIRE
++30 shot turn2
++5 tapa Weapon
++20 shot weapons2
++5 trya Close
++10 option TestKillAll 1
++5 waita Next round
++10 tapa Next round
++10 waita BuyFirst
++20 shot shop3
++5 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++30 shot final
++10 quit

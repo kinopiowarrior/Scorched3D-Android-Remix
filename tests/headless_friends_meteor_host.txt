@@ -1,0 +1,23 @@
+# Play with Friends in a meteor shower, the host (run both scripts with S3D_TEST_TWIST=9, the join script about
+# 25 s after this one): the first round is left alone for a while.  Every meteor has to come down at the same
+# place on both phones - the "Explosion: Twist Meteor" lines of the two logs must be the same - and none while
+# the two are still in the shop.
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Start hosting
++90 waita BuyFirst
++60 log host leaves the shop
++5 tapa Play
++10 waita TurnHere
++250 shot h_meteors
++5 log end of the wait
++5 option TestKillAll 1
++5 waita Play
++60 log host leaves the second shop
++5 tapa Play
++10 waita TurnHere
++150 shot h_meteors2
++5 option TestKillAll 1
++5 waita Play
++20 quit

@@ -1,0 +1,50 @@
+# A round with a twist (run with S3D_TEST_TWIST=<1..9>: bouncy walls, round the world, big bangs, low gravity,
+# storm, glass tanks, gold rush, care package, meteor shower).  Every round has one, from the first: it is on
+# the loading card, in the shop, on the banner, in the feed and in the game's menu - and the round is played for
+# four turns (the log says what each hit took), with pictures of the land in between
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Start game
++8 shot loading
++30 waita BuyFirst
++20 shot shop1
++5 tapa Sell
++15 shot shop1_sell
++5 tapa Buy
++10 tapa Play
++10 waita FIRE
++20 shot round1
++60 shot round1_b
++5 trya MENU
++15 shot round1_menu
++5 trya Resume
++60 shot round1_c
++5 tapa Weapon
++20 shot round1_weapons
++5 tapa Close
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot round1_aimed
++5 tapa FIRE
++5 gonea FIRE
++40 shot flight1
++40 shot flight2
++10 waita TurnOrScore
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++60 shot flight3
++10 waita TurnOrScore
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++60 shot flight4
++10 waita TurnOrScore
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++60 shot flight5
++10 waita TurnOrScore
++30 shot end
++10 quit

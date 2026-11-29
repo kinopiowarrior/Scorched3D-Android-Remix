@@ -1,0 +1,116 @@
+# The views.  AIM: the view is behind the gun and a finger on the land aims.  A tap on the eye is LOOK: the view
+# swings round to the tank's side - from as far away as it was: nothing zooms - and one finger turns it round the
+# tank (behind it, on to the other side) and tilts it, while the gun stays as it is; the arrows still turn and
+# raise it, nothing a finger does on the land.  ZOOM - / + bring the view nearer and take it further off: a tap is a
+# step, holding goes on to the end.  The shot is watched from where the player looks, and the next turn begins
+# there.  A tap on the land sends the view to that place, a tap on the player's own tank brings it home.  The
+# eye again: FREE (the free view - tests/headless_free.txt), and again: back behind the gun; once more: the look
+# begins on the side last looked from.
+# (The script waits for what the game says of its view - ViewAim / ViewLook, LookFromBehind / LookFromRight /
+# LookFromLeft, LookAway, ZoomNearest / ZoomFurthest - so it fails where a view is not what it should be.  The
+# log has "TouchControls: the eye: look ..." and where every drag left the view; a tap on the land that turned
+# the gun would be in it as "tap on the land".)
+60 waita Play
++5 tapa Play
++20 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 waita ViewAim
++2 waita LookFromBehind
++3 shot view_aim
++5 tapa VIEW
++8 shot view_swing
++40 waita ViewLook
++2 waita LookFromRight
++2 shot view_look
+# one finger: the land goes with it.  A quarter turn: behind the gun ...
++5 draga -231 0 10 GameView
++12 draga -231 0 10 GameView
++25 waita LookFromBehind
++2 shot view_look_behind
+# ... and another: the other side
++5 draga -231 0 10 GameView
++12 draga -231 0 10 GameView
++25 waita LookFromLeft
++2 shot view_other_side
+# up and down
++5 draga 0 150 10 GameView
++25 shot view_tilted
++5 draga 0 -150 10 GameView
++20 shot view_tilted_back
+# the gun under the view: the arrows raise it, the power changes
++5 tapa BarrelUp
++5 tapa BarrelUp
++5 tapa PowerUp
++20 shot view_gun
+# nearer, to the end, and further off again
++5 tapa ZoomIn
++10 tapa ZoomIn
++10 tapa ZoomIn
++25 shot view_nearer
++5 draga 0 0 200 ZoomIn
++10 waita ZoomNearest
++20 shot view_nearest
++5 draga 0 0 25 ZoomOut
++25 shot view_further
+# the shot, watched from the look; the next turn begins there
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++25 shot view_aimed
++5 tapa FIRE
++5 gonea FIRE
++8 shot look_flight1
++12 shot look_flight2
++12 shot look_flight3
++15 shot look_flight4
++40 waita TurnOrScore
++20 waita ViewLook
++2 waita LookFromLeft
++8 shot look_turn2
+# a tap on the land: the view goes to that place and turns round it (the gun stays as it is); a tap on the
+# player's own tank brings it home.  (The land is tapped low in the picture, this side of the tank: the middle
+# of the picture can be sky.  The tank is told by where it is in the picture - version 15 - so the tap on it
+# counts from far off and low as well, where the line through it comes down on the land behind.)
++5 tapa GameViewLow
++25 waita LookAway
++5 shot look_away
++5 draga -231 0 10 GameView
++25 shot look_away_turned
+# (from all the way out the player's own tank is in the picture)
++5 draga 0 0 300 ZoomOut
++10 waita ZoomFurthest
++10 waita MyTank
++2 shot look_away_far
++2 tapa MyTank
++25 gonea LookAway
++10 shot look_home
+# (nearer again by taps, not all the way: right up at the tank the middle of the picture is the tank's own
+# place, and a tap there is a tap on the tank)
++5 tapa ZoomIn
++8 tapa ZoomIn
++8 tapa ZoomIn
++8 tapa ZoomIn
++8 tapa ZoomIn
++8 tapa ZoomIn
++8 tapa ZoomIn
++8 tapa ZoomIn
++20 shot look_home_nearer
+# ... and so does the eye: back behind the gun; and the look again, on the side it was left on
++5 tapa GameViewLow
++25 waita LookAway
++5 tapa VIEW
++20 waita ViewFree
++5 tapa VIEW
++45 waita ViewAim
++2 gonea LookAway
++2 waita LookFromBehind
++2 shot view_back
++5 tapa VIEW
++45 waita ViewLook
++2 gonea LookAway
++2 shot view_look_again
++10 quit

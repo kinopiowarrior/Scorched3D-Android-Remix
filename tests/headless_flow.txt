@@ -1,0 +1,52 @@
+# A whole game by the short road: the shop of the first round (something bought, the list of what can be
+# sold), a shot, then every round ended at once (the test's kill switch): the round's results, the next
+# shop - another selection - the final results after the third round, another game, back to the menu.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++30 shot shop1
++5 tapa BuyFirst
++20 shot shop1_bought
++5 tapa Sell
++20 shot shop1_sell
++5 tapa Buy
++10 tapa Play
++10 waita FIRE
++40 shot round1
++5 tapa VIEW
++40 shot round1_look
++5 tapa VIEW
++20 shot round1_free
++5 tapa VIEW
++20 tapa FIRE
++5 gonea FIRE
++60 option TestKillAll 1
++5 waita Next round
++60 shot results1
++5 tapa Next round
++10 waita BuyFirst
++30 shot shop2
++5 tapa Play
++10 waita FIRE
++30 shot round2
++5 option TestKillAll 1
++5 waita Next round
++30 tapa Next round
++10 waita BuyFirst
++10 tapa Play
++10 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++90 shot final
++5 tapa Play again
++10 waita BuyFirst
++30 shot again
++5 tapa ShopMenu
++10 tapa Leave game
++10 shot leave_confirm
++5 tapa Leave
++5 waita Play with Friends
++30 shot home_after
++10 quit

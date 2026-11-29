@@ -1,0 +1,31 @@
+# What the spotter advises for three short shots in target practice: from a barrel held nearly straight up
+# ("... more power, or lower the barrel."), the same at full power ("That was full power: lower the
+# barrel.") and from a barrel held nearly flat ("... more power, or raise the barrel." - or, where the
+# shot met rising ground first, "It hit the ground on its way up: raise the barrel.").  The log has the
+# three calls ("MobileGame: spotter: ...").
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa Start game
++30 waita FIRE
++5 draga 0 0 70 BarrelUp
++20 shot a1_aim
++5 tapa FIRE
++5 gonea FIRE
++40 waita FIRE
++30 shot a1_after
++5 draga 0 -260 10 Power
++20 shot a2_aim
++5 tapa FIRE
++5 gonea FIRE
++40 waita FIRE
++30 shot a2_after
++5 draga 0 200 10 Power
++10 draga 0 0 150 BarrelDown
++20 shot a3_aim
++5 tapa FIRE
++5 gonea FIRE
++40 waita FIRE
++30 shot a3_after
++10 quit

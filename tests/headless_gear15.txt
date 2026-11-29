@@ -1,0 +1,53 @@
+# Version 15's gear and the price on a head, in target practice (run with S3D_TEST_WIND=0).  The player is given
+# a Repair Bot and an Anchor, then:
+#   a Missile fired straight up comes down on the player's own tank - and as the next turn begins
+#       "Gear: a Repair Bot mends player N by 10"
+#   a Big Shove fired straight up: "TankShove: player N has an Anchor and stays"
+#   a Tornado fired straight up:   "Tornado: player N has an Anchor and stays"
+#   a Bounty on the nearest target ("Bounty: a price of 10000 on player T"), which is then destroyed:
+#       "Bounty: player N collects 10000 for player T"
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestGive Repair Bot
++5 option TestGive Anchor
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++5 shot mended
++5 option TestWeapon Big Shove
++5 option TestGun 0 90 300
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++5 shot anchored_shove
++5 option TestWeapon Tornado
++5 option TestGun 0 90 300
++5 tapa FIRE
++5 gonea FIRE
++25 shot anchored_tornado
++40 waita TurnOrScore
++30 waita FIRE
++5 option TestWeapon Bounty
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++5 shot wanted
++5 option TestWeak 1
++10 option TestWeapon Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot collected
++10 quit

@@ -1,0 +1,131 @@
+# Looks, Classic game, part 3 of 3: these weapons fired once each in target practice (run with
+# S3D_TEST_WIND=0) - the game has to load every model and texture set that their data names, and draw
+# them: smoke in their colours, blasts in their colours, rings over the land from the big ones.  A few
+# pictures are taken at the moment of a blast ("Boom").  Written by tests/tools/make_looks_tests.py.
+#   Sandhog, Sat. Strike, Shotgun, Sinkhole, Skipper, Smoke Tracer, Snowball, Spread MIRV, Supply Flare, Swapper, Thunder Cloud, Time Bomb, Ton Of Dirt, Tornado, Tracer, Volcano, Wall Of Dirt, Weather Rocket, Wind-up Mouse
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Sandhog
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Sat. Strike
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Shotgun
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Sinkhole
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Skipper
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Smoke Tracer
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Snowball
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Spread MIRV
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Supply Flare
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Swapper
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Thunder Cloud
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Time Bomb
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Ton Of Dirt
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Tornado
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Tracer
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Volcano
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 shot volcano
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Wall Of Dirt
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Weather Rocket
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Wind-up Mouse
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeaponNumber 999
++10 shot end
++10 quit

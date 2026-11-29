@@ -1,0 +1,59 @@
+# Gear in a real game.  Run with S3D_TEST_WIND=0 and
+#   S3D_TEST_OFFER="Lucky Charm,Insurance,Spotter Drone,Missile,Air Strike,Powder Kegs,Chain Lightning,Sinkhole,Big Shove,Magnet,Swapper,Weather Rocket"
+# (what every shop sells).  A charm, a policy and a drone are bought; the picture "aim_drone" has the drone over
+# the tank and the whole flight of the shot drawn.  Then the player's own Missiles, fired straight up, come down
+# on the player's tank, turn after turn (60 and the drop into the crater each time) until one of those would be
+# the end - "Gear: a Lucky Charm saved player ..." and "takes ..., 1.0 left" - and the next thing is: "Gear:
+# Insurance pays player ... 12000".  How many turns that takes depends on the drops; the blocks below fire
+# while there is a FIRE button and wait for the round to be over once there is not.
+# (The computer players' shops have the same things: they may buy a charm, and theirs works the same.)
+# (One round, since version 23: after the round the score stays, and the blocks that are left over when the
+# player's tank is gone find it there.  With three rounds the next round's shop came up under them when the
+# machine was slow, and the test waited there for a score that had gone.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Rounds:1
++5 tapa Start game
++30 waita BuyFirst
++10 shot shop
++5 tapa buy:Missile
++5 tapa buy:Missile
++5 draga 0 -330 12 buy:Powder Kegs
++20 draga 0 -330 12 buy:Big Shove
++20 shot shop_gear
++5 tapa buy:Lucky Charm
++5 tapa buy:Insurance
++5 tapa buy:Spotter Drone
++5 tapa Play
++30 waita FIRE
++10 option TestWeapon Missile
++5 option TestGun 0 80 400
++5 shot aim_drone
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++10 shot end
++10 quit

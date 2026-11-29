@@ -1,0 +1,4 @@
+# The reporter: killed while in the background - that is the system's right and nothing to report.
++2500 waita Play
++1500 background
++1500 die

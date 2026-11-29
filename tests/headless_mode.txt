@@ -1,0 +1,58 @@
+# The two ways to play (Scorched3D for Android 18): the Play set-up's "Mode".  STANDARD - giant tanks (three
+# times the game's models) and of a shot's flight only its first steps shown (since version 19: the real flight,
+# wind and power and all, cut as short as the line along the barrel used to be) - or EASY: big tanks (one and a
+# half times) and a line along the flight to just past its top.  A Spotter Drone
+# gives its tank one step more: in a standard game the line of an easy one, in an easy game the whole flight
+# and the ring where it comes down.
+# Run with S3D_TEST_OFFER="Missile,Shield" S3D_TEST_BLASTLOG=1 and no wind; tests/tools/mode18.py reads the log.
+# This one: Standard (what a new profile starts with: nothing is tapped for it).
+# The log then has: "MobileGame: rules of this round: ... tank size 300 ... aim guide 0"; "HouseRules: tank size
+# 300%: ... the widest 6.00 across" from the server and the phone; "AimAssist: aim help 0 (...)" and, once the
+# drone is there, "AimAssist: aim help 1 (...)"; "MobileSettings: size of ..." - how far from a tank a flying
+# shot still meets it; "Blast: <name> is <so far> from a blast of 3.5" for a Baby Missile that lands five short
+# of the nearest tank, and for one straight at it.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 waita Mode:Standard
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa buy:Shield
++10 shot shop
++5 tapa Play
++30 waita FIRE
++10 option TestSize 1
++15 shot aim
++5 option TestGive Spotter Drone
++20 shot aim_drone
++5 tapa VIEW
++40 waita ViewLook
++10 shot look
++5 tapa ZoomIn
++10 tapa ZoomIn
++10 tapa ZoomIn
++25 shot look_near
++5 tapa VIEW
++10 waita ViewFree
++5 tapa VIEW
++20 waita ViewAim
+# five short of the nearest tank
++5 option TestWeapon Baby Missile
++5 option TestAim 5
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot after_short
+# straight at it
++30 waita FIRE
++5 option TestSize 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim_again
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot after_hit
++10 quit

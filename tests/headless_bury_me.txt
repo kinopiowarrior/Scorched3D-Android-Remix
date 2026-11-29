@@ -1,0 +1,34 @@
+# Under the dirt, the player's own tank (target practice: every weapon is there, and nobody fires back - the log
+# has no "Player takes" but what the dirt and the fall do).  A Ton Of Dirt fired straight up comes down on the
+# tank.  The next turn says "Buried" and has a Riot Bomb loaded ("MobileGame: player ... is buried (Riot
+# Bomb)"); fired, the spotter says where it went off ("It went off at your own gun. Still under the dirt: once
+# more."); out from under it, the weapon from before is loaded again ("... is dug out (Ton Of Dirt again)").
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa Start game
++30 waita FIRE
++5 option TestWeapon Ton Of Dirt
++5 option TestGun 0 89 90
++10 shot up_aimed
++5 tapa FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++30 shot buried
++5 tapa Weapon
++20 shot buried_weapons
++5 tapa Close
++10 tapa FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++30 shot dig1
++5 tapa FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++30 shot dig2
++5 tapa FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++30 shot dig3
++10 quit

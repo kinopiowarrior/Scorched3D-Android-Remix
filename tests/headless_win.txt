@@ -1,0 +1,39 @@
+# A game won with real hits (the test weakens the computer's tanks and aims as the guide would):
+# who destroyed whom runs through the feed, a round's last hit plays in slow motion, rounds and the game are won
+60 waita Play
++5 tapa Play
++10 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestWeak 1
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim1
++5 tapa FIRE
++5 gonea FIRE
++25 shot flight1
++40 shot after1
++10 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++60 shot after2
++10 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita Next round
++120 shot results1
++10 quit

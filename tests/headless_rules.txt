@@ -1,0 +1,140 @@
+# The phone's rules, as every game has them: the set-up screen (what to play with, against whom, the money,
+# twists - there is nothing else to choose); the shop before the first round - a selection of its own, with what
+# each thing takes off a tank - where the first thing is bought; a first round (the weapon list, the look from
+# the side, the spotter's word on a shot fired as the gun stands); hits that take a chunk and not a life (the log
+# says what each hit took: "takes 47.5, 102.5 left" - tanks have 150), sudden death from the tenth turn; the
+# second round's shop - another selection - and a second round.  Every round has a twist (run with
+# S3D_TEST_TWIST=<number> to say which).
+# (The waits are for "YourMove" - a turn, the scores or the shop: a round that the computer players end early
+# does not stop the script.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++20 shot shop1
++5 tapa BuyFirst
++10 draga 0 -900 20 BuyFirst
++25 shot shop1_end
++5 tapa Sell
++15 shot shop1_sell
++5 tapa Buy
++10 tapa Play
++30 waita FIRE
++30 shot turn1
++5 tapa Weapon
++20 shot weapons
++5 trya Close
++10 tapa VIEW
++8 shot view_swing
++40 shot look_view
++5 tapa FIRE
++5 gonea FIRE
++60 shot flight
++10 waita YourMove
++20 shot turn2_spotter
++5 trya VIEW
++10 trya VIEW
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aimed
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++20 shot turn5
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++30 shot turn11
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita YourMove
++10 waita YourMove
++60 shot results1
++5 trya Next round
++10 waita BuyFirst
++20 shot shop2
++5 draga 0 -900 20 BuyFirst
++25 shot shop2_end
++5 tapa Play
++10 waita FIRE
++40 shot round2
++5 trya MENU
++15 shot round2_menu
++5 trya Resume
++10 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++80 shot round2_flight
++10 waita YourMove
++10 shot round2_turn2
++10 quit

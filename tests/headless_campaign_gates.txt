@@ -1,0 +1,70 @@
+# The campaign's chapters: the second opens when the first one's boss is beaten and there are 8 stars.
+# With one star only, the boss is beaten (one shot: "option TestWeak 1"): the card says how many stars the
+# chapter asks for, and there is no "Next stop".  With five stops won before it, the same win opens it.
+60 waita Campaign
++5 option TestCampaign reset
++5 option TestCampaign set 100000
++5 option TestCampaign play 6
++30 waita FIRE
++10 option TestWeak 1
++5 option TestWeapon Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignWon
++30 shot boss_few_stars
++5 gonea Next stop
++5 tapa Map
++30 waita stop:1
++10 shot map_few_stars
++5 tapa Back
++10 waita Campaign
++5 option TestCampaign set 111110
++5 option TestCampaign play 6
++30 waita FIRE
++10 option TestWeak 1
++5 option TestWeapon Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignWon
++30 shot boss_opens_chapter
++5 tapa Next stop
++30 waita Start stop
++10 shot card7
++5 tapa Back
++20 waita stop:7
++10 shot map_chapter2
++10 quit

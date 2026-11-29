@@ -1,0 +1,55 @@
+# No shot takes a whole tank: the big things dropped on the targets of target practice (run with
+# S3D_TEST_WIND=0).  A Nuke on a target that has not been touched: "takes 100.0, 50.0 left" for the blast and
+# "takes 25.0, 25.0 left" for the drop into its crater - which is deeper than that; whatever a shot does to a
+# tank ends at 125 of its 150.  A Death's Head (aimed as a Nuke would be, for the aim to be worked out): however
+# many of its warheads come down on one target, a whole one is still there afterwards.  The small things are not
+# held back: the log has what a Baby Missile and the drop into its crater take.  (A target that is destroyed
+# blows up as one of the things it had: what that does to its neighbours is another blast's affair.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Nuke
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 shot after_nuke
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Nuke
++5 option TestAim 1
++5 option TestWeapon Death's Head
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 shot after_deaths_head
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Nuke
++5 option TestAim 1
++5 option TestWeapon Funky Bomb
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Nuke
++5 option TestAim 1
++5 option TestWeapon Death's Head
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 quit

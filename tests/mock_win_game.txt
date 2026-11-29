@@ -1,0 +1,287 @@
+# The game of headless_win_game.txt on the mocked Android: a whole three-round game won by the player with real
+# hits (the mock's scripts can set the game's test options now: "option TestWeak 1"), a thing bought in every
+# shop, the scores after every round, the last scores - through the Android backend, at a phone's size.
++2500 waita Play
++300 tapa Play
++800 waita Start game
++300 tapa Start game
++3000 waita BuyFirst
++1500 shot shop1
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++300 shot at_8
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++300 shot at_16
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++300 shot at_24
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++200 trya BuyFirst
++200 trya Play
++200 trya Next round
++300 option TestWeak 1
++150 option TestWeapon Baby Missile
++150 option TestAim 1
++200 trya FIRE
++400 waita YourMove
++1500 shot end
++500 destroy

@@ -1,0 +1,28 @@
+# Frame pacing without a limit ("Max") on a 60/120 Hz display (S3D_TEST_REFRESH=60,120): what still lowers the
+# rate by itself (Scorched3D for Android 26; the system is asked every 5 s).  "Only keep battery saver": a phone
+# that Android calls warm or hot is no longer held back - versions up to 25 went to 30 and to 20 frames a second
+# there - and Battery Saver still is: at most 30, and the display at 60 Hz.  Android's own battery mode for this
+# game (the Game Dashboard's) is the same wish put another way and does the same.
+# The log has "frame rate limited to 30: Battery Saver", "... battery game mode", "frame rate no longer limited"
+# - and no "the device is warm" or "... hot".
+60 shot menu_b
++2000 expect_display 120
+# the device is hot (PowerManager's "severe"): nothing changes
++0 thermal 3
++6500 expect_display 120
+# only warm ("moderate"): nothing either
++0 thermal 2
++6500 expect_display 120
+# cooled down, Battery Saver on: at most 30, the display at 60 Hz
++0 thermal 0
++0 power_save 1
++6500 expect_display 60
+# Battery Saver off: no limit, the display goes back to 120 Hz
++0 power_save 0
++6500 expect_display 120
+# Android's battery mode for this game: at most 30
++0 game_mode 3
++6500 expect_display 60
++0 game_mode 0
++6500 expect_display 120
++500 destroy

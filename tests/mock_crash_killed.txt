@@ -1,0 +1,4 @@
+# The reporter: the process is killed without a word while the game is on screen (the system does that for memory).
+# Nothing can be written then; the journal that was being kept is what the next start finds.
++2500 waita Play
++6500 die

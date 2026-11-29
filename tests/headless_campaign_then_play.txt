@@ -1,0 +1,63 @@
+# After a stop of the campaign an ordinary game is as it always was, and the game that waits under "Continue" is
+# left alone.  An ordinary game is taken into its shop and left (it is kept: "Continue"); the campaign's sixth stop
+# - the boss: a giant with a name, a kit, a land made from one number - is begun and left; "Continue" is still
+# there and takes the first game up again in its shop; then a new ordinary game: its shop, its money, tanks of the
+# usual size ("option TestSize 1": scale 1.00), a land that is drawn by lot.
+# The log: "MobileCampaign: stop 6" once; "HouseRules: kit of" only in the stop; "Landscape:" three times - the
+# stop's "denali (..., number 1615)" between two others; "scale 1.00" in the last game.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++20 shot first_shop
++10 tapa Play
++30 waita FIRE
++20 shot first_game
++5 tapa MENU
++15 tapa Leave game
++10 trya Leave
++30 waita Continue
++10 shot home_with_continue
++5 option TestCampaign reset
++5 option TestCampaign open
++5 tapa Campaign
++20 waita stop:6
++5 tapa stop:6
++20 waita Start stop
++10 shot card6
++5 tapa Start stop
++30 waita FIRE
++10 option TestSize 1
++20 shot stop6
++5 tapa MENU
++15 tapa Leave game
++10 trya Leave
++30 waita stop:6
++10 shot map_after
++5 tapa Back
++10 waita Continue
++10 shot home_still_continue
++5 tapa Continue
++10 waita Play
++30 shot continued_shop
++5 tapa Play
++30 waita FIRE
++10 option TestSize 1
++20 shot continued
++5 tapa MENU
++15 tapa Leave game
++10 trya Leave
++30 waita Play with Friends
++5 tapa Play
++10 waita Start game
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++20 shot new_shop
++10 tapa Play
++30 waita FIRE
++10 option TestSize 1
++20 shot new_game
++10 quit

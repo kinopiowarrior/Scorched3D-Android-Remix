@@ -1,0 +1,23 @@
+# Bluetooth host (S3D_TEST_BT=1 S3D_TEST_BT_ADDRESS=AA:00:00:00:00:01):
+# Play with Friends, Wi-Fi unticked and Bluetooth ticked, Start hosting.
+# While it hosts, tests/tools/probe_host.py <this machine's address> shows
+# that the game is neither listed nor open to the Wi-Fi.
+60 shot menu
++1000 waita Play with Friends
++300 tapa Play with Friends
++2000 waita Start hosting
++300 tapa toggle:Wi-Fi
++1000 tapa toggle:Bluetooth
++2000 shot host_page
++500 tapa Start hosting
++3000 waita Leave
++3000 shot host_wait
+# (the other phone joins: both are in the shop before the first round, then in the game)
++30000 waita BuyFirst
++3000 shot host_shop
++500 tapa Play
++5000 waita MENU
++3000 shot host_round1
++15000 shot host_game
++30000 shot host_game2
++1000 destroy

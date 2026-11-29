@@ -1,0 +1,146 @@
+# Looks, Classic game, part 2 of 3: these weapons fired once each in target practice (run with
+# S3D_TEST_WIND=0) - the game has to load every model and texture set that their data names, and draw
+# them: smoke in their colours, blasts in their colours, rings over the land from the big ones.  A few
+# pictures are taken at the moment of a blast ("Boom").  Written by tests/tools/make_looks_tests.py.
+#   Heavy Roller, Heavy Sandhog, Hornet Nest, Hot Napalm, Hvy Riot Bomb, Laser, Leap Frog, Lucky Dip, MIRV, Magnet, Missile, Napalm, Nuke, Pillar, Popcorn, Powder Kegs, Repair Kit, Riot Blast, Riot Bomb, Riot Charge, Roller
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Heavy Roller
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Heavy Sandhog
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Hornet Nest
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Hot Napalm
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Hvy Riot Bomb
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Laser
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Leap Frog
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Lucky Dip
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon MIRV
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Magnet
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Missile
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Napalm
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++100 shot napalm
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Nuke
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 shot nuke
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Pillar
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Popcorn
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 shot popcorn
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Powder Kegs
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Repair Kit
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Riot Blast
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Riot Bomb
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Riot Charge
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Roller
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeaponNumber 999
++10 shot end
++10 quit

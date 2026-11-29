@@ -1,0 +1,12 @@
+# Settings > Graphics > Quality, part one: choose it and leave (it is everything at its highest; the
+# resolution, anti-aliasing and shaders apply at the next start).  The home directory's display.xml then has
+# every detail option at its best.  Part two is any game with the same home directory (the fourth argument),
+# e.g. headless_look.txt: the first turn and a shot at full detail.
+60 waita Settings
++5 tapa Settings
++20 waita Quality
++5 tapa Quality
++30 shot quality_chosen
++5 tapa Done
++30 shot back_home
++10 quit

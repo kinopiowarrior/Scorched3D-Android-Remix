@@ -1,0 +1,34 @@
+# Play with Friends with version 14's things, the other phone (see headless_friends_items_host.txt): joins,
+# buys and fires a Chain Lightning, a Weather Rocket and a Big Shove, one a turn, in the turns in which the
+# host fires its three.
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++20 shot j_shop
++5 tapa buy:Chain Lightning
++5 tapa buy:Weather Rocket
++5 tapa buy:Big Shove
++10 tapa Play
++10 waita TurnHere
++10 option TestWeapon Chain Lightning
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Weather Rocket
++5 option TestGun 0 80 500
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Big Shove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot j_after
++5 waita ResultsMenu
++20 shot j_results
++60 quit

@@ -1,0 +1,48 @@
+# The free view (Scorched3D for Android 18).  The eye over ZOOM goes AIM -> LOOK -> FREE -> AIM.  In the free
+# view one finger slides the view over the land - the land goes with the finger -, two fingers that move sideways
+# together turn it (and pinch and tilt as in every view), ZOOM - / + work as ever, and the view stays where it was
+# left: while the shots fly, and when the next turn comes.  The gun stays as it is.
+# The log: "TouchControls: the eye: look", "... the eye: free", after every finger "TouchControls: the free view
+# looks at X,Y, turned to D degrees, F away, tilt T" - another place after each of the two slides, another D
+# after the two fingers -, nothing about the eye while the shot flies and the turn changes, and "the eye: aim" at
+# the end.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 shot f0_aim
++5 tapa VIEW
++40 waita ViewLook
++20 shot f1_look
++5 tapa VIEW
++10 waita ViewFree
++20 shot f2_free
+# the land goes with the finger: to the right, then down the picture
++5 draga 320 0 20 GameView
++30 shot f3_slid_right
++5 draga 0 220 20 GameView
++30 shot f4_slid_down
+# two fingers sideways together: the view turns
++5 drag2 500 250 700 250 240 0 20
++40 shot f5_turned
++5 tapa ZoomOut
++10 tapa ZoomOut
++25 shot f6_further
+# a shot, watched from where the view was left; the next turn begins there too
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++15 shot f7_shot_flies
++40 waita TurnOrScore
++30 waita FIRE
++5 waita ViewFree
++20 shot f8_next_turn
++5 tapa VIEW
++30 waita ViewAim
++30 shot f9_aim_again
++10 quit

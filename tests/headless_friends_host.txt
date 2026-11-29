@@ -1,0 +1,63 @@
+# Play with Friends, the host: two phones and two computer players in two teams; the shop before the first
+# round, where the two phones meet; a chat line; all three rounds, the final scores, and into the next game
+# (run headless_friends_join.txt about 25 s after this one starts)
+60 waita Play with Friends
++5 tapa Play with Friends
++30 shot host_page
++5 tapa 2
++10 tapa Two teams
++20 shot host_setup
++5 tapa Start hosting
++90 shot host_waiting
+# the shop before the first round (timed: nobody waits for ever for the other phone); something is bought
++10 waita BuyFirst
++20 shot h_shop1
++5 tapa BuyFirst
++10 tapa Play
++10 waita TurnHere
+# (Everybody aims at once, so both phones are in the round together.  The joining one says something every
+# few seconds from when it is there.  That brings the offer of a reply here; one tap sends it.  Then a line
+# from the chat panel, and the round is ended.)
++2 waita Reply
++5 shot h_reply_offer
++5 tapa Reply
++15 shot h_replied
++40 shot h_turn
++5 tapa Chat
++20 shot h_chat
++5 tapa ChatLine
++10 shot h_chat_sent
++60 option TestKillAll 1
++5 waita ResultsMenu
++20 shot h_results1
++5 tapa ResultsChat
++10 tapa ChatLine
++15 shot h_results_chat
++5 waita Play
++30 shot h_shop
++10 tapa Play
++10 waita TurnHere
+# (out of the shop together: a line to the other phone, which answers with the reply it is offered -
+# and that offers one here; first, though, the offer that the message typed in the shop may have left
+# on this screen is let go)
++5 gonea Reply
++10 tapa Chat
++20 tapa ChatLine
++5 waita Reply
++10 shot h_round2
++5 option TestKillAll 1
++5 waita Play
++10 tapa Play
++10 waita TurnHere
++10 option TestKillAll 1
++5 waita Play again
++90 shot h_final
++5 tapa Play again
+# the next game: its first shop, then the first turn - for both phones at once
++10 waita BuyFirst
++20 shot h_again_shop
++5 tapa Play
++10 waita TurnHere
++30 shot h_again
++300 shot h_again_later
++10 quit

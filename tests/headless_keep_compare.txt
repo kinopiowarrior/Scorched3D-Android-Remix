@@ -1,0 +1,43 @@
+# Two things kept from one frame to the next (Scorched3D for Android 20), each compared with the plain way of
+# drawing - scripts/run_keep_compare.sh runs this and compares the pictures:
+#   c_ / e_   the trees' batches, kept in vertex buffers while the same trees are in view
+#             ("option TestSwitch8 1": every corner worked out for every frame, as before) -
+#             from the turn's own view and from close by
+#   d_        the world as a picture behind a card that dims it, here the game's menu
+#             ("option TestSwitch9 1": the world drawn for every frame, as before)
+# The waves and the smoke stand still (TestSwitch6, TestSwitch7).  For each: a picture the new way (_n1), one
+# the plain way (_old), one the new way again (_n2).  (An "option" of a script makes the game draw the world
+# for a moment - a world left alone for forty seconds is a picture too - so the tree pictures are taken right
+# after one, and the last picture of the card long enough after one to be the picture kept again.)
+# The log (S3D_TEST_TREE_STATS=1, S3D_TIMING=1): "TREES: ... kept batches drawn again in <n> passes" and
+# "[cache] ... world pictures taken <n> / frames that showed one <m>".
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++300 option TestSwitch6 1
++1 option TestSwitch7 1
++10 option TestSwitch8 0
++2 shot c_trees_n1
++1 option TestSwitch8 1
++1 shot c_trees_old
++1 option TestSwitch8 0
++1 shot c_trees_n2
++3 pinch 800 360 150 420 20
++30 drag 2 800 300 800 250 25
++120 option TestSwitch8 0
++2 shot e_trees_n1
++1 option TestSwitch8 1
++1 shot e_trees_old
++1 option TestSwitch8 0
++1 shot e_trees_n2
++5 tapa MENU
++60 shot d_still_n1
++1 option TestSwitch9 1
++2 shot d_still_old
++1 option TestSwitch9 0
++40 shot d_still_n2
++5 quit

@@ -1,0 +1,289 @@
+# A whole game won by the player with real hits - what a person does and no other script did: every round the
+# first thing of the shop is bought, the computer players are down to a sliver (TestWeak) and the Baby Missile,
+# aimed as the guide would, finishes them one by one; the round is won ("wins the round"), the next begins with
+# its shop, and after the third the game is won: the last scores, the profile's numbers, Play again.
+# (The waits are for "YourMove" - a turn, the scores or a shop - and each block does what fits.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 shot shop1
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 shot at_8
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 shot at_16
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 shot at_24
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++30 shot end
++10 quit

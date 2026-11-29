@@ -1,0 +1,3 @@
+# The reporter: abort() on the game's thread (what a failed check of the C++ library or of the memory allocator does).
++2500 waita Play
++1500 abort

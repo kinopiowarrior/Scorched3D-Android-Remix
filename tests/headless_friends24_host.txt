@@ -1,0 +1,63 @@
+# Play with Friends with version 24's two twists, the host: two phones and two easy computer players, everybody
+# for himself, one round, twists on.  Run by scripts/run_pair24.sh <name> <twist>, which sets S3D_TEST_TWIST
+# (18 Doomsday - with S3D_TEST_SKYRATE=10 -, 19 Reactive deaths), S3D_TEST_WIND=0, S3D_TEST_BLASTLOG=1 and a
+# land (Pyramids, where the two phones stand 39 apart), and starts headless_friends24_join.txt about 25 s after
+# this one.
+# Two turns both phones mark time (the small weapon, laid 20 short of the other phone's tank).  Then the host
+# weakens the computer's tanks ("TestWeak 1" - the game's own side, which is here) and the two phones destroy
+# them: this one Fred and then Ted, the other Ted and then Fred (a tank that is gone is not aimed at).  One
+# turn more, and whoever is left beside this phone's tank is taken off the land ("TestKillAll 2").
+# What matters is that the two phones saw the same game: the lines the game's things leave in the two logs -
+# "Explosion:", "Event:", "Lightning:", "Invoke:", "Burn:", "Fall:", "... takes ..., ... left" - have to be
+# the same, line for line (tests/tools/items24.py pair <host's log> <other log> <twist>).
+# The host's page has no "Game" row any more (every game is the classic game), and its row of players is
+# called "Devices playing".
+60 waita Play with Friends
++5 tapa Play with Friends
++30 gonea Apocalypse
++5 tapa 2
++10 tapa Easy
++10 tapa Rounds:1
++20 shot h_page
++10 tapa Start hosting
++10 waita BuyFirst
++20 shot h_shop
++10 tapa Play
++10 waita TurnHere
++5 option TestAim all
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeak 1
++15 shot h_weak
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player(1)
++5 option TestAim 1 @Fred
++5 trya FIRE
++5 gonea FIRE
++30 shot h_kill1
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player(1)
++5 option TestAim 1 @Ted
++5 trya FIRE
++5 gonea FIRE
++30 shot h_kill2
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++10 option TestKillAll 2
++5 waita Play again
++20 shot h_results
++60 quit

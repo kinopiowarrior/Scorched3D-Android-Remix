@@ -1,0 +1,98 @@
+# The twist "Reactive deaths" (version 24): a destroyed tank goes off as the Apocalypse mod's tanks did - one of
+# the thirteen of the mod's list.  A game against five, one round.  Run with S3D_TEST_TWIST=19,
+# S3D_TEST_BLASTLOG=1, S3D_TEST_WIND=0, S3D_TEST_LANDSCAPE=hilly,data/landscapes/texdefault.xml,1234.
+# First the six weapons of that list that the game did not have before - nobody can buy them - are set off
+# one after another beside the tank furthest off ("option TestInvoke"; the views are of the places where that
+# is on this land: 150,53 and, when the first tank is gone, 74,69).  Then the computer's tanks are weakened
+# and destroyed one by one with real hits; what each goes off as is in the log - "Invoke: Twist Death sets off
+# <weapon> at x,y" (one of the thirteen is a show without a weapon: no line then).
+#   tests/tools/items24.py reactive <log>
+# With S3D_TEST_TWIST=0 the same script is the test that a tank goes off as it always did in a round without
+# the twist ("Invoke: WeaponDeathAnimation sets off ..."):
+#   tests/tools/items24.py plaindeaths <log>
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa 5
++5 tapa Rounds:1
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 shot round_0
++5 option TestView 200 40 80 150 53
++5 option TestInvoke Landscaper
++12 shot landscaper_1
++25 shot landscaper_2
++70 shot landscaper_3
++5 option TestInvoke Quicksand
++12 shot quicksand_1
++25 shot quicksand_2
++70 shot quicksand_3
++5 option TestInvoke EMP Missile
++12 shot empmissile_1
++25 shot empmissile_2
++70 shot empmissile_3
++5 option TestInvoke Acid Blast
++12 shot acidblast_1
++25 shot acidblast_2
++70 shot acidblast_3
++5 option TestInvoke Fatman
++12 shot fatman_1
++25 shot fatman_2
++70 shot fatman_3
++5 option TestView 200 40 110 74 69
++5 option TestInvoke Gas Grenade
++12 shot gasgrenade_1
++25 shot gasgrenade_2
++70 shot gasgrenade_3
++10 option TestView 0 0 0
++10 option TestWeak 1
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim1
++5 trya FIRE
++5 gonea FIRE
++30 shot die1_1
++30 shot die1_2
++60 shot die1_3
++60 waita TurnOrScore
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim2
++5 trya FIRE
++5 gonea FIRE
++30 shot die2_1
++30 shot die2_2
++60 shot die2_3
++60 waita TurnOrScore
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim3
++5 trya FIRE
++5 gonea FIRE
++30 shot die3_1
++30 shot die3_2
++60 shot die3_3
++60 waita TurnOrScore
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim4
++5 trya FIRE
++5 gonea FIRE
++30 shot die4_1
++30 shot die4_2
++60 shot die4_3
++60 waita TurnOrScore
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim5
++5 trya FIRE
++5 gonea FIRE
++30 shot die5_1
++30 shot die5_2
++60 shot die5_3
++60 waita TurnOrScore
++30 shot end
++10 quit

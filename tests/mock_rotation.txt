@@ -1,0 +1,48 @@
+# second start, a phone with a camera hole on the left in landscape
+# (MOCK_ENV=S3D_TEST_INSETS=96,0,0,0, size 2400x1080): turn it on the menu,
+# while setting up a game, in the shop and during a game
+100 shot menu_land
++300 rotate
++1500 expect_size 900 2000
++500 shot menu_portrait
++300 waita Play
++300 tapa Play
++1500 waita Start game
++500 shot setup_portrait
++300 rotate
++1500 expect_size 2000 900
++500 shot setup_land
++300 rotate
++1500 expect_size 900 2000
++500 waita Start game
++300 tapa Start game
+# (a game opens with the shop)
++3000 waita BuyFirst
++2500 shot shop_portrait
++300 rotate
++1500 expect_size 2000 900
++1500 shot shop_land
++300 rotate
++1500 expect_size 900 2000
++500 waita BuyFirst
++300 tapa Play
++3000 waita FIRE
++2500 shot game_portrait
++300 draga 200 0 20 GameView
++800 tapa FIRE
++800 gonea FIRE
++2500 shot fired_portrait
++500 waita FIRE
++300 rotate
++1500 expect_size 2000 900
++1500 shot game_land
++300 rotate
++1500 expect_size 900 2000
++1500 shot game_portrait2
+# back in landscape and turned upside down: the camera hole is on the right
+# now; only the display's rotation tells (looked at every 2 s)
++300 rotate
++1500 expect_size 2000 900
++300 flip
++5000 shot game_flipped
++1000 expect_size 2000 900

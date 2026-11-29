@@ -1,0 +1,26 @@
+# A Lucky Charm does not save a tank from its own Self Destruct (Scorched3D for Android 23: the classic game
+# sells the Apocalypse mod's Self Destruct too).  The charm takes the hit that would have been the end of its
+# tank and leaves it one life - and a tank that had blown itself up stood there afterwards with one life left.
+# Run with S3D_TEST_WIND=0, S3D_TEST_BLASTLOG=1 and S3D_TEST_OFFER="Lucky Charm,Self Destruct,Missile".
+# The log: "Player takes 120.0, 30.0 left", "Player takes 30.0, 0.0 left", "[p:Player] killed self with a
+# [w:Self Destruct]" - and no "Gear: a Lucky Charm saved player" for the player's tank.  (The computer players
+# buy charms too, and theirs save them from each other's Missiles as before.)
+# (tests/tools/items23.py charmsd <log>)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Rounds:1
++5 tapa Start game
++30 waita BuyFirst
++10 option TestBuy Self Destruct
++10 option TestBuy Lucky Charm
++20 tapa Play
++30 waita FIRE
++10 shot turn1
++5 option TestWeapon Self Destruct
++5 trya FIRE
++40 shot after1
++60 waita TurnOrScore
++10 shot turn2
++10 quit

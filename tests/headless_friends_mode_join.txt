@@ -1,0 +1,52 @@
+# The phone that joins the game of headless_friends_mode_host.txt (Easy mode, chosen by the host: big tanks and
+# a line along the first part of the flight - here too, though this phone's own Play set-up says Standard).
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++20 shot j_shop
++5 tapa buy:Snowball
++5 tapa buy:Fireworks
++5 draga 0 -330 12 buy:Tornado
++20 tapa buy:Thunder Cloud
++5 tapa buy:Bounty
++5 tapa buy:Pillar
++10 shot j_bought
++10 tapa Play
++10 waita TurnHere
++5 option TestSize 1
++15 shot j_turn
++10 option TestWeapon Thunder Cloud
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Fireworks
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Snowball
++5 option TestAim 12
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Pillar
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Bounty
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot j_after
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++5 waita ResultsMenu
++20 shot j_results
++60 quit

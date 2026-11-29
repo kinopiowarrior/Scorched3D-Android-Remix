@@ -1,0 +1,42 @@
+# Two phones, the host's choice of land and of the match's length (Scorched3D for Android 18): the host's page has
+# "Land" beside the game and "Rounds" beside the twists.  This host chooses Apoc City - one of the Apocalypse
+# mod's lands, in the classic game now - and a match of one round, with two computer players; the phone that
+# joins (headless_friends_land_join.txt) is told nothing but the game's options.  Both fire at what is nearest
+# (buildings go down, and what they do when they go is the same on both phones: the logs' blasts line for line).
+# The host's log has "Landscape: Apoc City"; the first scores are the last ("Final scores").
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Land
++20 waita land:any
++10 shot h_picker
++5 seeka 0 -300 12 LandList | land:Apoc City
++5 tapa land:Apoc City
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start hosting
++5 tapa Rounds:1
++10 shot h_page
++20 tapa Start hosting
++10 waita BuyFirst
++20 tapa Play
++10 waita TurnHere
++5 shot h_turn
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestAim 8
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++30 option TestKillAll 1
++5 waita Play again
++20 shot h_results
++120 quit

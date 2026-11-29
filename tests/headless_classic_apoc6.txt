@@ -1,0 +1,53 @@
+# The six weapons of the Apocalypse mod that the classic game has since version 15, in target practice.
+#   Shotgun, EMP Grenade, Wall Of Dirt, Hornet Nest, Volcano, Sat. Strike - each fired once.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Shotgun
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++6 shot shotgun
++40 waita TurnOrScore
++10 option TestWeapon EMP Grenade
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++4 shot emp
++40 waita TurnOrScore
++10 option TestWeapon Wall Of Dirt
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++60 shot wall
++40 waita TurnOrScore
++10 option TestWeapon Hornet Nest
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++20 shot hornets_1
++90 shot hornets_2
++40 waita TurnOrScore
++10 option TestWeapon Volcano
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++120 shot volcano_1
++240 shot volcano_2
++40 waita TurnOrScore
++10 option TestWeapon Sat. Strike
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++200 shot sat_1
++300 shot sat_2
++40 waita TurnOrScore
++10 quit

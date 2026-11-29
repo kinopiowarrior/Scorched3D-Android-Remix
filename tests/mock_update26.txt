@@ -1,0 +1,39 @@
+# An update over version 25 (Scorched3D for Android 26): a home directory left by it - its unpacked game data,
+# its settings, its profile, and a game it saved by itself - with this version's APK.  The game data is unpacked
+# again, with the ten lands of the Toy Box mod in it; nothing is deleted.  This version changed the game - how the
+# computer players choose their weapon, the lands - so it has a game version of its own again ("ew-m26") and
+# the game that version 25 saved is not offered: no "Continue" on the menu.  The profile's choices stay.  A game
+# is started and played as far as a turn, the app is sent to the background and back, the game is left - and now
+# there is a game to continue.  Looked at afterwards: the log has "extracting game data", the unpacked data has
+# data/globalmods/none/data/modlands/toybox, and saves/autosave.txt says version=ew-m26.
+100 shot menu
++500 waita Play
++2500 gonea Continue
++300 shot menu_start
++300 tapa Play
++1500 waita Start game
++500 shot setup
++300 tapa Start game
++3000 waita BuyFirst
++2500 shot shop
++300 tapa Play
++3000 waita FIRE
++2500 shot turn
++300 tapa FIRE
++800 gonea FIRE
++3000 shot fired
++500 waita TurnOrScore
++1500 background
++2500 expect_still
++0 foreground
++2500 shot resumed
++500 trya MENU
++500 trya ResultsMenu
++1000 tapa Leave game
++800 tapa Leave
++1500 waita Continue
++1500 shot menu_again
++300 key 4
++500 waita Quit
++300 tapa Quit
++6000 shot after_quit

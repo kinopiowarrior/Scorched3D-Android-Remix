@@ -1,0 +1,28 @@
+# The phone that joins the game of headless_friends_land_host.txt (the classic game on Apoc City, one round: the
+# host's choices).
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++20 tapa Play
++10 waita TurnHere
++5 shot j_turn
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestAim 8
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot j_after
++5 waita Leave
++20 shot j_results
++60 quit

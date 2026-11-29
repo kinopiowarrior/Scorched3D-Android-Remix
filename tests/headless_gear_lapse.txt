@@ -1,0 +1,129 @@
+# A policy that is not needed is gone when the round is over.  Run with S3D_TEST_OFFER="Insurance,Missile".
+# The player buys Insurance, wins the first round without being destroyed (the computer players are down to a
+# sliver every turn - TestWeak - and the Baby Missile, aimed as the guide would, finishes them), and as the
+# second round's shopping begins the log has "Gear: player ...'s Insurance was not needed and is gone" - and no
+# "Gear: Insurance pays".  (The blocks wait for "YourMove": a turn, the scores or a shop.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++5 tapa buy:Insurance
++5 shot shop1
++5 tapa Play
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++5 trya BuyFirst
++5 trya Play
++5 trya Next round
++10 option TestWeak 1
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++10 waita YourMove
++10 shot end
++10 quit

@@ -1,0 +1,19 @@
+# Bluetooth joiner (S3D_TEST_BT=1 S3D_TEST_BT_ADDRESS=AA:00:00:00:00:02
+# S3D_TEST_BT_PAIRED="Host phone=AA:00:00:00:00:01" S3D_TEST_NO_LAN=1)
+60 shot menu
++1000 waita Play with Friends
++300 tapa Play with Friends
++2000 waita Join a game
++300 tapa Join a game
++3000 waita JoinGame
++1000 shot join_list
++500 tapa JoinGame
++3000 shot join_connecting
++20000 waita BuyFirst
++3000 shot join_shop
++500 tapa Play
++5000 waita MENU
++3000 shot join_round1
++15000 shot join_game
++30000 shot join_game2
++1000 destroy

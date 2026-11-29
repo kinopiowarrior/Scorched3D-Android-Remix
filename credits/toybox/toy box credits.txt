@@ -1,0 +1,180 @@
+the following material is released with the Creative Commons ShareAlike 2.0 license (see the file "license creative commons.txt" for more details):
+Author:
+IrishBandit:
+	pacman model (pacman weapon)):
+		accessories/pacman/eyes.bmp
+		accessories/pacman/pacman.bmp
+		accessories/pacman/tongue.bmp
+		accessories/pacman/tongue.bmp
+		
+Brain Damage:
+	all xml code
+	mod's loading image:
+		windows/wait.bmp
+	mod's icon (singleplayer mode):
+		windows/boxicon.bmp
+	zapper model (zapper weapon):
+		accessories/zapper/zap.txt
+	8 bit are enought texture (rippled sourface map, alps map):
+		textures/8 bit are enought/cloud.bmp 
+		textures/8 bit are enought/cloudm.bmp
+		textures/8 bit are enought/texture1234.bmp
+	black texture (dark star weapon):
+		texture/black/black_1.bmp
+		texture/black/black_2.bmp
+		texture/black/black_3.bmp
+	srocket model (rail cannon & guass gun weapons):
+		accessories/srocket/srocket.txt
+	europe heightmap (europe map)
+		maps/heightmaps/europe.bmp
+	maya heightmap (maya pyramid map):
+		maps/heightmaps/maya pyramid.bmp
+	europe minimap (europe map):
+		maps/maps/europe map.bmp	
+	alps minimap (alps map):
+		maps/maps/alps map.bmp
+	atoll minimap (atoll map):
+		maps/maps/atoll map.bmp
+	hell cave minimap (hell cave map):
+		maps/maps/hell cave map.bmp
+	merged minimap (merged map):
+		maps/maps/europe map.bmp
+	merged minimap (merged map):
+		maps/maps/merged map.bmp
+	pyramid minimap (maya pyramid map):
+		maps/maps/pyramid map.bmp
+	rgby minimap (rgby map):
+		maps/maps/rgby map.bmp
+	rippled minimap (rippled map):
+		maps/maps/rippled map.bmp
+	sunken minimap (sunken map):
+		maps/maps/sunken map.bmp
+	swamp minimap (swamp map):
+		maps/maps/swamp map.bmp
+
+HWB:
+	catpower model (mandy missile weapon):
+		accessories/catpower/catpower.txt
+		accessories/catpower/black.bmp
+		accessories/catpower/cateye.bmp
+		accessories/catpower/grayw.bmp
+
+
+Jdog:
+	atom model (Atomic Rollers weapon):
+		accessories/atom/atom.txt
+		accessories/atom/rings.bmp
+		accessories/atom/atom.bmp
+
+Bobirov:
+	emp icon (E.M.P. cannon weapon):
+		textures/wicons/emp.bmp
+	skull icon (cursed rollers weapon):
+		textures/wicons/skull.bmp
+	machine gun icon (machine gun weapon):
+		textures/wicons/mgun.bmp
+	zap icon (zapper weapon):
+		textures/wicons/zap.bmp
+	x icon (super tracer + weapon):
+		textures/wicons/x.bmp
+
+Shockwave:
+	piercing model (armor piercing weapon):
+		accessories/piercing/piercing.txt
+		accessories/piercing/gradient.bmp
+		accessories/piercing/darkgray.bmp
+	ribbit sound (leap frog weapon):
+		wav/explosions/ribbit.wav
+	shock sound (power grid weapon):
+		wav/explosions/shock.wav		
+	tank sound (volcano weapon):
+		wav/explosions/tank.wav
+	tickbomb sound (crazy ivan weapon):
+		wav/explosions/tickbomb.wav
+	acid icon (toxic wastes weapon):
+		textures/wicons/acid.bmp
+	bullet icon (rail cannon & gauss gun weapons):
+		textures/wicon/acid.bmp
+	mroom icon (master nuke weapon)
+		textures/wicon/acid.bmp
+	shock icon (arcball lightning weapon)
+		textures/wicon/shock.bmp
+	tnt icon (crazy ivan weapon):
+		textures/wicon/tnt.bmp
+	volcano icon (volcano weapon):
+		textures/wicon/volcano.bmp
+	tntbomb model (crazy ivan weapon):
+		accessories/tnt/tntbomb.txt
+	swamp map texture;original name: stormy (swamp map):
+		textures/map/landscape/stormy/cubemap.bmp
+		textures/map/landscape/stormy/rockside.bmp
+		textures/map/landscape/stormy/roof.bmp
+		textures/map/landscape/stormy/shore.bmp
+		textures/map/landscape/stormy/texture0.bmp
+		textures/map/landscape/stormy/texture1.bmp
+		textures/map/landscape/stormy/texture2.bmp
+		textures/map/landscape/stormy/texture3.bmp
+		textures/map/landscape/stormy/texture4.bmp
+		textures/map/landscape/stormy/water.bmp
+
+Juice:
+	fireworks model (fireworks weapon):
+		accessories/firework/fireworks.bmp
+		accessories/firework/fireworks.txt
+		accessories/firework/stem.bmp
+
+Raptor:
+	invincible sound (invulnerabilty device shield):
+		wav/misc/invincible.wav
+	emp sound (E.M.P. cannon weapon):
+		wav/misc/invince.wav
+	minigun sound (machine gun weapon):
+		wav/shoot/minigun.wav
+	airs icon (air strike weapon weapon).
+		textures/wicons/airs.bmp
+	zero model (air strike weapon):
+		accessories/zero/black.bmp
+		accessories/zero/glass.bmp
+		accessories/zero/green2.bmp
+		accessories/zero/green.bmp
+		accessories/zero/red.bmp
+		accessories/zero/white.bmp
+		accessories/zero/zero.txt
+
+the following material is licensed for use in non commercial projects (see the file "license not commercial.txt" for more details) 
+
+Craig:
+	donkey model (trixie weapon)):
+		accessories/donkey/stone.bmp
+		accessories/donkey/trixie.txt
+		accessories/donkey/eyes.bmp
+(Glitch) Comedown:
+	daisy model (ground shocker weapon)):
+		accessories/daisy/daisy.txt
+	popcorn box (popcorn weapon):
+		accessories/popcorn/popcornbox.txt
+		accessories/popcorn/popcorn.bmp
+	popcorn projectile (popcorn model):
+		accessories/popcorn/popcorn_single.txt
+	siren sound (master nuke weapon):
+		wav/shoot/siren.wav
+
+Mandy:
+	tiger icon (Mandy missile weapon):
+		textures/wicons/tiger.bmp	
+
+all the material that is linked inside the xml code is licensed with it's respective license contained in the own project's folders.
+
+additional thanks:
+Bobirov: made a nice tutorial about code's syntax and helped me for some problems.
+Shockwave: gave me help figuring code syntax.
+Berem: he correctied the popcorn model & the popcorn box to use less polygons.
+YOU for spending a little time to play this.
+
+Everyone who step in in my server and gave me suggestions; expecially:
+	DeVice
+	Thrax
+	BigBear
+	Jock
+	Mandy
+	Comedown

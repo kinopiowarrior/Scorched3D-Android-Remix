@@ -1,0 +1,19 @@
+diff --git a/src/gl/list.c b/src/gl/list.c
+index 7e3af20..832b502 100644
+--- a/src/gl/list.c
++++ b/src/gl/list.c
+@@ -852,8 +852,12 @@ void resize_renderlist(renderlist_t *list) {
+             glstate->merger_cap += DEFAULT_RENDER_LIST_CAPACITY*8;
+             realloc_merger_sublist(glstate->merger_master, 4*5, glstate->merger_cap);
+             realloc_sublist(glstate->merger_secondary, 4, glstate->merger_cap);
+-            for (int a=2; a<list->maxtex; a++)
+-                realloc_sublist(glstate->merger_tex[a-2], 4, glstate->merger_cap);
++            /* grow every merger texcoord array that exists, not only the
++               ones this list uses: they are shared by all merger lists and a
++               later list with more texture units would otherwise write past
++               the end of an array allocated for a smaller capacity */
++            for (int a=0; a<MAX_TEX-2; a++)
++                realloc_sublist(glstate->merger_tex[a], 4, glstate->merger_cap);
+             if(list->vert) list->vert = glstate->merger_master;
+             if(list->normal) list->normal = glstate->merger_master+4+4+2*4;
+             if(list->color) list->color = glstate->merger_master+4;

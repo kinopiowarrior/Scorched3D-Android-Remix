@@ -1,0 +1,97 @@
+# The campaign's supplies: bought with prize money, they go along to a battle; what is fired of them is used
+# up when the stop is won - and only then.  A Nuke and a Baby Nuke are bought; the first stop is lost after
+# the Baby Nuke was fired (it is still there afterwards), then won with the Nuke fired (that one is gone).
+# The log: "MobileCampaign: bought" twice; "stop 1 lost" then "stop 1 won"; the pictures of the shelf.
+60 waita Campaign
++5 option TestCampaign reset
++5 option TestCampaign money 2500
++5 tapa Campaign
++20 waita stop:1
++5 tapa Supplies
++20 waita buy:Nuke
++10 shot shelf
++5 tapa buy:Nuke
++10 tapa buy:Baby Nuke
++10 shot bought
++5 gonea buy:Death's Head
++10 shot cannot_afford
++5 tapa Back
++20 waita stop:1
++5 tapa stop:1
++20 waita Start stop
++10 shot card_with_supplies
++5 tapa Start stop
++30 waita FIRE
++10 option TestWeapon Baby Nuke
++5 option TestAim 45
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita FIRE
++10 option TestKillAll 1
++20 waita CampaignLost
++30 shot lost
++5 tapa Map
++30 waita stop:1
++5 tapa Supplies
++20 waita SuppliesList
++10 shot shelf_after_losing
++5 tapa Back
++20 waita stop:1
++5 tapa stop:1
++20 waita Start stop
++5 tapa Start stop
++30 waita FIRE
++10 option TestWeapon Nuke
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignWon
++30 shot won
++5 tapa Map
++30 waita stop:1
++5 tapa Supplies
++20 waita SuppliesList
++10 shot shelf_after_winning
++10 quit

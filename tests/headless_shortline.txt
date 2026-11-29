@@ -1,0 +1,29 @@
+# The Standard game's aim help (Scorched3D for Android 19 to 23): the real flight of the shot - as the gun
+# stands, with this power, in this wind - of which only the first steps count.  Version 19 drew them as a line
+# as short as the line along the barrel was in version 18; since version 22 the game sets a hoop - the gate -
+# six along them, and since version 23 that is the only mark there is.  Seen from the side (LOOK, near), with
+# the power as the round set it, then low, then high: the hoop leaves the barrel's direction sooner with
+# little power, later with much.
+# The log: "AimAssist: aim help 0 (the first steps of the flight, no more)" and "AimAssist: aim mark: the gate
+# (one hoop 6 along the flight)".
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 waita Mode:Standard
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestSize 1
++5 tapa VIEW
++40 waita ViewLook
++5 tapa ZoomIn
++10 tapa ZoomIn
++10 tapa ZoomIn
++25 shot line_as_set
++5 draga 0 400 20 Power
++25 shot line_low_power
++5 draga 0 -400 20 Power
++25 shot line_high_power
++10 quit

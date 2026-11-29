@@ -1,0 +1,17 @@
+# The tank chooser of the profile: every one of the game's models in its tile, whole - nothing of it cut - the
+# chosen one turning.  The pictures go down the list.
+60 waita Profile
++5 tapa Profile
++5 waita Your name
++40 shot tanks_1
++5 draga 0 -500 12 ProfileList
++15 shot tanks_2
++5 draga 0 -500 12 ProfileList
++15 shot tanks_3
++5 draga 0 -500 12 ProfileList
++15 shot tanks_4
++5 draga 0 -500 12 ProfileList
++15 shot tanks_5
++5 draga 0 -500 12 ProfileList
++15 shot tanks_6
++10 quit

@@ -1,0 +1,46 @@
+# An update over version 23: a home directory left by it - its unpacked game data, with the Apocalypse mod's
+# folder; its settings; a profile that has the Apocalypse game set up for "Play" and for a game with friends
+# and a land chosen for each; and a game it saved by itself - with this version's APK.  The game data is
+# unpacked again and the mod's folder is deleted from it (the APK's list assets/s3d_removed.txt); the old
+# version's saved game is not offered (the rules are part of a game, and every version so far changed them);
+# the profile's name and numbers stay; "Play" has no choice of game any more; a game is set up, its first shop
+# left, a turn played, the app sent to the background and back, and the game left: now there is a game to
+# continue.  Looked at afterwards: the home has no data/globalmods/apoc any more, the profile is without the
+# four lines of the choice (setupMod, friendsMod, setupLand1, friendsLand1) and has the land that was chosen
+# for the classic game, and the log says "200 files of an earlier version removed".
+100 shot menu
++500 waita Play
++2500 gonea Continue
++300 shot menu_start
++300 tapa Play
++800 waita Start game
++300 gonea Apocalypse
++300 gonea Classic
++800 shot setup
++300 tapa Start game
++3000 waita BuyFirst
++2500 shot shop
++300 tapa Play
++3000 waita FIRE
++2500 shot turn
++300 tapa Weapon
++1200 shot weapons
++300 trya Close
++800 tapa FIRE
++800 gonea FIRE
++3000 shot fired
++500 waita TurnOrScore
++1500 background
++2500 expect_still
++0 foreground
++2500 shot resumed
++500 trya MENU
++500 trya ResultsMenu
++1000 tapa Leave game
++800 tapa Leave
++1500 waita Continue
++1500 shot menu_again
++300 key 4
++500 waita Quit
++300 tapa Quit
++6000 shot after_quit

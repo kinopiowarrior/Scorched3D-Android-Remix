@@ -1,0 +1,76 @@
+# Version 15's weapons in target practice (run with S3D_TEST_WIND=0 and a land without a roof), part one:
+# Wind-up Mouse, Snowball, Bowling Ball, Fireworks, Freeze Bomb, Time Bomb.  What the log has to have
+# (tests/tools/items15.py checks it):
+#   Wind-up Mouse  "Walker: Wind-up Mouse ends at ... (it got there)" and an explosion of size 6 by a target
+#   Snowball       "Roller: Snowball has rolled N and goes off at stage S" (S of 1 or more on the slope it is
+#                  thrown at here) and an explosion of the stage's size
+#   Bowling Ball   no explosion that hurts; "Knock: Bowling Ball knocks player ..." when it meets a tank
+#   Fireworks      the burst (size 5, hurt 0, 26 up) and twelve star explosions of size 4
+#   Freeze Bomb    "FreezeBlast: player N is frozen for 1", "Ice: player N is frozen" and a turn later "has thawed"
+#   Time Bomb      "PlaceThing: Time Bomb of player ...", at once "ThingTurn: Time Bomb ... ticks, 1 to go",
+#                  and when the next turn is over "... goes off" and "Explosion: Time Bomb Blast size 16.0"
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Wind-up Mouse
++5 option TestAim 14
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++8 shot mouse_runs
++40 waita TurnOrScore
++10 option TestWeapon Snowball
++5 option TestAim 20
++5 tapa FIRE
++5 gonea FIRE
++20 shot snowball_rolls
++40 shot snowball_later
++40 waita TurnOrScore
++10 option TestWeapon Bowling Ball
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++25 shot bowling_rolls
++40 waita TurnOrScore
++10 option TestWeapon Fireworks
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++3 shot fireworks_burst
++14 shot fireworks_stars
++40 waita TurnOrScore
++10 option TestWeapon Freeze Bomb
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++8 shot freeze
++40 waita TurnOrScore
++10 shot frozen_turn
++10 option TestWeapon Tracer
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot thawed
++10 option TestWeapon Time Bomb
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++10 shot timebomb_placed
++40 waita TurnOrScore
++10 shot timebomb_ticking
++10 option TestWeapon Tracer
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++3 shot timebomb_goes
++40 waita TurnOrScore
++10 quit

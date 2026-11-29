@@ -1,0 +1,30 @@
+# A round that is over while its last shots do not end (version 24).  Run with S3D_TEST_OLDFIRE=1 (the fires
+# of a town as they were before this version: they feed themselves for minutes), S3D_TEST_TURNCAP=20,
+# S3D_TEST_BLASTLOG=1, S3D_TEST_TWIST=14 and
+# S3D_TEST_LANDSCAPE="Apoc City,data/landscapes/texcity1_storm.xml,1234" (in the environment itself).
+# A Meteor Shower over the town; five seconds later, with the shower still coming down and the town alight,
+# every tank is taken off the land ("option TestKillAll 1"): the round is over, and the game waits for what is
+# still going on before it shows the scores - but no longer than it waits for a turn's shots (here 20 seconds):
+# then all of it is taken away and the scores come.  The log has "ServerStateFinishWait: the round's last
+# shots are still going on after 20 seconds: stopped".
+#   tests/tools/items24.py roundcap <log>
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa 5
++5 tapa Rich
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++50 shot burning
++2 option TestKillAll 1
++60 shot over
++60 waita Next round
++10 shot scores
++10 quit

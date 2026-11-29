@@ -1,0 +1,21 @@
+# A round on one land in one look (Scorched3D for Android 26, for the ten lands that came from the Toy Box mod):
+# target practice against three targets on the land that S3D_TEST_LANDSCAPE names ("name,look file,number" - a
+# name with a blank in it has to be in the environment of the shell that starts the test), a picture of it, a
+# Missile at the target furthest off, a picture afterwards.  Run with S3D_TEST_LAND_MERGE=1: every list the land
+# is drawn from is checked against its patches.  tests/tools/items26.py land <log> <name> reads the log.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 3
++5 tapa Rounds:1
++5 tapa Start game
++40 waita FIRE
++30 shot land
++5 option TestWeapon Missile
++5 option TestAim far
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++20 shot after
++10 quit

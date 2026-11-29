@@ -1,0 +1,37 @@
+# The cavern: a land with a roof over it and water under it (run with S3D_TEST_LANDSCAPE=cavern).  The roof is
+# drawn twice a frame - as it is, and upside down for its picture in the water.  The second time it used to be
+# drawn with its arrays of normals and texture places switched on but never pointed at the roof's data: the
+# graphics driver then read whatever those arrays pointed at last, 1089 corners of it, and on a phone that ended
+# the game now and then (README, "The crash on the phone").  In the checking build every draw call is looked at
+# before it goes to the driver ("ERROR: arraycheck" in the log); the pictures show the cavern and its water.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
+# (a Spotter Drone over the tank: a small thing drawn from an array of its own just before the water - what the
+# roof's arrays then pointed at)
++5 option TestGive Spotter Drone
++10 shot cavern
+# look around: the picture in the water is drawn again whenever the view moves
++5 tapa VIEW
++40 waita ViewLook
++5 draga -231 0 10 GameView
++12 draga 0 150 10 GameView
++25 shot cavern_look
++5 draga 0 -150 10 GameView
++12 draga 231 0 10 GameView
++20 tapa VIEW
++10 waita ViewFree
++5 tapa VIEW
++20 waita ViewAim
+# a shot, and the next turn
++5 option TestWeapon Baby Missile
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot cavern_after
++10 quit

@@ -1,0 +1,41 @@
+# The land drawn in a few draws (version 21) and patch by patch ("option TestSwitch10 1"): the same picture?
+# From the turn's own view, the whole land from above, low and near, and from far.  Waves and smoke stand still.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++100 option TestSwitch6 1
++2 option TestSwitch7 1
++40 shot a_n1
++1 option TestSwitch10 1
++1 shot a_old
++1 option TestSwitch10 0
++1 shot a_n2
++2 option TestView 200 48 -1
++40 shot b_n1
++1 option TestSwitch10 1
++1 shot b_old
++1 option TestSwitch10 0
++1 shot b_n2
++2 option TestView 200 12 40 128 128
++40 shot c_n1
++1 option TestSwitch10 1
++1 shot c_old
++1 option TestSwitch10 0
++1 shot c_n2
++2 option TestView 20 70 320 128 128
++40 shot d_n1
++1 option TestSwitch10 1
++1 shot d_old
++1 option TestSwitch10 0
++1 shot d_n2
++2 option TestView 110 4 150 128 128
++40 shot e_n1
++1 option TestSwitch10 1
++1 shot e_old
++1 option TestSwitch10 0
++1 shot e_n2
++4 quit

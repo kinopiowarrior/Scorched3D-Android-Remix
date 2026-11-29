@@ -1,0 +1,51 @@
+# The small print of two rows (Scorched3D for Android 25): "Mode" and "Twists" say in a sentence what they choose,
+# on the Play screen and on the host's page of Play with Friends -
+#   Mode:   "Standard: giant tanks, an aim hoop. Easy: smaller tanks, an aim line."
+#   Twists: "A random event changes the rules each round."
+# (the phone's choice among four each).  On a screen on its side each stands under its row, on an upright one
+# under the row's name with the choices under it.  The script opens Play (pictures: as it opens; with Easy
+# chosen; with targets for opponents, where the twists cannot be chosen and their line is paler; with the twists
+# off), then the host's page (as it opens, with Easy, and rolled up to its end), and then starts a game from Play
+# as it was left - Easy, twists on, hard computer players - as far as its first turn: the rows that moved down
+# still choose what they say.  The log then has "[ui] small print of Mode: ..." and "... of Twists: ..." for each
+# page (how many lines, how wide in how much room, the words), no "[ui] the label ... is cut short", and the
+# game's "tank size 150" and a twist for its first round.  tests/tools/about25.py <log> wide|narrow reads it.
+# Run it both ways up (1334x600, 600x1334) and on a wider and a squarer screen.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 waita About:Mode
++5 waita About:Twists
++10 shot play
++5 tapa Mode:Easy
++10 shot play_easy
++5 tapa Targets
++10 shot play_targets
++5 tapa Hard
++5 tapa Off
++10 shot play_off
++5 tapa On
++10 shot play_on
++5 tapa Back
++10 waita Play with Friends
++5 tapa Play with Friends
++30 waita Start hosting
++5 waita About:Twists
++5 waita About:Mode
++10 shot host
++5 tapa Mode:Easy
++10 shot host_easy
++5 tapa Mode:Standard
++5 draga 0 -600 20 Mode:Standard
++25 shot host_low
++5 tapa Close
++10 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++20 shot shop
++10 tapa Play
++30 waita FIRE
++30 shot turn
++10 quit

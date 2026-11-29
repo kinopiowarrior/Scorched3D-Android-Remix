@@ -1,0 +1,49 @@
+# Under the dirt, a computer player.  The player drops Tons Of Dirt on the nearest one (the test gives the dirt
+# and aims).  A buried computer player used to skip every turn from there on; now it fires its Riot Bombs -
+# every tank has them, they never run out - until it is out, and goes on with the game.  The AI's log has
+# "tank burried" / "no shot found: digging ..." / "setting weapon Riot Bomb", and no "skipping".
+# (The player's own tank under the dirt: headless_bury_me.txt.)
+60 waita Play
++5 tapa Play
++20 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++5 option TestAILog 1
++5 option TestGive Ton Of Dirt
++5 option TestWeapon Ton Of Dirt
++5 option TestAim 1
++10 shot dirt_aimed
++5 tapa FIRE
++5 gonea FIRE
++60 waita YourMove
++10 shot dirt1
++5 option TestWeapon Ton Of Dirt
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++60 waita YourMove
++10 shot dirt2
+# the buried one digs; the player marks time with the small weapon, fired short
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita YourMove
++10 shot dig1
++5 trya FIRE
++5 gonea FIRE
++60 waita YourMove
++10 shot dig2
++5 trya FIRE
++5 gonea FIRE
++60 waita YourMove
++10 shot dig3
++5 trya FIRE
++5 gonea FIRE
++60 waita YourMove
++10 shot dig4
++10 quit

@@ -1,0 +1,80 @@
+# A town on fire (version 24): the report of 21 November 2026 - "I used meteor shower and something kept getting
+# damaged at 0 so it didn't end".  Six Meteor Showers over Apoc City in its stormy look, in a round of Twisters,
+# as in the report.  Run with
+#   S3D_TEST_LANDSCAPE="Apoc City,data/landscapes/texcity1_storm.xml,1234" (set in the environment itself: a
+#   land's name with a blank does not go through RUN_ENV), S3D_TEST_TWIST=14, S3D_TEST_BLASTLOG=1,
+#   S3D_TEST_SHOTTIME=1.
+# The buildings of the town lands have a small fire of their own ("burnaction").  It reaches back to the
+# building two seconds later, and as the game was that took a few tenths of the building's life ("0" in red
+# over it) and set its fire off again - a farm of 50 burnt some ninety times, the offices in the middle of the
+# town two and three hundred times each, and a turn went on for four minutes and more.  Since version 24 a
+# building loses a third of its life to every fire that sets it alight: nothing has a fire more than three
+# times, and a turn's fires end.  The log has, for every turn, "ServerTurns: the shots went on for N seconds"
+# and, for every fire on a thing of the land, "Burn: <thing> <id> at x,y: <damage> of <life> by <weapon>".
+#   tests/tools/items24.py townfire <log>
+# The same script with S3D_TEST_OLDFIRE=1 (the fires as they were) and S3D_TEST_TURNCAP=40 is the test of what
+# ends a turn that does not end - the game stops a turn's shots after a minute and a half (here: 40 seconds),
+# on every phone at once, and goes on:
+#   tests/tools/items24.py turncap <log>
+60 waita Play
++5 tapa Play
++20 waita Start game
+# (no choice of game any more: every game is the classic game)
++5 gonea Apocalypse
++5 tapa 5
++5 tapa Rich
++5 tapa Rounds:1
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++80 shot m1_1
++120 shot m1_2
++200 shot m1_3
++100 waita TurnOrScore
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++80 shot m2_1
++120 shot m2_2
++200 shot m2_3
++100 waita TurnOrScore
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++80 shot m3_1
++120 shot m3_2
++200 shot m3_3
++100 waita TurnOrScore
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++80 shot m4_1
++120 shot m4_2
++200 shot m4_3
++100 waita TurnOrScore
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++80 shot m5_1
++120 shot m5_2
++200 shot m5_3
++100 waita TurnOrScore
++5 option TestGive Meteor Shower
++5 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++80 shot m6_1
++120 shot m6_2
++200 shot m6_3
++100 waita TurnOrScore
++10 quit

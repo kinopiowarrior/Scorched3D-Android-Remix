@@ -1,0 +1,74 @@
+# Version 15's weapons in target practice, part two: Thunder Cloud, Pillar, Tornado, Supply Flare, Bounty.
+#   Thunder Cloud  "PlaceThing: Thunder Cloud ...", then at the end of this turn and of the next two
+#                  "ThingTurn: Thunder Cloud ... strikes N" - and "has rained itself out" at the third
+#   Pillar         four "Explosion: Pillar size 4.0 hurt 0.00" and "Reseat: player N rises to H", H growing
+#   Tornado        "Tornado: Tornado from ... goes ...", "Tornado: player N is picked up", "... is let go"
+#   Supply Flare   the crate comes down; the Baby Missile after it breaks it: "Prize: player N gets C x W"
+#   Bounty         "BountyTag: a price on player N", "Bounty: a price of 10000 on player N"
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Thunder Cloud
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++10 shot cloud_placed
++40 waita TurnOrScore
++10 shot cloud_turn1
++10 option TestWeapon Tracer
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot cloud_turn2
++10 option TestWeapon Tracer
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot cloud_turn3
++10 option TestWeapon Pillar
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++10 shot pillar_rising
++30 shot pillar_up
++40 waita TurnOrScore
++10 option TestWeapon Tornado
++5 option TestAim 6
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++15 shot tornado_1
++40 shot tornado_2
++40 waita TurnOrScore
++10 option TestWeapon Supply Flare
++5 option TestAim 10
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++60 shot crate_falls
++40 waita TurnOrScore
++10 shot crate_landed
++10 option TestWeapon Baby Missile
++5 option TestAim 10
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++4 shot crate_broken
++40 waita TurnOrScore
++10 option TestWeapon Bounty
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++8 shot bounty
++40 waita TurnOrScore
++10 shot wanted_turn
++10 quit

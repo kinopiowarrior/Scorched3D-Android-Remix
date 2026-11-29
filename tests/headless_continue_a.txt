@@ -1,0 +1,21 @@
+# The automatic save, part one: a game into its second round, then the app goes to the background and away
+60 waita Play
++5 tapa Play
++10 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 tapa FIRE
++5 gonea FIRE
++60 option TestKillAll 1
++5 waita Next round
++10 tapa Next round
++10 waita Play
++10 tapa Play
++10 waita FIRE
++30 pause
++30 shot before_quit
++10 quit

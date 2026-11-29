@@ -1,0 +1,36 @@
+# Land and match length (Scorched3D for Android 18): the Play set-up has "Land" - Any, or one of the game's lands
+# chosen from a list with their pictures - and "Rounds" (1 or 3).  The list has two groups: the lands for any
+# number of tanks, and after them the six that were made for four tanks or more.  This one: the classic game on
+# the Castle (one of the lands that came over from the Apocalypse mod; one of the six), a match of one round
+# against three targets.  ("seeka": the list is rolled on until what is named shows - wherever it is in it.)
+# The log then has "MobileGame: starting Target practice: 1 round, land Castle" and "Landscape: Castle (...".
+60 waita Play
++5 tapa Play
++20 waita Start game
++10 shot setup
++5 tapa Land
++20 waita land:any
++5 waita lands:any
++10 shot picker_1
++5 seeka 0 -300 12 LandList | lands:crowd
++15 shot picker_2
++5 seeka 0 -300 12 LandList | land:Castle
++15 shot picker_3
++5 tapa land:Castle
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start game
++5 tapa Rounds:1
++5 tapa Targets
++5 tapa 3
++10 shot setup_castle
++5 tapa Start game
++30 waita FIRE
++15 shot castle
++5 option TestWeapon Missile
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot after
++10 quit

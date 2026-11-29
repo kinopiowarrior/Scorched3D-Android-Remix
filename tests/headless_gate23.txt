@@ -1,0 +1,41 @@
+# The gate is the one aim mark (Scorched3D for Android 23: "remove the other aim mark options in the settings,
+# gate is the default for normal").  Versions 20 to 22 let a standard game's mark be chosen - twenty-eight of
+# them at the end - in the round's menu ("Aim marks") and in Settings ("Aim mark"), and kept the choice in the
+# profile ("aimMark", "marksOf").  Now a standard game draws the gate - one hoop, six along the first of the
+# flight - and nothing is there to choose.
+# Run with a home whose profile version 22 wrote with another mark chosen (scripts/run_gate23.sh makes one:
+# aimMark=3, marksOf=22).  Here: a standard round; the hoop from behind the gun and from the side; the round's
+# menu, which has Settings and no "Aim marks"; Settings, which has no row for it.  The log has "AimAssist: aim
+# mark: the gate (one hoop 6 along the flight)"; the profile that is written afterwards has neither line.
+# (tests/tools/items23.py gate <log> <profile>)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 waita Mode:Standard
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++15 shot aim_gate
++5 option TestGun 40 70 800
++15 shot aim_gate_high
++5 tapa VIEW
++40 waita ViewLook
++5 tapa ZoomIn
++10 tapa ZoomIn
++10 tapa ZoomIn
++25 waita MyTank
++15 shot look_gate
++5 tapa MENU
++10 waita Settings
++5 gonea Aim marks
++15 shot menu
++10 tapa Settings
++20 waita Done
++5 gonea AimMarkNext
++5 gonea AimMark:Gate
++15 shot settings
++10 tapa Done
++25 shot end
++10 quit

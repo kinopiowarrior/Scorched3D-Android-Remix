@@ -1,0 +1,31 @@
+# The aiming aids: a shot fired as the gun stands (a miss) - the spotter's line among the lines at the top left
+# and "Last shot: ..." above the weapon on the next turn, the orange trail of the shot under the new
+# line - then an aimed hit and the number that rises from the tank (pictures hit2a..c).
+60 waita Play
++5 tapa Play
++20 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 shot turn1
++5 tapa FIRE
++5 gonea FIRE
++25 shot flight1
++25 shot landed1
++30 waita TurnOrScore
++15 shot turn2
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot turn2_aimed
++5 tapa FIRE
++5 gonea FIRE
++30 shot flight2
++12 shot hit2a
++12 shot hit2b
++12 shot hit2c
++30 waita TurnOrScore
++15 shot turn3
++10 quit

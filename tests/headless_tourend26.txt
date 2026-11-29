@@ -1,0 +1,86 @@
+# The campaign's last stop, won for the first time (Scorched3D for Android 26): the card that says so reads "That
+# was the last stop of the tour: the league is yours." - and no longer goes on "A second tour is still being
+# built.": none is.  The profile is given every star but the last stop's ("option TestCampaign set ..."), the
+# last stop is started from the menu ("... play 18"), the computer's tanks are made weak ("TestWeak 1") and
+# Missiles are aimed at them until the stop is won.  The picture "won" is the card.
+60 waita Campaign
++5 option TestCampaign set 777777777777777770
++5 option TestCampaign play 18
++40 waita FIRE
++10 option TestWeak 1
++20 shot begin
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestGive Missile
++5 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignWon
++30 shot won
++10 quit

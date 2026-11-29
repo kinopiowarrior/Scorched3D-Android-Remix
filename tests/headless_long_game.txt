@@ -1,0 +1,358 @@
+# A long game for soak tests (address sanitizer, leaks): a whole game and the start of the next,
+# played the way a hand would - swipes, steppers, the power bar, other weapons, both views, pinches,
+# the menus - whatever the computer players do meanwhile.  Every round of the script waits for the game
+# to want something (a turn, the shop, the scores) and does what fits; the rest finds nothing and goes on.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 drag 1 700 300 800 280 15
++8 trya NextWeapon
++15 shot t00
++5 trya FIRE
++5 gonea FIRE
++50 shot a00
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya Weapon
++15 trya Close
++8 trya PowerDown
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya MENU
++15 trya Resume
++8 trya TurnRight
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya Status
++15 trya Close
++8 drag 1 800 320 760 360 15
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya VIEW
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya Weapon
++15 trya Close
++8 pinch 800 360 300 150 20
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya BarrelUp
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya MENU
++15 trya Resume
++8 drag 1 900 300 780 330 15
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya Status
++15 trya Close
++8 trya PowerUp
++15 shot t08
++5 trya FIRE
++5 gonea FIRE
++50 shot a08
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya Weapon
++15 trya Close
++8 trya TurnLeft
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 drag 1 700 300 800 280 15
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya PowerDown
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya MENU
++15 trya Resume
++8 trya TurnRight
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya Status
++15 trya Close
++8 trya Weapon
++15 trya Close
++8 drag 1 800 320 760 360 15
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya VIEW
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 pinch 800 360 300 150 20
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya BarrelUp
++15 shot t16
++5 trya FIRE
++5 gonea FIRE
++50 shot a16
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya MENU
++15 trya Resume
++8 trya Weapon
++15 trya Close
++8 drag 1 900 300 780 330 15
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya Status
++15 trya Close
++8 trya PowerUp
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya TurnLeft
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 drag 1 700 300 800 280 15
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya Weapon
++15 trya Close
++8 trya PowerDown
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya MENU
++15 trya Resume
++8 trya TurnRight
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya Status
++15 trya Close
++8 drag 1 800 320 760 360 15
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya VIEW
++8 trya NextWeapon
++15 shot t24
++5 trya FIRE
++5 gonea FIRE
++50 shot a24
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya Weapon
++15 trya Close
++8 pinch 800 360 300 150 20
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya BarrelUp
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 trya MENU
++15 trya Resume
++8 drag 1 900 300 780 330 15
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya Status
++15 trya Close
++8 trya PowerUp
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Play
++8 trya Weapon
++15 trya Close
++8 trya TurnLeft
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Buy
++8 trya Play
++8 drag 1 700 300 800 280 15
++8 trya NextWeapon
++5 trya FIRE
++5 gonea FIRE
++30 waita YourMove
++8 trya Next round
++8 trya Play again
++8 trya BuyFirst
++8 trya Sell
++8 trya Play
++8 trya PowerDown
++5 trya FIRE
++5 gonea FIRE
++60 waita YourMove
++10 trya MENU
++10 trya ResultsMenu
++10 trya ShopMenu
++20 shot menu
++10 tapa Leave game
++10 tapa Leave
++10 waita Play with Friends
++30 shot end
++10 quit

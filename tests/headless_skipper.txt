@@ -1,0 +1,42 @@
+# Six Skippers at the targets of target practice.  A Skipper that hits a tank square on must set off one bang
+# there (50 with the phone's rules) and the other four further along its way: the log has a line for every
+# bang ("Explosion: Skipper size 4.0 hurt 1.00 at x,y") and for every hit ("Ted takes 50.0, 100.0 left").
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 3
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Skipper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 shot s1
++60 waita TurnOrScore
++10 option TestWeapon Skipper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Skipper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Skipper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Skipper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Skipper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 quit

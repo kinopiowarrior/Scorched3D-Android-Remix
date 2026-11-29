@@ -1,0 +1,24 @@
+# A Repair Bot bought in a real game.  Run with S3D_TEST_WIND=0 and S3D_TEST_OFFER="Missile,Repair Bot,Anchor"
+# (what every shop sells).  The player's own Missile, fired straight up, comes down on the player's tank; as the
+# next turn begins the log has "Gear: a Repair Bot mends player N by 10" and the picture "mended" a tank with
+# a spanner tag under its name.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++10 shot shop
++5 tapa buy:Missile
++5 tapa buy:Repair Bot
++5 tapa buy:Anchor
++10 shot bought
++5 tapa Play
++30 waita FIRE
++10 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++30 waita FIRE
++8 shot mended
++10 quit

@@ -1,0 +1,36 @@
+# The automatic save after other games, part one: a game is begun and left, then a game is set up and
+# played into its second round, and the app goes away.  (The tanks of the second game have other numbers than
+# those a freshly started app gives: part two - headless_continue_kill_b.txt - takes the game up all the same.)
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 tapa FIRE
++5 gonea FIRE
++30 waita TurnOrScore
++10 trya MENU
++15 tapa Leave game
++10 trya Leave
++10 waita Play with Friends
++10 tapa Play
++20 waita Start game
++5 tapa Their skill:Normal
++10 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++10 waita FIRE
++20 tapa FIRE
++5 gonea FIRE
++60 option TestKillAll 1
++5 waita Next round
++10 tapa Next round
++10 waita Play
++10 trya BuyFirst
++10 tapa Play
++10 waita FIRE
++30 pause
++30 shot before_quit
++10 quit

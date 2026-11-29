@@ -1,0 +1,110 @@
+# Every weapon, Classic game, the hidden ones, part 3 of 6: accessories of the game's data that are weapons
+# and that nobody can buy or fire, set off one after another beside the target furthest off
+# ("option TestInvoke <name>": as if the player had set them off).  The log has "AdminSimAction: <name> set
+# off at ..." twice for each - the game's own side and the phone's.  Written by tests/tools/make_crash_tests.py.
+#   Small Bldg, SmallBldgBurn, LgBldgDebris, Large Bldg, LargeBldgBurn, SkyScraperDebris, Skyscraper, Stadium, Fallout Damage1, Fallout Damage2, Fallout Damage3, Fallout Damage4, Fallout Sparkle, Fallout Sparkles, Nuclear Fallout, Nuclear Plant, Farm, FarmBurn, SpurtBlob, Flame Spurt, Satellite Crash, Acid_Small, Acid_Medium, GiveExtraLife
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Small Bldg
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SmallBldgBurn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke LgBldgDebris
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Large Bldg
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke LargeBldgBurn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SkyScraperDebris
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Skyscraper
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Stadium
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fallout Damage1
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fallout Damage2
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fallout Damage3
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fallout Damage4
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fallout Sparkle
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fallout Sparkles
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Nuclear Fallout
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Nuclear Plant
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Farm
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke FarmBurn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SpurtBlob
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Flame Spurt
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Satellite Crash
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Acid_Small
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Acid_Medium
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveExtraLife
++110 trya Next round
++60 shot end
++10 quit

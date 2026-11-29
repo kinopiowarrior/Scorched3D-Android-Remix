@@ -1,0 +1,51 @@
+Lands that came from old Scorched3D mods (Scorched3D for Android, versions 19 to 21, and 26)
+
+The folders here hold the lands of four mods made for Scorched3D 40.x / 41, converted for the game of this
+port (engine 44.3) by tools/import_mod_lands.py.  Each mod's files keep their own licence:
+
+  shockmod/    ShockMod, Copyright 2004 Michael Carwile ("ShockWave"), with help from Bobirov and the authors
+               named in authors.txt.  Creative Commons Attribution-ShareAlike 2.0 - license.txt.  12 lands.
+  scavenger/   Scavenger Hunt, (c) 2006 Paul Vint ("cbx550f").  GNU General Public License - COPYING.  12 lands
+               (two more in its list, "icebergs1" and "icebergs2", are the game's own Icebergs under the names
+               an older version of the game had for it; the game has them already).
+  opscorch/    Operation: Scorched v0.2.  GNU General Public License - license.txt.  2 lands.
+  toybox/      Toy Box 4.01 by Brain Damage, with the authors named in "toy box credits.txt".  The mod's credits
+               put what its lands use - its XML, the height maps of "europe" and "maya pyramid", the textures of
+               the "8 bit are enought" look - under Creative Commons Attribution-ShareAlike 2.0: "license
+               creative commons.txt".  (Its other licence, "license not commercial.txt", is for six weapon
+               models and sounds, none of which are here.)  9 lands: sunken,
+               merged islands, alps, rippled surface, europe, atoll, maya pyramid, hell cave, swamp.  They
+               have no buildings and no figures: land, water and sky.  One event went with the conversion, a
+               "Meteor Strike" that fired a weapon of the mod's own game.
+
+Each folder keeps the mod's own layout under it, with the files its lands use and no others.  What was changed:
+
+  - every file name inside the lands' XML files was rewritten to where the file is now (data/modlands/<mod>/...);
+  - the list of a placement file no longer has <placements> around it (40.x wrote it so, 44.3 does not read it);
+  - tags that engine 44.3 no longer reads were taken out: <surround>, <texture4>, <lowestlandheight>, flocks and
+    a fleet of ships written the 40.x way, a list of sounds, tanks set down by a placement file;
+  - the water section of the looks was rewritten for 44.3 (four wave colours, a light and foam from the game's
+    default look in place of wavecolor / wavetexture1 / wavetexture2);
+  - the things that stand on the lands - buildings, walls, sandbags, vehicles, parked aircraft, shooting targets,
+    trees - stand there as the mods placed them and can be destroyed; but the lines that named a weapon, shield
+    or parachute of the mod's own game (what happened when a thing was destroyed, burnt or run into) are gone,
+    because the Classic game has not got those: nothing follows when one of them goes;
+  - the events that fired the mods' own weapons are gone for the same reason (supply drops, paratroopers and
+    tanks from the sky, the scoring of Operation: Scorched's missions);
+  - the figures of people - guards and prisoners on Alcatraz, soldiers and mechanics on the airfields - stand
+    there as the mods placed them, but with other faces.  The mods' textures had photographs of real people's
+    faces on the figures' heads (accessories/people/guard.bmp, prisoner.bmp, infiltrator.bmp,
+    accessories/paratrooper/trooper.bmp and .png).  Those parts of the textures were painted over with simple
+    drawn faces - nobody's - by tools/import_mod_lands.py; the rest of the textures is the mods' own.  (Version
+    19 had left the figures out altogether.)
+
+  - the three real buildings that Scavenger Hunt stood on its map of North America to be shot at - the White
+    House, the Canadian Parliament and the CN Tower - have been taken off (version 21): their models are not
+    in the game.  The Great Lakes, which the mod painted on the land as the picture under the tower, are
+    still painted there - by a placed thing that is only that picture.  The zeppelin over Titan, which the
+    mod called "WhiteHouse" and turned into that building's ruin when it was shot down, is called Zeppelin
+    and stays a zeppelin.
+
+The pictures of these lands in the list (data/landscapes/modland-*.jpg) were made from the game by
+tools/land_pictures.py.  tools/import_mod_lands.py check <game dir> reads these lands without the game: every file
+they name is there, and every weapon an event fires is one the Classic game has.

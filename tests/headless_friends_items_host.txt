@@ -1,0 +1,40 @@
+# Play with Friends with version 14's things, the host: two phones and two computer players in two teams.
+# Run with S3D_TEST_WIND=0 and S3D_TEST_OFFER="Air Strike,Chain Lightning,Big Shove,Swapper,Weather Rocket"
+# (every shop's selection, on both phones), and headless_friends_items_join.txt about 25 s after this one.
+# This phone buys and fires an Air Strike, a Big Shove and a Swapper, one a turn, at whoever is nearest; the
+# other phone fires its own three in the same turns.  What matters is that the two phones saw the same game:
+# scripts-v14/pair14.sh compares the lines "Explosion:", "TankShove:", "TankSwap:", "ChainBolt:" and
+# "WeatherChange:" of the two logs - every blast at the same place, every tank moved by as much, the same
+# two tanks swapped, the same bolts, the same wind.
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Two teams
++20 tapa Start hosting
++10 waita BuyFirst
++20 shot h_shop
++5 tapa buy:Air Strike
++5 tapa buy:Big Shove
++5 tapa buy:Swapper
++10 tapa Play
++10 waita TurnHere
++10 option TestWeapon Air Strike
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Big Shove
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Swapper
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++30 option TestKillAll 1
++5 waita ResultsMenu
++20 shot h_results
++120 quit

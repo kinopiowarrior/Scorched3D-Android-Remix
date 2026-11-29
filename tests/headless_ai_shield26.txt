@@ -1,0 +1,102 @@
+# The computer players and a tank behind a shield (Scorched3D for Android 26): a game of one round against three
+# hard ones in which every shop sells a Heavy Shield and what beats one.  Run with S3D_TEST_WIND=0,
+# S3D_TEST_BLASTLOG=1 and
+#   S3D_TEST_OFFER="Missile,Heavy Shield,Nuke,Sandhog,Hot Napalm,Roller MIRV,Roller Pit,Inferno Cage,Infiltrator"
+# Up to version 25 a computer player of a standard game that lobbed at a tank with a shield up never thought its
+# shot close: the shot it works out ends on the shield, a giant tank's Heavy Shield is 12 wide, and close was
+# under 10 from the tank.  So it called every such lob "far" and threw its small weapon, turn after turn.  Close
+# is counted from the shield's edge now (TankAICurrentMove.cpp).  The player buys a Heavy Shield as well and marks
+# time with the small weapon, fired short, for as long as its tank stands.  The log has what each of them bought
+# ("TankAI - Fred buys: ..."), what it thought of every lob ("TankAI - close distance to target" / "far ...")
+# and what it fired ("Shot: Fred fires ...").  tests/tools/items26.py aishield <log> reads it; the same script
+# run by version 25's binary shows what it was like before.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Mode:Standard
++5 tapa 3
++5 tapa Hard
++5 tapa Rich
++5 tapa Twists:Off
++5 tapa Rounds:1
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 option TestBuy Heavy Shield
++20 shot shop
++10 tapa Play
++30 waita FIRE
++5 option TestAILog 1
++20 shot turn1
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++20 shot end
++10 quit

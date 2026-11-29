@@ -1,0 +1,11 @@
+# The reporter, 2 of 3: the start after a run that ended as it should not have.  The menu opens with the note of
+# that run; it can be handed to the phone's share sheet and put away.
++2500 waita ReportOpen
++500 shot report
++300 tapa SendReport
++2500 expect_started 1
++300 shot report_sent
++300 tapa CloseReport
++500 gonea ReportOpen
++300 waita Play
++300 destroy

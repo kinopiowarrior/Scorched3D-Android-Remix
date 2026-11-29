@@ -1,0 +1,36 @@
+# An update over version 24 (Scorched3D for Android 25): a home directory left by it - its unpacked game data,
+# its settings, its profile, and a game it saved by itself - with this version's APK.  The game data is unpacked
+# again (the APK is another one) and nothing is deleted from it: this version has every file that one had.
+# Version 25 changed nothing of the game itself - two lines of small print on two screens - and kept the game's
+# version as it was (DefinesScorched.hpp), so the game that version 24 saved IS offered, unlike after every update
+# before: "Continue" is on the menu, it is taken up in its shop, a turn is played, the app is sent to the
+# background and back, and the game is left - still there to continue.  Looked at afterwards: the log has
+# "extracting game data", no "files of an earlier version removed", nothing about a saved game that cannot be
+# read; tests/tools/about25.py continue <log>.
+100 shot menu
++500 waita Continue
++500 shot menu_start
++300 tapa Continue
++3000 waita Play
++2500 shot shop
++300 tapa Play
++3000 waita FIRE
++2500 shot turn
++300 tapa FIRE
++800 gonea FIRE
++3000 shot fired
++500 waita TurnOrScore
++1500 background
++2500 expect_still
++0 foreground
++2500 shot resumed
++500 trya MENU
++500 trya ResultsMenu
++1000 tapa Leave game
++800 tapa Leave
++1500 waita Continue
++1500 shot menu_again
++300 key 4
++500 waita Quit
++300 tapa Quit
++6000 shot after_quit

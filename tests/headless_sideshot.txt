@@ -1,0 +1,46 @@
+# A shot watched from the look to the side (target practice: nobody fires back; a tap on the eye: LOOK, the view
+# swings to the tank's side).  From there the camera does not swing round to follow the shot: the picture stays
+# as it is while the shot is inside it (the first shot, aimed at a target: pictures of its flight), and opens up
+# - the camera further off, looking further along - when the shot would fly out of it (the second: full power);
+# the turn after is back at the look as the player left it.  A shot that flies off the map into the wall at
+# its edge gets a word from the spotter too ("off the map"); one that comes down far beyond a tank is called
+# "long" of that tank.  Either way there is a "Last shot" line at the next turn.
+# (Not under a roof: on a land that has one - the caverns - a shot at full power goes off up there, and the
+# spotter has no word for that yet.  The wait for the "Last shot" line then fails; the land is drawn anew for
+# every run.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa Start game
++30 waita FIRE
++5 tapa VIEW
++40 waita LookFromRight
++2 shot side_aim
++5 option TestAim 1
++25 shot side_aimed
++5 tapa FIRE
++5 gonea FIRE
++6 shot flight1
++10 shot flight2
++10 shot flight3
++10 shot flight4
++15 shot flight5
++40 waita FIRE
++30 shot turn2
+# the long shot: full power, the barrel as it is
++5 draga 0 -260 10 Power
++20 shot long_aim
++5 tapa FIRE
++5 gonea FIRE
++8 shot long1
++12 shot long2
++12 shot long3
++12 shot long4
++15 shot long5
++15 shot long6
++20 shot long7
++40 waita FIRE
++5 waita LastShot
++30 shot turn3
++10 quit

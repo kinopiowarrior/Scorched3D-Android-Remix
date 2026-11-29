@@ -1,0 +1,57 @@
+# Weapons of many parts dropped on the targets of target practice: a shot's first part on a tank counts in
+# full, the later ones a third, a ninth ... (common/HouseRules.cpp).  The log has a line for every hit:
+# a Baby Roller on a tank reads "takes 40.0", "takes 13.3", "takes 4.4", "takes 1.5" - and, by the original
+# rules, would have been eight times a kill.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 3
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Baby Roller
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Roller
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Heavy Roller
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Leap Frog
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Baby Sandhog
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon MIRV
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Baby Roller
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Leap Frog
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Roller
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 quit

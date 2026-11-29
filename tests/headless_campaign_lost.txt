@@ -1,0 +1,68 @@
+# The campaign: a stop that is lost (the first puzzle, its five shots fired well short), the card that says
+# so, "Again" starts it anew; leaving it from the menu goes back to the map; then the first stop lost with
+# the player's tank destroyed.  The log has "MobileCampaign: stop 3 lost" once and "stop 1 lost" once,
+# and "MobileCampaign: stop 3 (" twice.
+60 waita Campaign
++5 option TestCampaign reset
++5 option TestCampaign open
++5 tapa Campaign
++20 waita stop:3
++5 tapa stop:3
++20 waita Start stop
++10 shot puzzle_card
++5 tapa Start stop
++30 waita FIRE
++15 shot puzzle_begin
++10 option TestWeapon Missile
++5 option TestAim 45
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 45
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 45
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 45
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 45
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 45
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignLost
++30 shot lost
++5 tapa Again
++30 waita FIRE
++15 shot again
++5 tapa MENU
++15 shot menu
++5 tapa Leave game
++10 shot leave
++5 trya Leave
++30 waita stop:3
++10 shot map_after_leaving
++5 tapa stop:1
++20 waita Start stop
++5 tapa Start stop
++30 waita FIRE
++10 option TestKillAll 1
++20 waita CampaignLost
++30 shot destroyed
++5 tapa Map
++30 waita stop:1
++10 shot map_end
++10 quit

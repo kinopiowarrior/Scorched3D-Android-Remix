@@ -1,0 +1,48 @@
+# "How to play": through the card's steps with the gestures it asks for
+60 waita How to play
++5 tapa How to play
++30 waita TutorialNext
++30 shot t0_welcome
++5 tapa TutorialNext
++30 shot t1_turn
++5 draga 300 0 15 GameView
++30 draga 300 0 15 GameView
++40 shot t2_barrel
++5 draga 0 -200 15 GameView
++30 draga 0 -200 15 GameView
++40 shot t3_power
++5 draga 0 150 20 Power
++40 shot t4_target
++5 tapa FIRE
++5 gonea FIRE
++30 shot t5_watch
++10 waita FIRE
++40 shot t6_again
++5 tapa FIRE
++5 gonea FIRE
++10 waita FIRE
++10 tapa FIRE
++5 gonea FIRE
++10 waita FIRE
++10 tapa FIRE
++5 gonea FIRE
++10 waita FIRE
++10 tapa FIRE
++5 gonea FIRE
++10 waita FIRE
++40 shot t7_wind
++5 tapa TutorialNext
++30 shot t8_view
++5 tapa TutorialNext
++30 shot t9_weapons
++5 tapa TutorialNext
++30 shot t10_done
++5 tapa Keep practising
++30 shot t11_practice
++5 tapa MENU
++20 shot t12_menu
++5 tapa Leave the tutorial
++10 tapa Leave
++5 waita Play with Friends
++30 shot t13_home
++10 quit

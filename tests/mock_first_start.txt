@@ -1,0 +1,5 @@
+# first start: data extraction with a progress bar, then the main menu
+3 shot progress_a
+30 shot progress_b
++20000 shot menu
++500 destroy

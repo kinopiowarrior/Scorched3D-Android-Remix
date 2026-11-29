@@ -1,0 +1,50 @@
+# Play with Friends, the other phone: finds the game, joins it without a dialog, buys something in the shop
+# before the first round, types a message in the second round's shop, answers the host with the reply it is
+# offered, plays along to the end and into the next game
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++20 shot j_list
++5 tapa JoinGame
+# the shop before the first round: this phone's own selection
++10 waita BuyFirst
++20 shot j_shop1
++5 tapa BuyFirst
++10 tapa Play
++10 waita TurnHere
++30 shot j_round1
+# (a word to the host every few seconds until the round is over: the host waits for one before it goes on
+# and ends the round)
++5 waitr 120 ResultsMenu | Chat | ChatLine
++30 shot j_results1
++5 waita Play
++20 shot j_shop
++5 tapa ShopChat
++15 shot j_chat
++5 tapa Type a message
++15 text See you on the hill
++40 shot j_typed
++5 tapa Send
++15 shot j_typed_sent
++5 tapa Play
++10 gonea Play
+# (the second round, into which the phones come together: the host says something, an answer is offered
+# here, one tap sends it)
++5 waita Reply
++5 shot j_reply_offer
++5 tapa Reply
++15 shot j_replied
++5 waita Play
++10 tapa Play
++10 gonea Play
++5 waita Leave
++60 shot j_final
+# the next game: its first shop, then the first turn - for both phones at once
++5 waita BuyFirst
++20 shot j_again_shop
++5 tapa Play
++10 waita TurnHere
++30 shot j_again
++300 shot j_again_later
++10 quit

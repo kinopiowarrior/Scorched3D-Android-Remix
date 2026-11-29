@@ -1,0 +1,11 @@
+# The reporter, 1 of 3: a crash as a phone has them - a wild store on the game's thread in the middle of a round.
+# The handler writes crash.txt (signal, stack, state, the log's last lines) and the process dies of the signal.
++2500 waita Play
++300 tapa Play
++800 waita Start game
++300 tapa Start game
++3000 waita BuyFirst
++500 trya BuyFirst
++300 trya Play
++500 waita YourMove
++2500 crash

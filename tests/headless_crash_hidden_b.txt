@@ -1,0 +1,110 @@
+# Every weapon, Classic game, the hidden ones, part 2 of 6: accessories of the game's data that are weapons
+# and that nobody can buy or fire, set off one after another beside the target furthest off
+# ("option TestInvoke <name>": as if the player had set them off).  The log has "AdminSimAction: <name> set
+# off at ..." twice for each - the game's own side and the phone's.  Written by tests/tools/make_crash_tests.py.
+#   DirtColumn, Hornet1, Hornet2, Hornet3, MountainDirt, MountainSegment, MagmaChunk, AshChunk, Smoke-Orange, SatLaser, SatTriLaser, SatDigLaser, SatTransLaser, SatFunkLaser, SatSegment, Time Bomb Blast, Time Bomb Turn, Thunder Cloud Turn, Supply Crate Prize, Twist Keg, Twist Crate, Twist Tornado, Twist Bolt, Screams
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke DirtColumn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Hornet1
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Hornet2
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Hornet3
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke MountainDirt
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke MountainSegment
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke MagmaChunk
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke AshChunk
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Smoke-Orange
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SatLaser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SatTriLaser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SatDigLaser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SatTransLaser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SatFunkLaser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SatSegment
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Time Bomb Blast
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Time Bomb Turn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Thunder Cloud Turn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Supply Crate Prize
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Keg
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Crate
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Tornado
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Bolt
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Screams
++110 trya Next round
++60 shot end
++10 quit

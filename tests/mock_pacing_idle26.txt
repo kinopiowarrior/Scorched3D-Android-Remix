@@ -1,0 +1,18 @@
+# Frame pacing with "Frame rate" 12 (low enough for the software renderer's ~50 ms frames) on a 60/120 Hz display:
+# S3D_TEST_REFRESH=60,120, display.xml FramesPerSecondLimit=12 - and IdleFramesPerSecond=10, as a phone has it
+# that had an older version: Scorched3D for Android 26 no longer reads it.  There is no idle rate any more: the
+# menu that nobody touches is drawn 12 times a second, where versions up to 25 went to 10 after a moment and to
+# half the idle rate after half a minute.
+60 shot menu_a
+# nobody touches the menu: 12 fps still, evenly (5 refreshes of the display's 60 Hz to a frame)
++6000 expect_fps 11 13 3000
++0 expect_steady 3000
++0 expect_display 60
+# more than half a minute of that: 12 still
++32000 expect_fps 11 13 3000
+# a finger held down: 12
++0 down 0 160 140
++2000 expect_fps 11 13 1500
++0 expect_steady 1500
++0 up 0
++300 destroy

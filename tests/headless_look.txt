@@ -1,0 +1,35 @@
+# A game as "Play" sets it up: through the first shop, the first turn and a shot (for looking at the controls)
+60 waita Play
++5 tapa Play
++10 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++40 shot turn
++5 draga 200 0 20 GameView
++40 shot turned
++5 draga 0 -120 20 GameView
++40 shot raised
++5 tapa TurnRight
++10 tapa PowerDown
++10 tapa PowerDown
++10 shot before_fire
++5 tapa FIRE
++5 gonea FIRE
++40 shot flight1
++60 shot flight2
++60 shot flight3
++10 waita FIRE
++30 shot turn2
++5 tapa VIEW
++60 shot look
++5 tapa MENU
++20 shot menu
++5 tapa Resume
++10 tapa Status
++20 shot items
++5 tapa Close
++20 quit

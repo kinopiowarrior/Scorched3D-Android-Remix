@@ -1,0 +1,79 @@
+# What the game does per second in the places a player spends time (Scorched3D for Android 20) - not a test that
+# passes or fails: a tour for scripts/run_load.sh, which runs it with S3D_TEST_LOAD=1 (the test backend's "[load]"
+# line for every second: frames drawn, the rate asked for, CPU time) and tests/tools/glcount.c (the draw calls and
+# the textures sent in every second), and prints a table by the "PHASE" marks below
+# (tests/tools/load_report.py).
+#   menu_idle      the main menu, nobody touching
+#   menu_touch     the main menu with a finger moving on it (the full frame rate)
+#   card_idle      the Play screen over it
+#   picker_open    the list of lands just opened (its first pictures)
+#   picker_idle    the list, nobody touching
+#   picker_scroll  the list rolled to its end, row after row coming into view
+#   picker_back    and rolled back (every picture has been shown once)
+#   shop           the shop before the first round
+#   round_idle     a round, the player's turn, nobody touching
+#   round_aim      a finger moving on the land
+#   round_shot     the shot, and the opponents' turns after it
+#   round_deep     the player's turn again, left alone for more than half a minute
+60 waita Play
++30 log PHASE menu_idle
++150 log PHASE menu_touch
++1 drag 9 1250 200 1350 300 240
++245 log PHASE -
++1 tapa Play
++20 waita Start game
++45 log PHASE card_idle
++150 log PHASE -
++5 tapa Twists:Off
++5 log PHASE picker_open
++1 tapa Land
++20 waita land:any
++45 log PHASE picker_idle
++150 log PHASE picker_scroll
++1 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 draga 0 -330 40 LandList
++50 shot picker_end
++3 log PHASE picker_back
++1 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 draga 0 330 40 LandList
++50 log PHASE -
++1 waita land:any
++3 tapa land:any
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++45 log PHASE shop
++150 log PHASE -
++1 tapa Play
++30 waita FIRE
++60 log PHASE round_idle
++150 log PHASE round_aim
++1 drag 9 700 250 900 300 240
++245 log PHASE -
++40 shot round
++5 log PHASE round_shot
++1 tapa FIRE
++5 gonea FIRE
++40 waita FIRE
++2 log PHASE round_wait
++1100 log PHASE round_deep
++150 log PHASE -
++5 quit

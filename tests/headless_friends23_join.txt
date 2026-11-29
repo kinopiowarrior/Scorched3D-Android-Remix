@@ -1,0 +1,81 @@
+# Play with Friends with version 23's twelve weapons, the other phone (see headless_friends23_host.txt): joins,
+# buys - a Heavy Shield and parachutes too - and fires, one a turn:
+#   1  a Laser at the host's tank ("Player")
+#   2  raises its Mirror Shield;       the weapon that never runs out, 60 short of the host's tank
+#   3  a Laser at the host's tank again
+#   4  raises its Heavy Shield again;  a Roller Pit, 40 short of the host's tank
+#   5  a Roller MIRV, lobbed high the same way (one that meets the ground before the top of its flight is
+#      a dud, as the game's own MIRVs are)
+#   6  a Lightning Strike
+#   7  a Meteor Shower
+#   8  a Lightning Storm
+#   9  a Self Destruct
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++20 shot j_shop
++5 option TestBuy Laser
++5 option TestBuy Heavy Shield
++5 option TestBuy Parachute
++5 option TestBuy Mirror Shield
++5 option TestBuy Roller MIRV
++5 option TestBuy Roller Pit
++5 option TestBuy Lightning Strike
++5 option TestBuy Meteor Shower
++5 option TestBuy Lightning Storm
++5 option TestBuy Self Destruct
++20 shot j_bought
++10 tapa Play
++10 waita TurnHere
++10 option TestWeapon Laser
++5 option TestAim 1 @Player
++5 trya FIRE
++5 gonea FIRE
++12 shot j_laser1
++40 waita TurnOrScore
++10 option TestShield Mirror Shield
++10 shot j_mirror
++10 option TestWeapon Baby Missile
++5 option TestAim 60 @Player
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Laser
++5 option TestAim 1 @Player
++5 trya FIRE
++5 gonea FIRE
++12 shot j_laser2
++40 waita TurnOrScore
++10 option TestShield Heavy Shield
++10 option TestWeapon Roller Pit
++5 option TestAim 40 @Player
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Roller MIRV
++5 option TestAim 40 @Player
++5 option TestGun same 70 600
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Lightning Strike
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Meteor Shower
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Lightning Storm
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Self Destruct
++5 trya FIRE
++5 gonea FIRE
++40 waita Leave
++20 shot j_results
++60 quit

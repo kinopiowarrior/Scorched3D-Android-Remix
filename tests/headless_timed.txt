@@ -1,0 +1,28 @@
+# A timed game on one phone: every turn has twenty seconds.  The clock stands over the FIRE button with a ring
+# round it; the round's twist is a chip at the top that says what it means when it is tapped; and when the
+# time has run down without a shot the tank fires the way it is aimed
+# ("TouchControls: the turn's time is up ...: fired as aimed").
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa On
++5 tapa 20 s
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 waita TurnTime
++5 shot turn_clock
++5 waita Twist
++5 tapa Twist
++20 shot twist_explained
++5 gonea FIRE
++5 log the tank fired without a finger
++10 shot fired
++40 waita TurnOrScore
++30 waita FIRE
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 quit

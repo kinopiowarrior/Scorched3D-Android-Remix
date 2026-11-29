@@ -1,0 +1,132 @@
+diff --git a/src/gl/fpe.c b/src/gl/fpe.c
+index a3d0d27..b83d4e2 100644
+--- a/src/gl/fpe.c
++++ b/src/gl/fpe.c
+@@ -857,10 +857,119 @@ static int fpe_linestrip_by_elements(GLenum mode, GLint first, GLsizei count) {
+     return 1;
+ }
+ 
++// Scorched3D for Android: a check for builds with AddressSanitizer.
++//
++// For every vertex of a draw call a GLES driver reads what each enabled
++// array holds.  An array that is enabled but still points at something
++// else - a smaller array, one that is gone - makes the driver read past the
++// end of that memory.  On a phone that is a crash now and then (the driver
++// copies the arrays: the fault is in its memcpy); on Linux nothing shows,
++// and the sanitizer does not see what the driver reads.  So here, just
++// before the draw call goes to the driver, everything it is about to read
++// is looked at: the indices, and for each array the program uses the
++// stretch from the lowest to the highest vertex.  Anything that is not
++// readable is written out once per kind, with the place it was drawn from.
++#if defined(__SANITIZE_ADDRESS__)
++#define S3D_ARRAY_CHECK 1
++#elif defined(__has_feature)
++#if __has_feature(address_sanitizer)
++#define S3D_ARRAY_CHECK 1
++#endif
++#endif
++#ifdef S3D_ARRAY_CHECK
++#include <sanitizer/asan_interface.h>
++#include <sanitizer/common_interface_defs.h>
++static unsigned long s3d_array_bad = 0, s3d_array_draws = 0;
++static void s3d_array_summary(void) {
++    fprintf(stderr, "[arraycheck] %lu draw calls looked at, %lu arrays not readable\n", s3d_array_draws, s3d_array_bad);
++}
++static int s3d_array_type_size(GLenum type) {
++    switch(type) {
++        case GL_BYTE: case GL_UNSIGNED_BYTE: return 1;
++        case GL_SHORT: case GL_UNSIGNED_SHORT: return 2;
++        case GL_DOUBLE: return 8;
++        default: return 4;
++    }
++}
++// (each kind of finding once: the same draw comes every frame)
++static int s3d_array_first(unsigned long key) {
++    static unsigned long seen[64];
++    static int count = 0;
++    for (int i=0; i<count; i++) if (seen[i]==key) return 0;
++    if (count==64) return 0;
++    seen[count++] = key;
++    return 1;
++}
++static void s3d_array_check(const char* call, int first, int count, GLenum type, const void* indices) {
++    if (count<=0 || hardext.esversion==1) return;
++    if (!s3d_array_draws++) atexit(s3d_array_summary);
++    program_t *glprogram = glstate->gleshard->glprogram;
++    if (!glprogram) return;
++    int imin = first, imax = first+count-1;
++    // (a list of gl4es's own with its indices in a buffer object of the
++    // driver: "indices" is a place in that buffer, not memory to look at)
++    if (type && glstate->bind_buffer.want_index) return;
++    if (type) {
++        size_t isize = (type==GL_UNSIGNED_INT)?4:2;
++        void *bad = __asan_region_is_poisoned((void*)indices, (size_t)count*isize);
++        if (bad) {
++            s3d_array_bad++;
++            if (s3d_array_first(0x1000000ul+isize)) {
++                fprintf(stderr, "ERROR: arraycheck: %s: the %d indices (%d bytes at %p) are not readable from %p on\n",
++                    call, count, (int)(count*isize), indices, bad);
++                __sanitizer_print_stack_trace();
++            }
++            return;
++        }
++        if (type==GL_UNSIGNED_INT) getminmax_indices_ui((const GLuint*)indices, &imax, &imin, count);
++        else getminmax_indices_us((const GLushort*)indices, &imax, &imin, count);
++    }
++    for (int i=0; i<hardext.maxvattrib; i++) {
++        if (!glprogram->va_size[i]) continue;
++        vertexattrib_t *v = &glstate->gleshard->vertexattrib[i];
++        if (!v->enabled) continue;
++        int esize = ((v->size==GL_BGRA)?4:v->size)*s3d_array_type_size(v->type);
++        int stride = v->stride?v->stride:esize;
++        size_t from = (size_t)imin*(size_t)stride, len = (size_t)(imax-imin)*(size_t)stride+(size_t)esize;
++        if (v->real_buffer) {
++            // in a buffer object of the driver: inside it?
++            glbuffer_t *b = glstate->vao->vertexattrib[i].buffer;
++            if (b && b->real_buffer==v->real_buffer) {
++                size_t end = (size_t)(uintptr_t)v->pointer+from+len;
++                if (end>(size_t)b->size) {
++                    s3d_array_bad++;
++                    if (s3d_array_first(0x2000000ul+(unsigned long)i*4096ul+(unsigned long)stride))
++                    {
++                        fprintf(stderr, "ERROR: arraycheck: %s: array %d (size %d, stride %d) for vertices %d to %d ends %lu bytes past the end of buffer object %u (%lu bytes)\n",
++                            call, i, v->size, stride, imin, imax, (unsigned long)(end-(size_t)b->size), b->buffer, (unsigned long)b->size);
++                        __sanitizer_print_stack_trace();
++                    }
++                }
++            }
++        } else {
++            const char *p = (const char*)v->pointer+from;
++            void *bad = __asan_region_is_poisoned((void*)p, len);
++            if (bad) {
++                s3d_array_bad++;
++                if (s3d_array_first(0x3000000ul+(unsigned long)i*4096ul+(unsigned long)stride)) {
++                    fprintf(stderr, "ERROR: arraycheck: %s: array %d (size %d, stride %d) for vertices %d to %d: %lu bytes at %p are not readable from %p on (%ld bytes in)\n",
++                        call, i, v->size, stride, imin, imax, (unsigned long)len, p, bad, (long)((const char*)bad-p));
++                    __asan_describe_address(bad);
++                    __sanitizer_print_stack_trace();
++                }
++            }
++        }
++    }
++}
++#else
++#define s3d_array_check(call, first, count, type, indices)
++#endif
++
+ void APIENTRY_GL4ES fpe_glDrawArrays(GLenum mode, GLint first, GLsizei count) {
+     DBG(printf("fpe_glDrawArrays(%s, %d, %d), program=%d, instanceID=%u\n", PrintEnum(mode), first, count, glstate->glsl->program, glstate->instanceID);)
+     scratch_t scratch = {0};
+     realize_glenv(mode==GL_POINTS, first, count, 0, NULL, &scratch);
++    s3d_array_check("glDrawArrays", first, count, 0, NULL);
+     LOAD_GLES(glDrawArrays);
+     if(!fpe_linestrip_by_elements(mode, first, count))
+         gles_glDrawArrays(mode, first, count);
+@@ -871,6 +980,7 @@ void APIENTRY_GL4ES fpe_glDrawElements(GLenum mode, GLsizei count, GLenum type,
+     DBG(printf("fpe_glDrawElements(%s, %d, %s, %p), program=%d, instanceID=%u\n", PrintEnum(mode), count, PrintEnum(type), indices, glstate->glsl->program, glstate->instanceID);)
+     scratch_t scratch = {0};
+     realize_glenv(mode==GL_POINTS, 0, count, type, indices, &scratch);
++    s3d_array_check("glDrawElements", 0, count, type, indices);
+     LOAD_GLES(glDrawElements);
+     int use_vbo = 0;
+     if(glstate->vao->elements && glstate->vao->elements->real_buffer && indices>=glstate->vao->elements->data && indices<=((void*)((char*)glstate->vao->elements->data+glstate->vao->elements->size))) {

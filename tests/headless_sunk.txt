@@ -1,0 +1,39 @@
+# A tank whose gun is under water still gets its aim line and its landing mark.  The player's own Sinkhole,
+# fired straight up twice in a real game (no wind: S3D_TEST_WIND=0; the fixed land of the other tests, where the player
+# starts near the shore), comes down on the player's tank: the pit goes below the level of the sea, and the tank
+# stands in it under water.  Real shots do not mind water; the aim guide used to end every flight at the water,
+# and so had nothing to show for a gun under it (found when a whirlwind set a tank down in the shallows).  The
+# log then has "test aim at ..., expected to land ..." for the turn in the pit - before version 16 the test's aim
+# was refused there ("TestAim far: NOT set").
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestGive Sinkhole
++5 option TestWeapon Sinkhole
++5 option TestGun 0 90 300
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
+# (and once more: deeper, to be well under the water)
++10 option TestGive Sinkhole
++5 option TestWeapon Sinkhole
++5 option TestGun 0 90 300
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 shot sunk
++5 option TestWeapon Baby Missile
++5 option TestAim far
++10 shot sunk_aim
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot sunk_after
++10 quit

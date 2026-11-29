@@ -1,0 +1,39 @@
+diff --git a/src/gl/glstate.c b/src/gl/glstate.c
+index 03931f3..ab7585e 100644
+--- a/src/gl/glstate.c
++++ b/src/gl/glstate.c
+@@ -210,6 +210,17 @@ void* NewGLState(void* shared_glstate, int es2only) {
+         glstate->fpe_state = (fpe_state_t*)calloc(1, sizeof(fpe_state_t));
+         glstate->glsl->es2 = es2only;
+         fpe_Init(glstate);
++        for (int i=0; i<MAX_TEX; i++) {
++            glstate->fpe_state->texenv[i].texsrcrgb0 = FPE_SRC_TEXTURE;
++            glstate->fpe_state->texenv[i].texsrcalpha0 = FPE_SRC_TEXTURE;
++            glstate->fpe_state->texenv[i].texsrcrgb1 = FPE_SRC_PREVIOUS;
++            glstate->fpe_state->texenv[i].texsrcalpha1 = FPE_SRC_PREVIOUS;
++            glstate->fpe_state->texenv[i].texsrcrgb2 = FPE_SRC_CONSTANT;
++            glstate->fpe_state->texenv[i].texsrcalpha2 = FPE_SRC_CONSTANT;
++            glstate->fpe_state->texenv[i].texoprgb0 = FPE_OP_SRCCOLOR;
++            glstate->fpe_state->texenv[i].texoprgb1 = FPE_OP_SRCCOLOR;
++            glstate->fpe_state->texcombine[i] = FPE_CR_MODULATE | (FPE_CR_MODULATE<<4);
++        }
+     }
+ 
+     // init the matrix tracking
+@@ -336,6 +347,8 @@ void* NewGLState(void* shared_glstate, int es2only) {
+     // TexEnv
+     for (int i=0; i<hardext.maxtex; i++) {
+         glstate->texenv[i].env.mode = GL_MODULATE;
++        /* GL default for GL_COMBINE_RGB / GL_COMBINE_ALPHA is GL_MODULATE */
++        glstate->texenv[i].env.combine_rgb = glstate->texenv[i].env.combine_alpha = GL_MODULATE;
+         glstate->texenv[i].env.rgb_scale = 1.0f;
+         glstate->texenv[i].env.alpha_scale = 1.0f;
+         glstate->texenv[i].env.src0_rgb = glstate->texenv[i].env.src0_alpha = GL_TEXTURE;
+@@ -374,6 +387,7 @@ void* NewGLState(void* shared_glstate, int es2only) {
+             glstate->fpe_state->texenv[i].texsrcalpha2 = FPE_SRC_CONSTANT;
+             glstate->fpe_state->texenv[i].texoprgb0 = FPE_OP_SRCCOLOR;
+             glstate->fpe_state->texenv[i].texoprgb1 = FPE_OP_SRCCOLOR;
++            glstate->fpe_state->texcombine[i] = FPE_CR_MODULATE | (FPE_CR_MODULATE<<4);
+         }
+         if(globals4es.shaderblend) {
+             glstate->fpe_state->blendsrcrgb = FPE_BLEND_ONE;

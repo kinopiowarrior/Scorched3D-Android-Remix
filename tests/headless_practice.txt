@@ -1,0 +1,45 @@
+# Target practice in the classic game: "Targets" on the set-up screen - every weapon, no shop, nothing at stake
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++20 shot setup_practice
++5 tapa Start game
++30 waita FIRE
++30 shot turn
++5 tapa Weapon
++20 shot weapons_all
++5 draga 0 -520 20 weapon:Missile
++20 shot weapons_all2
+# (the list is by size; with version 15's things there is more of it before the Popcorn)
++5 draga 0 -520 20 weapon:Fireworks
++20 shot weapons_all3
+# (and more again since the twists' own weapons joined the list: the Baby Nuke is what is in view here)
++5 draga 0 -520 20 weapon:Baby Nuke
++20 shot weapons_all4
++5 draga 0 -520 20 Close
++5 trya Close
++5 tapa Status
++20 shot items
++5 trya Close
++10 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++10 waita TurnOrScore
++10 option TestKillAll 1
++5 waita Next round
++60 shot results1
++5 tapa Next round
++10 waita FIRE
++10 option TestKillAll 1
++5 waita Next round
++10 tapa Next round
++10 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++90 shot final
++5 tapa Menu
++5 waita Play with Friends
++5 tapa Profile
++30 shot profile
++10 quit

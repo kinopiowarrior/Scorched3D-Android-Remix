@@ -1,0 +1,33 @@
+# A profile left by version 17 under version 18: what it had chosen and version 18 no longer offers.  Run with
+# a home folder whose .scorched3d/mobileprofile.txt has setupMoney=0 (Tight), setupRounds=3 (10 rounds),
+# setupTankSize=3 (Giant), friendsRounds=2 (5 rounds), friendsTankSize=2 and keptTank=<a tank> - and "tank"
+# naming one of the fourteen tanks version 17 kept as prizes, with no star won.
+# Play then shows Mode Standard, Rounds 3 and Money Normal; the host's page Rounds 3 and Mode Standard; the
+# profile's chooser has the tank chosen, without a lock anywhere.  A game is started: "MobileGame: starting
+# Classic: 3 rounds, land any" and "... rules of this round: ... tank size 300 ... rounds 3 ... aim guide 0".
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 waita Mode:Standard
++10 shot play
++5 tapa Back
++10 waita Play with Friends
++5 tapa Play with Friends
++30 waita Start hosting
++10 shot host
++5 tapa Close
++10 waita Profile
++5 tapa Profile
++30 shot profile
++5 tapa Done
++10 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++10 shot shop
++5 tapa Play
++30 waita FIRE
++20 shot round
++10 quit

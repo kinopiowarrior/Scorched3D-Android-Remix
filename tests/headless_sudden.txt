@@ -1,0 +1,47 @@
+# Sudden death: from a turn on (the tenth, in a real game) everything hurts double.  Run with S3D_TEST_SUDDEN=3
+# and S3D_TEST_WIND=0: target practice - where it otherwise never comes - with sudden death from the third turn.
+# Two Baby Missiles on a target: "takes 47.5" each (and a little for the drop into the crater).  Then the game
+# says "Sudden death" ("TouchControls: sudden death (round 1, turn 3)" in the log); the third finishes that
+# target, and the fourth, on one nobody has touched, reads "takes 95.0".  What one shot may take of a tank is
+# doubled with the rest: the Nuke at the end, on a whole target, is the end of it at one go - "takes 150.0, 0.0
+# left" - which no shot is before sudden death.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++40 shot sudden_death
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 option TestWeapon Nuke
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++100 waita TurnOrScore
++10 shot after_nuke
++10 quit

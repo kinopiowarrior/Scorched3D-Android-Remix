@@ -1,0 +1,98 @@
+# The computer players and version 23's twelve weapons, in a Classic game of one round against three hard ones.
+# Run with S3D_TEST_WIND=0, S3D_TEST_BLASTLOG=1 and
+#   S3D_TEST_OFFER="Missile,Infiltrator,RPG,Roller MIRV,Roller Pit,Angry Mole,Inferno Cage,Self Destruct,Mirror Shield,Earthquake,Meteor Shower,Lightning Strike,Lightning Storm"
+# (what every shop sells).  A computer player takes from its shop what it can fire as it fires its own big
+# things - a shell that is lobbed and does its work where it comes down (HouseRules::aiUse): of the twelve the
+# Roller MIRV, the Roller Pit, the Inferno Cage and the Infiltrator.  It leaves alone what is not aimed
+# (Earthquake, Meteor Shower, Lightning Strike, Lightning Storm), a gun (RPG), a trick (Angry Mole), the Self
+# Destruct - and the Mirror Shield, which is no shield for a tank without one.  The log has what each of them
+# bought ("TankAI - Fred buys: ...") and fired ("Shot: Fred fires ...").
+# The pictures "shop*" are the shop with the twelve in it.  The player buys nothing and marks time with the
+# small weapon, fired short, for as long as its tank stands - which is not long.
+# (No strong shield is on sale here.  With one - every tank behind a Heavy Shield - the computer players of a
+# standard game never call a shot "close" and stay with their small weapon: a fault that came with the giant
+# tanks of version 18, found with this test and not mended in version 23.  See the README.)
+# (tests/tools/items23.py ai <log>)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa 3
++5 tapa Hard
++5 tapa Rich
++5 tapa Twists:Off
++5 tapa Rounds:1
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++20 shot shop1
++5 draga 0 -420 20 BuyFirst
++25 shot shop2
++5 draga 0 -420 20 buy:Self Destruct
++25 shot shop3
++5 draga 0 -300 20 buy:Meteor Shower
++25 shot shop4
++10 tapa Play
++30 waita FIRE
++5 option TestAILog 1
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++10 shot after
++10 quit

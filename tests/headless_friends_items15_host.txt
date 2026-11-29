@@ -1,0 +1,60 @@
+# Play with Friends with version 15's things, the host: two phones and two computer players in two teams.
+# Run with S3D_TEST_WIND=0 and
+#   S3D_TEST_OFFER="Time Bomb,Wind-up Mouse,Snowball,Bowling Ball,Fireworks,Thunder Cloud,Tornado,Freeze Bomb,Pillar,Supply Flare,Bounty"
+# (every shop's selection, on both phones), and headless_friends_items15_join.txt about 25 s after this one.
+# This phone buys and fires a Wind-up Mouse, a Time Bomb, a Bowling Ball, a Freeze Bomb and a Tornado, one a
+# turn, at whoever is nearest; the other phone fires its own things in the same turns.  What matters is that
+# the two phones saw the same game: the lines the game's things leave in the two logs ("Explosion:",
+# "TankShove:", "Walker:", "Roller:", "Knock:", "FreezeBlast:", "Ice:", "PlaceThing:", "ThingTurn:",
+# "ThingStrike:", "Reseat:", "Tornado:", "Prize:", "Bounty:") have to be the same, line for line - every
+# blast at the same place, every tank moved, frozen, struck or carried off the same.
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Two teams
++20 tapa Start hosting
++10 waita BuyFirst
++20 shot h_shop
++5 tapa buy:Bowling Ball
++5 tapa buy:Wind-up Mouse
++5 tapa buy:Tornado
++5 draga 0 -330 12 buy:Tornado
++20 tapa buy:Time Bomb
++5 draga 0 -330 12 buy:Time Bomb
++20 tapa buy:Freeze Bomb
++10 shot h_bought
++10 tapa Play
++10 waita TurnHere
++10 option TestWeapon Wind-up Mouse
++5 option TestAim 12
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Time Bomb
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Bowling Ball
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Freeze Bomb
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Tornado
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 option TestKillAll 1
++5 waita ResultsMenu
++20 shot h_results
++120 quit

@@ -1,0 +1,109 @@
+
+This form is to show the authors credits and also to give special thanks for
+contributing to shockmod v3.1
+
+
+==================================================================================================================+
+Lead Moderator:         Michael Carwile  AKA:  .-*<ShoCkwaVe>*-.                                                  |
+                                                                                                                  |
+__________________________________________________________________________________________________________________+
+	Projectile Models:                                                                                        |
+                                                                                                                  |
+			- fusionbarrel, grenade, shockbomblet, rollercage, neener                                 |
+                        - firebarrel, fusionbarrel, grenade, plasmaball,                                          |
+                        - surfacerocket, tntbomb, falcon, hellfire.                                               |
+                                                                                                                  |
+__________________________________________________________________________________________________________________+
+	Landscapes:                                                                                               |
+			- arizonaislands, foothills, hillmounds, 3 hills, hightide, islandchain,                  |
+                          Flooded Hills, stretchedhills, river, trenchhills,                                      |
+                          highpeaks, ravine, wilderness, Mountains, mole hills. ruins                             |
+__________________________________________________________________________________________________________________+
+ Explosion Textures:                                                                                              |
+			- acidfire, sparkring, plasmaspark, iceimpact, sparkring, lavaflow, exp06                 |
+              lavaflow, vertigo, lightflare, redburst, expwave.                                                   |
+                                                                                                                  |
+ Landscape Texturesets:  dirtandnrock, stormy                                                                     |
+                                                                                                                  |
+__________________________________________________________________________________________________________________+
+        codes:          - All custom accessory code unless stated otherwise.                                      |
+__________________________________________________________________________________________________________________+
+        sounds:                                                                                                   |
+                                                                                                                  |
+            explosions - acidfire.wav, errupt.wav, fireballhit.wav,                                               |
+                         grenade.wav, lavaflow.wav, medium.wav, napalm.wav,                                       |
+                         overkill2.wav, overkill.wav, radiation.wav, radiationhit.wav,                            |
+                         shock.wav, small.wav, sparkhit.wav, thunder.wav, tickbomb.wav,                           |
+                         xlarge.wav, flamethrow.wav, bhit.wav, tank.wav                                           |
+                         exp.wav, ord.wav, acid.wav, smallshock.wav                                               |
+                                                                                                                  |
+            sheilds    - activate1.wav, activate2.wav, activate3.wav, activmag2.wav,                              |
+                         activmag.wav, hit2.wav, hit.wav.                                                         |
+                                                                                                                  |
+            shoot      - cannon.wav, small.wav, large.wav, launch.wav, tracer.wav                                 |
+                                                                                                                  |
+            misc       - neener.wav                                                                               |
+__________________________________________________________________________________________________________________+
+        sheilds:                                                                                                  |
+                        - Jedi Sheild, Jedi Mag, energy Sheild ,energy mag                                        |
+                        - warlord sheild, warlord mag.                                                            |
+__________________________________________________________________________________________________________________+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+==================================================================================================================+
+Co-Moderator:           Robert Hand AKA: Bobirov  **(Special Thanks to Robert Hand)**                             |
+                                                                                                                  |
+__________________________________________________________________________________________________________________+
+                           Teaching Code,                                                                         |
+       Special Thanks:   - distributing shockmod,                                                                 |
+                           Hosting Previous "official" shockmod servers                                           |
+                           Overall helping make shockmod possible for everyone.                                   |
+__________________________________________________________________________________________________________________+
+       Apoc weapons:     - Dirt Wall, Suicide Bomb, Fatman, Landscaper, Quicksand,                                |
+                           Gas Code, Acid Blast, Acid Rain, Hot Napalm, Napalm MIRV,                              |
+                           Hellstorm, Spark Burst.                                                                |
+__________________________________________________________________________________________________________________+
+       Sounds:                                                                                                    |
+                         - gas.wav, lightning.wav, empsmall.wav, shockwave.wav                                    |
+__________________________________________________________________________________________________________________+
+       Textures:                                                                                                  |
+			 - cloud00, gas00 and light00 explosion textures                                          |
+			 - custom weapon icons                                                                    |
+__________________________________________________________________________________________________________________+
+       ai types:                                                                                                  |
+                         - cyborg, chemist, pyro, shocker.                                                        |
+__________________________________________________________________________________________________________________+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+==================================================================================================================+
+Contributer:		Black-Rose **(Thank You)**	                                                          |
+__________________________________________________________________________________________________________________|
+       Textures:                                                                                                  |
+		- Some landscape textures from the Black-Rose Mod                                                 |
+__________________________________________________________________________________________________________________+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+==================================================================================================================+
+Contributer:            Dracon23   **(Thank You)**                                                                |
+__________________________________________________________________________________________________________________+
+        Weapons:                                                                                                  |
+		- MOAB, Napalm MIRV and Roller MIRV xml                                                           |
+__________________________________________________________________________________________________________________+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+==================================================================================================================+
+Contributer:            R@p7oR     **(Thank You)**                                                                |
+__________________________________________________________________________________________________________________+
+        Projectile Models:                                                                                        |
+		                    napalm                                                                        |
+                                                                                                                  |
+             Weapons Code:                                                                                        |
+                            machine guns                                                                          |
+__________________________________________________________________________________________________________________+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ending statement:   Thank you all for your contributions in making shockmod possible.
+
+                     Beta Testers: DeVice,Kid Khaos,willis
+                                    
+new official Shockmod Server Host 
+and mysql stats work shockmod v3.1 OS : DeVice
+                                   
+                    And a final Special Thanks goes out to Mr. Gavin Camp and the entire 
+                    Developement team for doing such a fantastic job on Scorched3d v39 =).
+			

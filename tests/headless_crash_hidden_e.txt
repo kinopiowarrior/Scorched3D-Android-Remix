@@ -1,0 +1,110 @@
+# Every weapon, Classic game, the hidden ones, part 5 of 6: accessories of the game's data that are weapons
+# and that nobody can buy or fire, set off one after another beside the target furthest off
+# ("option TestInvoke <name>": as if the player had set them off).  The log has "AdminSimAction: <name> set
+# off at ..." twice for each - the game's own side and the phone's.  Written by tests/tools/make_crash_tests.py.
+#   Acid Pod, Fleshy Pod, FactoryItems, CargoItems, CargoDrop, City Port, Gas Leak, Factory Burn, Factory, Airplane, Hornet, Tank Explosion, SuicideShrapnel, Self Destruct, Fault_Stage1, Fault_Stage2, Fault_Stage3, FissureSegment, Earthquake, Meteor1, Meteor2, Meteor3, MeteorCluster, Clouds-Red
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Acid Pod
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fleshy Pod
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke FactoryItems
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke CargoItems
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke CargoDrop
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke City Port
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Gas Leak
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Factory Burn
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Factory
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Airplane
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Hornet
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Tank Explosion
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke SuicideShrapnel
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Self Destruct
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fault_Stage1
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fault_Stage2
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fault_Stage3
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke FissureSegment
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Earthquake
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Meteor1
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Meteor2
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Meteor3
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke MeteorCluster
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Clouds-Red
++110 trya Next round
++60 shot end
++10 quit

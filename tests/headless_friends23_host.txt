@@ -1,0 +1,106 @@
+# Play with Friends with version 23's twelve weapons, the host: two phones and two easy computer players,
+# everybody for himself, one round, no twists (a round of "Big bangs" makes every blast half as big again, and
+# the checks count blasts by their sizes).  Run by scripts/run_pair23.sh, which sets
+#   S3D_TEST_MONEY=400000 (a game that starts rich enough to buy one of everything),
+#   S3D_TEST_OFFER="Laser,Heavy Shield,Parachute,Infiltrator,RPG,Roller MIRV,Roller Pit,Angry Mole,Inferno Cage,Self Destruct,Mirror Shield,Earthquake,Meteor Shower,Lightning Strike,Lightning Storm"
+#   (every shop's selection, on both phones), S3D_TEST_WIND=0, S3D_TEST_BLASTLOG=1 and a land,
+# and starts headless_friends23_join.txt about 25 s after this one.
+#
+# In a game with friends everybody aims at once and the shots of a turn fly together, and a round is over when
+# one tank is left: for all twelve to be fired both phones have to live through nine turns.  So both buy a
+# Heavy Shield and parachutes (the defences that go up by themselves when a round begins take the strongest
+# shield a tank has), and what would take a tank's life is laid short of it.
+#
+# Both phones do the same with a Laser and a Mirror Shield - a gun cannot point below level, so only the phone
+# that stands lower can reach the other with a beam, and which that is the game decides:
+#   1  a Laser at the other phone's tank ("Player(1)"), which is behind its Heavy Shield: a beam goes through
+#   2  the Mirror Shield goes up;      this phone: an Angry Mole on Fred (who has no shield to stop it)
+#   3  a Laser at the other phone's tank again: stopped at its Mirror Shield, if the first one went through
+#   4  the Heavy Shield goes up again; this phone: an Infiltrator, 14 short of the other phone's tank
+# and then this phone:
+#   5  an RPG at the other phone's tank
+#   6  an Inferno Cage, 30 short of it
+#   7, 8  the weapon that never runs out, 60 short of it
+#   9  an Earthquake
+# The other phone fires its own in the same turns, the last of them a Self Destruct in the ninth; whoever is
+# left standing beside this phone's tank after that is taken off the land ("TestKillAll 2").  What matters
+# is that the two phones saw the same game - the lines the game's things leave in the two logs ("Explosion:",
+# "Laser:", "Sentry:", "Reseat:", "Fall:", "... takes ..., ... left") have to be the same, line for line - and
+# what the Mirror Shield did (tests/tools/items23.py pair).
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Easy
++10 tapa Off
++10 tapa Rounds:1
++20 shot h_page
++10 tapa Start hosting
++10 waita BuyFirst
++20 shot h_shop
++5 option TestBuy Laser
++5 option TestBuy Heavy Shield
++5 option TestBuy Parachute
++5 option TestBuy Mirror Shield
++5 option TestBuy Infiltrator
++5 option TestBuy RPG
++5 option TestBuy Angry Mole
++5 option TestBuy Inferno Cage
++5 option TestBuy Earthquake
++20 shot h_bought
++10 tapa Play
++10 waita TurnHere
++5 option TestAim all
++10 option TestWeapon Laser
++5 option TestAim 1 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++12 shot h_laser1
++40 waita TurnOrScore
++10 option TestShield Mirror Shield
++10 option TestWeapon Angry Mole
++5 option TestAim 60 @Player(1)
++5 option TestAim 1 @Fred
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Laser
++5 option TestAim 1 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++12 shot h_laser2
++40 waita TurnOrScore
++10 option TestShield Heavy Shield
++10 option TestWeapon Infiltrator
++5 option TestAim 14 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon RPG
++5 option TestAim 1 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Inferno Cage
++5 option TestAim 30 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 60 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 60 @Player(1)
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Earthquake
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++10 option TestKillAll 2
++5 waita Play again
++20 shot h_results
++60 quit

@@ -1,0 +1,39 @@
+# The ten lands from the Toy Box mod in the list of lands (Scorched3D for Android 26): Play, Land, the list
+# rolled on to "sunken", "swamp" and "maya pyramid" (a picture of the list at each: the mod's lands with the
+# pictures that were taken of them; the list has the lands that are made anew every round first and the ones
+# of one shape after them, each by the alphabet - so Swamp comes before Maya Pyramid), that land chosen, and a
+# game of one round on it against three hard computer players as far as the first turn and a shot.  The log
+# then has "MobileGame: starting Classic: 1 round, land maya pyramid" and "Landscape: maya pyramid (...".
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Land
++20 waita land:any
++5 seeka 0 -300 12 LandList | land:sunken
++15 shot picker_1
++5 seeka 0 -300 12 LandList | land:swamp
++15 shot picker_2
++5 seeka 0 -300 12 LandList | land:maya pyramid
++10 draga 0 -150 12 LandList
++30 shot picker_3
++10 tapa land:maya pyramid
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start game
++5 tapa Mode:Standard
++5 tapa Rounds:1
++5 tapa Hard
++5 tapa 3
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++40 waita FIRE
++30 shot land
++5 option TestWeapon Baby Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++60 waita TurnOrScore
++20 shot after
++10 quit

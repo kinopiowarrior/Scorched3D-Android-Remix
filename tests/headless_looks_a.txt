@@ -1,0 +1,145 @@
+# Looks, Classic game, part 1 of 3: these weapons fired once each in target practice (run with
+# S3D_TEST_WIND=0) - the game has to load every model and texture set that their data names, and draw
+# them: smoke in their colours, blasts in their colours, rings over the land from the big ones.  A few
+# pictures are taken at the moment of a blast ("Boom").  Written by tests/tools/make_looks_tests.py.
+#   Air Strike, Baby Digger, Baby Missile, Baby Nuke, Baby Roller, Baby Sandhog, Big Shove, Bounty, Bowling Ball, Chain Lightning, Death's Head, Digger, Dirt Ball, Dirt Charge, Dirt Clod, EMP Grenade, Fireworks, Freeze Bomb, Funky Bomb, Heavy Digger, Heavy Laser
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Air Strike
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Baby Digger
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Baby Missile
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Baby Nuke
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Baby Roller
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Baby Sandhog
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Big Shove
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Bounty
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Bowling Ball
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Chain Lightning
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Death's Head
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 shot deathshead
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Digger
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Dirt Ball
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Dirt Charge
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Dirt Clod
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon EMP Grenade
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Fireworks
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Freeze Bomb
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Funky Bomb
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 shot funky
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Heavy Digger
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Heavy Laser
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeaponNumber 999
++10 shot end
++10 quit

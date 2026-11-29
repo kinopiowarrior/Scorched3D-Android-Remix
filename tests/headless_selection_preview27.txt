@@ -1,0 +1,48 @@
+# Use a fresh profile. Open and dismiss both previews, then confirm the
+# imported tank and map. The tile under the preview stays in view on cancel.
+60 waita Profile
++5 tapa Profile
++8 waita tank:Hawk
++5 tapa tank:Hawk
++5 waita PreviewCancel
++2 key 27
++5 gonea PreviewConfirm
++2 waita selected-tank:M1A1
++5 seeka 0 -240 12 ProfileList | tank:Aggravator
++5 tapa tank:Aggravator
++5 waita PreviewCancel
++5 shot tank_preview
++2 tapa PreviewCancel
++5 waita tank:Aggravator
++5 tapa tank:Aggravator
++5 tapa PreviewConfirm
++5 waita selected-tank:Aggravator
++5 tapa Done
++10 tapa Play
++15 tapa Land
++10 waita selected-land:any
++5 seeka 0 -260 12 LandList | land:Castle
++5 tapa land:Castle
++5 waita PreviewConfirm
++5 shot map_preview
++5 tapa PreviewCancel
++5 waita land:Castle
++5 tapa land:Castle
++5 tapa PreviewConfirm
++10 waita Start game
++5 tapa Land
++10 seeka 0 -260 12 LandList | selected-land:Castle
++5 key 27
++10 waita Start game
++5 tapa Back
++10 tapa Play with Friends
++10 tapa Land
++5 waita selected-land:any
++5 tapa land:any
++5 waita PreviewCancel
++5 key 27
++5 waita selected-land:any
++5 tapa land:any
++5 tapa PreviewConfirm
++10 waita Start hosting
++5 quit

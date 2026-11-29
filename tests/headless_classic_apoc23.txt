@@ -1,0 +1,44 @@
+# The six weapons of the Apocalypse mod that the classic game has since version 23, in target practice.
+#   Lightning Strike, Lightning Storm, Meteor Shower, Earthquake - they cannot be aimed: each fired once;
+#   Mirror Shield - that the game has it (what it does to a laser: headless_friends23_host.txt);
+#   Self Destruct - last, as it is the end of the tank that fires it.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Lightning Strike
++5 shot strike_0
++5 tapa FIRE
++5 gonea FIRE
++40 shot strike_1
++40 shot strike_2
++40 waita TurnOrScore
++10 option TestWeapon Lightning Storm
++5 tapa FIRE
++5 gonea FIRE
++60 shot storm_1
++80 shot storm_2
++40 waita TurnOrScore
++10 option TestWeapon Meteor Shower
++5 tapa FIRE
++5 gonea FIRE
++60 shot meteors_1
++80 shot meteors_2
++40 waita TurnOrScore
++10 option TestWeapon Earthquake
++5 tapa FIRE
++5 gonea FIRE
++50 shot quake_1
++60 shot quake_2
++60 waita TurnOrScore
++10 option TestGive Mirror Shield
++10 option TestWeapon Self Destruct
++5 tapa FIRE
++5 gonea FIRE
++15 shot destruct_1
++30 shot destruct_2
++100 waita TurnOrScore
++10 quit

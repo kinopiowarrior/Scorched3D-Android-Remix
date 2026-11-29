@@ -1,0 +1,77 @@
+# The campaign from the home screen: the map, a stop that is not open yet says why, the first stop's card,
+# the supplies (nothing to spend yet), the stop played and won (Missiles aimed by the aiming guide), the
+# result card, the next stop's card, the map again - and a chapter that is not open yet says why.
+# The log has "MobileCampaign: stop 1 won: stars ..." once.
+60 waita Campaign
++5 option TestCampaign reset
++5 tapa Campaign
++20 waita stop:1
++10 shot map
++5 tapa stop:2
++10 waita CampaignNote
++10 shot locked
++5 tapa stop:1
++20 waita Start stop
++10 shot card
++5 tapa Supplies
++20 waita SuppliesList
++10 shot supplies_empty
++5 tapa Back
++10 waita Start stop
++5 tapa Start stop
++30 waita FIRE
++15 shot begin
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignWon
++30 shot won
++5 tapa Next stop
++30 waita Start stop
++10 shot card2
++5 tapa Back
++20 waita stop:1
++10 shot map2
++5 draga 0 -260 12 CampaignList
++20 waita stop:7
++5 tapa stop:7
++10 waita CampaignNote
++10 shot chapter_locked
++10 quit

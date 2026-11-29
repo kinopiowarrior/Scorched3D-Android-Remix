@@ -1,0 +1,76 @@
+# The same pictures drawn the new way (batches) and the old way (one by one):
+# for every drawing shortcut a picture with it, one without (TestSwitch<n> 1,
+# see game/src/client/graph/TestSwitches.hpp) and one with it again, from the
+# turn's own view (a_...) and from close by (b_...).  The waves stand still
+# (TestSwitch6).  scripts/run_draw_compare.sh runs it and compares.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++300 option TestSwitch6 1
++10 shot a_water_n1
++1 option TestSwitch2 1
++1 shot a_water_old
++1 option TestSwitch2 0
++1 shot a_water_n2
++2 shot a_sky_n1
++1 option TestSwitch1 1
++1 shot a_sky_old
++1 option TestSwitch1 0
++1 shot a_sky_n2
++2 shot a_trees_n1
++1 option TestSwitch0 1
++1 shot a_trees_old
++1 option TestSwitch0 0
++1 shot a_trees_n2
++2 shot a_markers_n1
++1 option TestSwitch3 1
++1 shot a_markers_old
++1 option TestSwitch3 0
++1 shot a_markers_n2
++2 shot a_particles_n1
++1 option TestSwitch4 1
++1 shot a_particles_old
++1 option TestSwitch4 0
++1 shot a_particles_n2
++2 shot a_models_n1
++1 option TestSwitch5 1
++1 shot a_models_old
++1 option TestSwitch5 0
++1 shot a_models_n2
++3 pinch 800 360 150 420 20
++30 drag 2 800 300 800 250 25
++120 shot b_water_n1
++1 option TestSwitch2 1
++1 shot b_water_old
++1 option TestSwitch2 0
++1 shot b_water_n2
++2 shot b_sky_n1
++1 option TestSwitch1 1
++1 shot b_sky_old
++1 option TestSwitch1 0
++1 shot b_sky_n2
++2 shot b_trees_n1
++1 option TestSwitch0 1
++1 shot b_trees_old
++1 option TestSwitch0 0
++1 shot b_trees_n2
++2 shot b_markers_n1
++1 option TestSwitch3 1
++1 shot b_markers_old
++1 option TestSwitch3 0
++1 shot b_markers_n2
++2 shot b_particles_n1
++1 option TestSwitch4 1
++1 shot b_particles_old
++1 option TestSwitch4 0
++1 shot b_particles_n2
++2 shot b_models_n1
++1 option TestSwitch5 1
++1 shot b_models_old
++1 option TestSwitch5 0
++1 shot b_models_n2
++4 quit

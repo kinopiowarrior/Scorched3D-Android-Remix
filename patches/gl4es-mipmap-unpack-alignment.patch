@@ -1,0 +1,41 @@
+diff --git a/src/gl/texture.c b/src/gl/texture.c
+index c0d479a..d78ec77 100644
+--- a/src/gl/texture.c
++++ b/src/gl/texture.c
+@@ -1451,6 +1451,10 @@ void APIENTRY_GL4ES gl4es_glTexImage2D(GLenum target, GLint level, GLint interna
+                 int leveln = level, nw = width, nh = height, nww=nwidth, nhh=nheight;
+                 int pot = (nh==nhh && nw==nww);
+                 void *ndata = pixels;
++                /* generated levels are tightly packed: upload them with an
++                   unpack alignment of 1 so small levels are not over-read */
++                LOAD_GLES(glPixelStorei);
++                if(glstate->texture.unpack_align!=1) gles_glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+                 while(leveln) {
+                     if(pixels) {
+                         GLvoid *out = ndata;
+@@ -1471,6 +1475,7 @@ void APIENTRY_GL4ES gl4es_glTexImage2D(GLenum target, GLint level, GLint interna
+                 }
+                 if (ndata!=pixels)
+                     free(ndata);
++                if(glstate->texture.unpack_align!=1) gles_glPixelStorei(GL_UNPACK_ALIGNMENT, glstate->texture.unpack_align);
+             }
+             if(globals4es.automipmap==5 && !level)
+                 bound->mipmap_done = 0;
+@@ -1481,6 +1486,9 @@ void APIENTRY_GL4ES gl4es_glTexImage2D(GLenum target, GLint level, GLint interna
+                 int leveln = level, nw = nwidth, nh = nheight, nww=width, nhh=height;
+                 int pot = (nh==nhh && nw==nww);
+                 void *ndata = pixels;
++                /* see above: generated levels are tightly packed */
++                LOAD_GLES(glPixelStorei);
++                if(glstate->texture.unpack_align!=1) gles_glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+                 while(nw!=1 || nh!=1) {
+                     if(pixels) {
+                         GLvoid *out = ndata;
+@@ -1501,6 +1509,7 @@ void APIENTRY_GL4ES gl4es_glTexImage2D(GLenum target, GLint level, GLint interna
+                 }
+                 if (ndata!=pixels)
+                     free(ndata);
++                if(glstate->texture.unpack_align!=1) gles_glPixelStorei(GL_UNPACK_ALIGNMENT, glstate->texture.unpack_align);
+             }
+         /*if (bound && bound->mipmap_need && !bound->mipmap_auto && (globals4es.automipmap!=3))
+             gles_glTexParameteri( rtarget, GL_GENERATE_MIPMAP, GL_FALSE );*/

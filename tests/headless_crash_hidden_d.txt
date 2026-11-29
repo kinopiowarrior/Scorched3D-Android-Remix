@@ -1,0 +1,110 @@
+# Every weapon, Classic game, the hidden ones, part 4 of 6: accessories of the game's data that are weapons
+# and that nobody can buy or fire, set off one after another beside the target furthest off
+# ("option TestInvoke <name>": as if the player had set them off).  The log has "AdminSimAction: <name> set
+# off at ..." twice for each - the game's own side and the phone's.  Written by tests/tools/make_crash_tests.py.
+#   GivePower2000, GiveCash1000, GiveCash5000, GiveFuelCan, GiveSmallBattery, GiveBeer, GiveMedKit, GiveParachute, GiveMissile, GiveShotgun, GiveFragGrenade, GiveEMPGrenade, GiveMachineGun, GiveAcidSplash, GiveGasGrenade, HospitalItems, Hospital, Bar1Items, Bar, GasStationItems, Gas Station, Store1Items, Dollar Store, Igloo
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GivePower2000
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveCash1000
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveCash5000
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveFuelCan
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveSmallBattery
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveBeer
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveMedKit
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveParachute
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveMissile
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveShotgun
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveFragGrenade
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveEMPGrenade
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveMachineGun
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveAcidSplash
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GiveGasGrenade
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke HospitalItems
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Hospital
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Bar1Items
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Bar
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GasStationItems
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Gas Station
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Store1Items
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Dollar Store
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Igloo
++110 trya Next round
++60 shot end
++10 quit

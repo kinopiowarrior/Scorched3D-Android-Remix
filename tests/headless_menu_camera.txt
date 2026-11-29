@@ -1,0 +1,34 @@
+# The land behind the main menu after a match (Scorched3D for Android 19).  When the game is opened, the land
+# behind the menu turns round its middle.  After a match the camera used to stay looking at wherever the match
+# had ended - here: a corner the free view was slid to - and the land turned round that place, off to one side.
+# Now it glides back to the middle.
+# The log: after "Leave", "AnimatedBackdropDialog: the camera looks N from the middle of the land - brought
+# back" and then "AnimatedBackdropDialog: the camera turns round the middle of the land (X,Y)"; neither before
+# the match (the game opens over the middle).  Pictures: the menu when the game is opened, the corner in the
+# match, the menu after it.
+60 waita Play
++60 shot m0_opened
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++5 tapa VIEW
++40 waita ViewLook
++5 tapa VIEW
++10 waita ViewFree
+# slid to a corner of the land
++5 draga 420 0 20 GameView
++10 draga 420 0 20 GameView
++10 draga 0 260 20 GameView
++10 draga 0 260 20 GameView
++30 shot m1_corner
++5 tapa MENU
++15 tapa Leave game
++10 tapa Leave
++5 waita Play with Friends
++8 shot m2_menu_at_once
++120 shot m3_menu_later
++10 quit

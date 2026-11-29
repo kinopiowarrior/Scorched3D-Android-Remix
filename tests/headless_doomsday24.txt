@@ -1,0 +1,82 @@
+# The twist "Doomsday" (version 24): the Apocalypse mod's meteors and lightning over a round of the game - they
+# hurt, where the lands' own are a show.  A game against five, one round; the player marks time with the small
+# weapon, fired short.  Run with S3D_TEST_TWIST=18, S3D_TEST_BLASTLOG=1, S3D_TEST_WIND=0 and a land:
+#   a land without events of its own (hilly, data/landscapes/texdefault.xml): both are added - with
+#     S3D_TEST_SKYRATE=10, ten times as often, to see in one short round what they do when they hit;
+#   a land with meteors of its own (Moon, data/landscapes/texmoon.xml): those hurt now, lightning is added;
+#   a land with lightning of its own (ridge, data/landscapes/texstorm.xml): that hurts now, meteors are added.
+# The log has "HouseRules: doomsday over this round: meteors ..., lightning ...", "Event: <weapon>[ in place of
+# the land's <weapon>]" for every event, "Explosion: Twist Sky Meteor size 4.0 hurt 0.50 ..." for every meteor
+# and "Lightning: Twist Sky Bolt passes <name> <id>: <pieces x 25>, which takes <pieces x 10>" for everything
+# a bolt passes.
+#   tests/tools/items24.py doomsday <log> added|meteors|lightning
+# With S3D_TEST_TWIST=0 (no twist) on the same lands the events are the show they were:
+#   tests/tools/items24.py noskytwist <log>
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa 5
++5 tapa Rounds:1
++10 shot setup
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 shot round_0
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim1
++5 trya FIRE
++5 gonea FIRE
++40 shot fly1
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim2
++5 trya FIRE
++5 gonea FIRE
++40 shot fly2
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim3
++5 trya FIRE
++5 gonea FIRE
++40 shot fly3
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim4
++5 trya FIRE
++5 gonea FIRE
++40 shot fly4
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim5
++5 trya FIRE
++5 gonea FIRE
++40 shot fly5
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim6
++5 trya FIRE
++5 gonea FIRE
++40 shot fly6
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim7
++5 trya FIRE
++5 gonea FIRE
++40 shot fly7
++60 waita TurnOrScore
++5 option TestWeapon Baby Missile
++5 option TestGun 0 60 300
++30 shot aim8
++5 trya FIRE
++5 gonea FIRE
++40 shot fly8
++60 waita TurnOrScore
++10 quit

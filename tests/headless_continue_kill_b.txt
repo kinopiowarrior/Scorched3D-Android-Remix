@@ -1,0 +1,49 @@
+# The automatic save, part two with real hits (same home directory as headless_continue_a.txt): the game taken up
+# with "Continue" is played on - the player destroys tanks with real shots (the test weakens them and aims as the
+# guide would), the computer players destroy each other, the round and the game come to their scores
+60 waita Continue
++5 tapa Continue
++10 waita Play
++10 tapa Play
++30 waita FIRE
++10 option TestWeak 1
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++10 shot aim1
++5 tapa FIRE
++5 gonea FIRE
++60 shot after1
++10 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita Next round
++60 shot results
++5 tapa Next round
++10 waita Play
++10 tapa Play
++30 waita FIRE
++10 option TestWeak 1
++25 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++15 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++10 waita Play again
++90 shot final
++10 quit

@@ -1,0 +1,13 @@
+# The note of a run that ended as it should not have (run with S3D_TEST_CRASH_REPORT=<port>/tests/sample_report.txt:
+# the headless backend then says that the last run left that note).  The menu opens with the card; "Send the
+# note" hands it on (the log has "[headless] share"), "Put it away" closes it for good ("the report was put
+# away"), and the menu is there as ever.
+60 waita ReportOpen
++10 shot report
++5 tapa SendReport
++10 shot report_sent
++5 tapa CloseReport
++10 gonea ReportOpen
++5 waita Play
++10 shot menu
++5 quit

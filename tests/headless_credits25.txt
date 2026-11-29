@@ -1,0 +1,24 @@
+# The app's own number (Scorched3D for Android 25): the last part of "Credits", "This version", says "Scorched3D
+# for Android, version 25 (Scorched 3D 44.3)." - the number is ScorchedPortVersion now, and no longer read off
+# the end of the game's version, which stays "ew-m24" (DefinesScorched.hpp).  The script opens Settings, then
+# Credits, rolls the list to its end and takes a picture there.
+60 waita Play
++10 trya Settings
++20 waita Credits
++5 tapa Credits
++10 waita CreditsOpen
++20 shot credits_top
++5 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++20 draga 0 -330 12 CreditsOpen
++40 shot credits_end
++5 tapa Close
++10 gonea CreditsOpen
++10 quit

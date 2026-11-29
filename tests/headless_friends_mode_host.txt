@@ -1,0 +1,65 @@
+# Two phones, the host's choice of the way to play (Scorched3D for Android 18): the host chooses "Mode: Easy"
+# on its page - big tanks, a line along the first part of every shot's flight; the phone that joins is told
+# nothing but the game's options and plays the same way (the host's script; the other phone's is
+# headless_friends_mode_join.txt).  The host's tank is given a Spotter Drone: its line is the whole flight, the
+# other phone's stays as the game has it.  Otherwise the game of headless_friends_items15_host.txt: the new
+# things of version 15, fired by both.  The logs of both then have "HouseRules: tank size 150%: ... 3.00 across",
+# "... rules of this round: ... tank size 150 ... aim guide 1", the same "MobileSettings: size of ..." numbers,
+# and - as always - the same blasts line for line; the host's "AimAssist: aim help 1" and then "2", the other
+# phone's "1" only.  (tests/tools/mode18.py easy <host's log> <other log>)
+60 waita Play with Friends
++5 tapa Play with Friends
++30 tapa 2
++10 tapa Two teams
++10 tapa Mode:Easy
++10 shot h_page
++20 tapa Start hosting
++10 waita BuyFirst
++20 shot h_shop
++5 tapa buy:Bowling Ball
++5 tapa buy:Wind-up Mouse
++5 tapa buy:Tornado
++5 draga 0 -330 12 buy:Tornado
++20 tapa buy:Time Bomb
++5 draga 0 -330 12 buy:Time Bomb
++20 tapa buy:Freeze Bomb
++10 shot h_bought
++10 tapa Play
++10 waita TurnHere
++5 option TestSize 1
++15 shot h_turn
++5 option TestGive Spotter Drone
++20 shot h_turn_drone
++10 option TestWeapon Wind-up Mouse
++5 option TestAim 12
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Time Bomb
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Bowling Ball
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Freeze Bomb
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Tornado
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++20 shot h_after
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 option TestKillAll 1
++5 waita ResultsMenu
++20 shot h_results
++120 quit

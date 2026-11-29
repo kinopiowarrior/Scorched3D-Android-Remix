@@ -1,0 +1,58 @@
+# A hurt tank fires as far as a whole one (Scorched3D for Android 22).  Run with S3D_TEST_WIND=0 and
+#   S3D_TEST_OFFER="Lucky Charm,Insurance,Spotter Drone,Missile,Air Strike,Powder Kegs,Chain Lightning,Sinkhole,Big Shove,Magnet,Swapper,Weather Rocket"
+# (what every shop sells), as headless_gear is.  "The lucky item isn't so helpful when we don't have enough power
+# at low health to shoot anything": the original game gives a tank only as much of its power as it has of its
+# life - and a shot's reach goes by the square of its power -, and a Lucky Charm leaves its tank one life.  Since
+# version 22 health does not limit power in any game the phone starts.
+# Here a charm is bought, and the player's own Missiles, fired straight up, come down on the player's tank turn
+# after turn, as in headless_gear, until one of them would be the end: "Gear: a Lucky Charm saved player ...".
+# At the beginning of every turn the gun is asked for all its power first, and the log says what it took:
+#   "MobileGame: test: the gun at turn 360.0, barrel 45.0, power 1000.0 of 1000.0 asked - the tank has 1.0 of
+#   150.0 life"
+# - 1000 every time: with 150 life, with the 69 the first Missile leaves and with the one life the charm leaves
+# (by the original rule: 1000, 459 and 7).  The log has the rule too: "rules of this round: ... power by health
+# off".  The picture of the turn after the charm - "turn3", if the drops into the craters are what they usually
+# are - has one life at the top and the power bar full.  The blocks below fire while there is a FIRE button; the
+# third Missile is the end of the tank.
+# (The Missiles and the charm are asked for by name - "option TestBuy" - and not tapped in the shop's list: on a
+# slow build a tap came while the list was still gliding, the charm was not bought, and the run was through all
+# the same.  tests/tools/check_charm_power.py reads the log and says whether the run showed what it is for.)
+# (One round, since version 23: after the round the score stays for the blocks that are left over - see
+# headless_gear.txt.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Rounds:1
++5 tapa Start game
++30 waita BuyFirst
++10 option TestBuy Missile
++10 option TestBuy Lucky Charm
++20 tapa Play
++30 waita FIRE
++5 option TestGun 0 45 1000
++10 shot turn1
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestGun 0 45 1000
++10 shot turn2
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestGun 0 45 1000
++10 shot turn3
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++5 option TestGun 0 45 1000
++10 shot turn4
++5 option TestWeapon Missile
++5 option TestGun 0 90 300
++5 trya FIRE
++60 waita TurnOrScore
++10 shot end
++10 quit

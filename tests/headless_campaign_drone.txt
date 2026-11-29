@@ -1,0 +1,76 @@
+# The Spotter Drone among the campaign's supplies (Scorched3D for Android 18).  The campaign's stops are played
+# the standard way whatever "Play" is set to - giant tanks, nothing shown of a shot's flight - and the drone, bought
+# with prize money, shows a step more for one stop: the line to just past the top of the flight.  Run with a home
+# whose profile has setupEasy=1 ("Play" set to Easy): the campaign takes no notice.  A drone is bought ($800 of
+# $1,000), the first stop is played and won - the drone is used up by it -, then the second stop is begun.
+# The log: "MobileGame: rules of this round: campaign 1 ... tank size 300 ... aim guide 0", "AimAssist: aim help
+# 1" (the drone), "MobileCampaign: stop 1 won"; then "... campaign 2 ... tank size 300 ... aim guide 0" and
+# "AimAssist: aim help 0".
+60 waita Campaign
++5 option TestCampaign reset
++5 option TestCampaign money 1000
++5 tapa Campaign
++20 waita stop:1
++10 shot map
++5 tapa Supplies
++20 waita SuppliesList
++5 seeka 0 -200 12 SuppliesList | buy:Spotter Drone
++10 shot shelf
++5 tapa buy:Spotter Drone
++10 shot bought
++5 tapa Back
++20 waita stop:1
++5 tapa stop:1
++20 waita Start stop
++10 shot card
++5 tapa Start stop
++30 waita FIRE
++20 shot begin_drone
++10 option TestWeapon Missile
++5 option TestAim 1
++10 shot aim_drone
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 waita CampaignWon
++30 shot won
++5 tapa Map
++30 waita stop:1
++5 tapa Supplies
++20 waita SuppliesList
++5 seeka 0 -200 12 SuppliesList | buy:Spotter Drone
++10 shot shelf_after_winning
++5 tapa Back
++20 waita stop:1
++5 tapa stop:2
++20 waita Start stop
++10 shot card2
++5 tapa Start stop
++30 waita FIRE
++20 shot begin_without
++10 quit

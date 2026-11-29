@@ -1,0 +1,106 @@
+# Every weapon, Classic game, the hidden ones, part 6 of 6: accessories of the game's data that are weapons
+# and that nobody can buy or fire, set off one after another beside the target furthest off
+# ("option TestInvoke <name>": as if the player had set them off).  The log has "AdminSimAction: <name> set
+# off at ..." twice for each - the game's own side and the phone's.  Written by tests/tools/make_crash_tests.py.
+#   MeteShwrSegment, Meteor Shower, Clouds-Grey, Strike Bolt, Lightning Bolt, Lightning Strike, Storm Segment, Lightning Storm, RPG, Roller MIRV, Roller Pit, Angry Mole, Inferno Cage, Infiltrator, Twist Sky Meteor, Twist Sky Bolt, Acid Blast, Fatman, EMP Missile, Landscaper, Quicksand, Gas Grenade, Twist Death
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke MeteShwrSegment
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Meteor Shower
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Clouds-Grey
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Strike Bolt
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Lightning Bolt
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Lightning Strike
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Storm Segment
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Lightning Storm
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke RPG
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Roller MIRV
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Roller Pit
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Angry Mole
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Inferno Cage
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Infiltrator
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Sky Meteor
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Sky Bolt
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Acid Blast
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fatman
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke EMP Missile
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Landscaper
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Quicksand
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Gas Grenade
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Death
++110 trya Next round
++60 shot end
++10 quit

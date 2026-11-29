@@ -1,0 +1,60 @@
+# Match length and a land made for a crowd (Scorched3D for Android 18).  A game of ONE round: its first scores
+# are the last ("Play again", no "Next round").  Then a game of THREE rounds on the Maze - a land for four or
+# more tanks, in the list's second group - with one computer player: the list says what it is made for and does
+# not forbid it; three rounds are played (every tank destroyed each time: "option TestKillAll 1"), each on the
+# Maze.
+# The log: "MobileGame: starting Classic: 1 round, land any", then "... 3 rounds, land Maze"; "Landscape: Maze"
+# three times; "rules of this round: ... rounds 1" and "... rounds 3".
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Rounds:1
++10 shot setup_one
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++5 gonea Next round
++30 shot one_round_over
++5 tapa Menu
++10 waita Play with Friends
++5 tapa Play
++20 waita Start game
++5 tapa Land
++20 waita land:any
++5 seeka 0 -300 12 LandList | land:Maze
++10 shot picker_maze
++5 tapa land:Maze
++5 waita PreviewConfirm
++2 tapa PreviewConfirm
++20 waita Start game
++5 tapa Rounds:3
++5 tapa 1
++10 shot setup_maze
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++20 shot maze_round1
++10 option TestKillAll 1
++5 waita Next round
++20 shot scores_1
++5 tapa Next round
++10 waita Play
++10 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++5 waita Next round
++20 shot scores_2
++5 tapa Next round
++10 waita Play
++10 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++5 gonea Next round
++30 shot three_rounds_over
++10 quit

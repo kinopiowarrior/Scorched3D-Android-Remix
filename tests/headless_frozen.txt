@@ -1,0 +1,26 @@
+# Frozen: the player's own Freeze Bomb, fired straight up in a real game (run with S3D_TEST_WIND=0), comes down
+# on the player's tank.  "FreezeBlast: player N is frozen for 1", the tank stands in a block of ice, and the
+# next turn passes without it: no FIRE button, the line "Frozen - you miss this turn" in the picture
+# "frozen_turn", and the computer players' shots take only half of it.  The turn after that it has thawed
+# ("Ice: player N has thawed") and fires again.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Twists:Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestGive Freeze Bomb
++5 option TestWeapon Freeze Bomb
++5 option TestGun 0 90 300
++5 trya FIRE
++5 gonea FIRE
++2 waita Fx
++10 shot frozen
++40 waita TurnOrScore
++45 shot frozen_turn
++20 log the turn the tank is frozen for
++30 waita FIRE
++10 shot thawed
++10 quit

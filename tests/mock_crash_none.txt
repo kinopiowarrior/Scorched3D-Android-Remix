@@ -1,0 +1,4 @@
+# The reporter, 3 of 3: the start after a run that ended well (or whose note was put away) has nothing to show.
++2500 waita Play
++2500 gonea ReportOpen
++300 destroy

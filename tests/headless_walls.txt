@@ -1,0 +1,30 @@
+# A full-power shot in a round whose twist is in the walls (run with S3D_TEST_TWIST=1, bouncy walls, or =2,
+# round the world; with any other twist the walls are plain and the shot goes off at the wall).  The player
+# fires at full power, looking from the side.  The log has the spotter's word: "... It bounced off the wall." /
+# "... It flew out and came in at the other side." - or, with plain walls, "Off the map - ..." - instead of
+# advice about the power that the landing would not bear out.
+# (A shot that meets a hill before it gets to a wall is called as any other.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++10 waita FIRE
++5 tapa VIEW
++30 draga 0 -260 10 Power
+# (the barrel up a good way, over what stands in front of the tank)
++15 draga 0 0 45 BarrelUp
++20 shot w_aim
++5 tapa FIRE
++5 gonea FIRE
++10 shot w1
++15 shot w2
++15 shot w3
++15 shot w4
++15 shot w5
++15 shot w6
++20 shot w7
++10 waita TurnOrScore
++30 shot w_turn2
++10 quit

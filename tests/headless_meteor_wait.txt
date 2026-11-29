@@ -1,0 +1,17 @@
+# The twist "meteor shower" (run with S3D_TEST_TWIST=9) while the player takes a long time in the shop: the
+# shower has to hold off until somebody is on the land - the log must not have an "Explosion: Twist Meteor"
+# between "meteors over this round" and the line "leaving the shop" - and then come down through the round.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++20 shot shop1
++900 shot shop1_later
++5 log leaving the shop
++5 tapa Play
++10 waita FIRE
++20 shot round1
++600 shot round1_later
++5 log a while into the round
++10 quit

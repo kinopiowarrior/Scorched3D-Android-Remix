@@ -1,0 +1,18 @@
+# Play with Friends in a meteor shower, the other phone (see headless_friends_meteor_host.txt)
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++10 log join leaves the shop
++5 tapa Play
++10 waita TurnHere
++60 shot j_meteors
++5 waita Play
++10 log join leaves the second shop
++5 tapa Play
++10 waita TurnHere
++60 shot j_meteors2
++5 waita Play
++20 quit

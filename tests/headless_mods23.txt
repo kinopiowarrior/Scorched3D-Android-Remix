@@ -1,0 +1,119 @@
+# The six weapons after three old mods that both games have since version 23, in the classic game's target
+# practice: Infiltrator, RPG, Roller MIRV, Roller Pit, Angry Mole, Inferno Cage - each fired once.
+# Run with S3D_TEST_WIND=0 and S3D_TEST_LANDSCAPE=Pyramids,data/landscapes/texdesert.xml,1234: the player at
+# 29,181, the targets Galileo (114,177 - in plain sight, 86 away), Fred, Ted (196 away), Mozart and Jezebel.
+#   Infiltrator    14 short of Galileo: the figure, seen from near, and its six bursts
+#   RPG            straight at Galileo; then at Ted, who is further off than it flies; then steeply up:
+#                  its fuse sets it off in the air
+#   Roller MIRV    over Fred (it bursts at the top of its flight: the gun is laid with a Missile, which
+#                  flies the same arc)
+#   Roller Pit     on Ted
+#   Angry Mole     on Mozart
+#   Inferno Cage   10 short of Jezebel (it lands some 5 short, at about 192,91, and the cage rolls down to
+#                  about 169,92 in its five seconds.  The pictures are taken by the clock, not after a
+#                  'Boom': how many of them show the cage on its way and how many the fire after it
+#                  depends on how fast the machine draws)
+# (The pictures of an RPG's shot are taken by the clock, without waiting for its 'Boom': the rocket is there in
+# a second, and on a slow build the blast was over before the script looked for it.)
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Infiltrator
++5 option TestAim 14 @Galileo
++10 shot infil_aim
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++2 option TestView 200 20 26 104 178
++12 shot infil_1
++10 shot infil_2
++2 option TestView 290 12 20 102 178
++10 shot infil_3
++12 shot infil_4
++2 option TestView 20 30 40 104 178
++12 shot infil_5
++20 shot infil_6
++5 option TestView 0 0 0
++80 waita TurnOrScore
++10 option TestWeapon RPG
++5 option TestAim 1 @Galileo
++10 shot rpg_aim
++5 tapa FIRE
++5 gonea FIRE
++3 shot rpg_1
++4 shot rpg_2
++6 shot rpg_3
++40 waita TurnOrScore
++10 option TestAim 1 @Ted
++10 shot rpg_far_aim
++5 tapa FIRE
++5 gonea FIRE
++6 shot rpg_far
++40 waita TurnOrScore
++10 option TestGun 90 80 500
++5 tapa FIRE
++5 gonea FIRE
++6 shot rpg_up
++40 waita TurnOrScore
++10 option TestWeapon Missile
++5 option TestAim 1 @Fred
++5 option TestWeapon Roller MIRV
++10 shot rmirv_aim
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 option TestView 200 35 70 135 17
++10 shot rmirv_1
++20 shot rmirv_2
++30 shot rmirv_3
++5 option TestView 0 0 0
++60 waita TurnOrScore
++10 option TestWeapon Roller Pit
++5 option TestAim 1 @Ted
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 option TestView 200 70 55 214 118
++10 shot rpit_1
++15 shot rpit_2
++20 shot rpit_3
++30 shot rpit_4
++5 option TestView 0 0 0
++60 waita TurnOrScore
++10 option TestWeapon Angry Mole
++5 option TestAim 1 @Mozart
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 option TestView 200 30 45 222 168
++4 shot mole_1
++14 shot mole_2
++30 shot mole_3
++30 shot mole_4
++30 shot mole_5
++30 shot mole_6
++40 shot mole_7
++5 option TestView 0 0 0
++60 waita TurnOrScore
++10 option TestWeapon Inferno Cage
++5 option TestAim 10 @Jezebel
++5 tapa FIRE
++5 gonea FIRE
++2 option TestView 200 35 50 181 91
++130 shot cage_1
++20 shot cage_2
++20 shot cage_3
++20 shot cage_4
++20 shot cage_5
++20 shot cage_6
++20 shot cage_7
++25 shot cage_8
++30 shot cage_9
++5 option TestView 0 0 0
++80 waita TurnOrScore
++10 shot after
++10 quit

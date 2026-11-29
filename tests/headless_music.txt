@@ -1,0 +1,24 @@
+# The music through two slow turns: the log says which piece the game asks for and when ("Music: mix3_loop1.ogg
+# (state 7, hold 12.0)" as the shots fly; the aiming piece comes back once the hold has run out, some seconds
+# into the next turn).  The tests have no sound: this is the timing only.
+60 waita Play
++5 tapa Play
++20 waita Start game
+# (no twist: the round is to be as plain as the script takes it to be)
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++5 log turn 1 begins
++320 log firing
++5 tapa FIRE
++5 gonea FIRE
++30 waita TurnOrScore
++5 log turn 2 begins
++320 log firing again
++5 tapa FIRE
++5 gonea FIRE
++30 waita TurnOrScore
++5 log turn 3 begins
++100 quit

@@ -1,0 +1,29 @@
+# The posts round the arena drawn together (version 21) and one by one ("option TestSwitch5 1"): the same picture?
+# From close by a post on the south edge, from a corner, and the whole land.  The waves stand still (TestSwitch6).
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++100 option TestSwitch6 1
++2 option TestView 200 25 18 128 0
++40 shot post_n1
++1 option TestSwitch5 1
++1 shot post_old
++1 option TestSwitch5 0
++1 shot post_n2
++2 option TestView 225 30 60 0 0
++40 shot corner_n1
++1 option TestSwitch5 1
++1 shot corner_old
++1 option TestSwitch5 0
++1 shot corner_n2
++2 option TestView 200 48 -1
++40 shot whole_n1
++1 option TestSwitch5 1
++1 shot whole_old
++1 option TestSwitch5 0
++1 shot whole_n2
++4 quit

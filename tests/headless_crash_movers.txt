@@ -1,0 +1,71 @@
+# Every weapon, Classic game: the ones that move the player's own tank (the looks tests leave them out).
+# Fired: Teleport, Teleport Position.  Sent somewhere with a tap on the land: Fuel, Rocket Fuel.
+# Run with S3D_TEST_WIND=0 S3D_TEST_BLASTLOG=1: the log then has "Shot: Player fires <name>" for each of
+# them, "Movement: Player sets off at ... for ..." and "... stops at ..." for each that is sent somewhere
+# with a tap, and the gun's own little blast ("Explosion: WeaponMuzzle ... at") says where the tank
+# stands - it has to be somewhere else after each of these.
+# Written by tests/tools/make_crash_tests.py.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Teleport
++5 option TestAim far 12
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 shot teleport
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Teleport Position
++5 option TestAim far 12
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 shot teleportposition
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Fuel
++10 waita LandAhead
++5 tapa LandAhead
++40 waita TurnOrScore
++30 waita FIRE
++10 shot fuel
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 option TestWeapon Rocket Fuel
++10 waita LandAhead
++5 tapa LandAhead
++40 waita TurnOrScore
++30 waita FIRE
++10 shot rocketfuel
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++30 waita FIRE
++10 quit

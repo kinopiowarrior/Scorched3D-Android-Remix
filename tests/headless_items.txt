@@ -1,0 +1,85 @@
+# Version 14's weapons and tricks in target practice (run with S3D_TEST_WIND=0), one after the other at a
+# target the guide aims at.  What the log has to have (scripts-v14/items14.py checks it):
+#   Air Strike      the marker's puff, then six "Explosion: Air Strike size 5.0" in a row six apart
+#   Powder Kegs     nothing at first - the Baby Missile after it sets them off: "Explosion: Powder Keg Blast"
+#   Chain Lightning "ChainBolt: jump 1 to player ... takes 44.0" (and less at every further jump)
+#   Sinkhole        five "Explosion: Sinkhole size 4.0 hurt 0.00", each deeper than the last
+#   Big Shove       "TankShove: Big Shove moves player ..." away from the point
+#   Magnet          aimed to land 30 short of the tank ("option TestAim 30" - it pulls a tank to five times its
+#                   scale short of the point: fifteen for the giants of a standard game): "TankShove: Magnet moves player ..."
+#                   and that tank ends fifteen from the point
+#   Swapper         "TankSwap: player A now at ..., player B at ..." - each where the other was
+#   Weather Rocket  twice: "WeatherChange: the wind is N now" (N from 3 to 5), then "... is 0 now"
+# Nothing here may hurt the player: the targets never fire, and the player's own things are aimed at them.
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 5
++5 tapa Start game
++30 waita FIRE
++10 option TestWeapon Air Strike
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++12 waita Boom
++1 shot airstrike
++40 waita TurnOrScore
++10 option TestWeapon Powder Kegs
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Boom
++2 shot kegs_blow
++40 waita TurnOrScore
++10 option TestWeapon Chain Lightning
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++2 shot chain
++40 waita TurnOrScore
++10 option TestWeapon Sinkhole
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Big Shove
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++2 shot shove
++40 waita TurnOrScore
++10 option TestWeapon Magnet
++5 option TestAim 30
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Swapper
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++2 shot swap
++40 waita TurnOrScore
++10 option TestWeapon Weather Rocket
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++2 waita Fx
++2 shot weather
++40 waita TurnOrScore
++10 option TestWeapon Weather Rocket
++5 option TestAim 1
++5 tapa FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 shot end
++10 quit

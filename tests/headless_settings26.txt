@@ -1,0 +1,10 @@
+# The settings' Display tab without the row "Idle frame rate" (Scorched3D for Android 26: there is no idle rate
+# any more), and the row "Frame rate" with what is left to say of it.  The picture "display" is the tab.
+60 waita Settings
++5 tapa Settings
++30 seeka 0 -120 12 toggle:Follow shots | toggle:Small map
++5 draga 0 -400 20 toggle:Small map
++30 tapa toggle:All settings
++30 tapa tab:Display
++30 shot display
++10 quit

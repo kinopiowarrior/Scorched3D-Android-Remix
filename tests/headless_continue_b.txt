@@ -1,0 +1,27 @@
+# The automatic save, part two (same home directory): "Continue" on the menu takes the game up in the round it was left in
+60 waita Continue
++30 shot home_continue
++5 tapa Continue
+# (the round begins again where it began: in the shop)
++10 waita Play
++30 shot continued_shop
++5 tapa Play
++10 waita FIRE
++60 shot continued
++10 tapa FIRE
++5 gonea FIRE
++30 option TestKillAll 1
++5 waita Next round
++30 shot continued_results
++5 tapa Next round
++10 waita Play
++10 tapa Play
++10 waita FIRE
++10 option TestKillAll 1
++5 waita Play again
++60 shot continued_final
++5 tapa Menu
++5 waita Play with Friends
++30 shot home_after
++5 gonea Continue
++10 quit

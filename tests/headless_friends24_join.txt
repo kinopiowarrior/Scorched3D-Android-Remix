@@ -1,0 +1,45 @@
+# The phone that joins the game of headless_friends24_host.txt (version 24's two twists with two phones): it
+# marks time for two turns, destroys Ted and then Fred when the host has weakened the computer's tanks, and
+# marks time again until the host ends the round.  See there.
+60 waita Play with Friends
++5 tapa Play with Friends
++20 tapa Join a game
++30 waita JoinGame
++5 tapa JoinGame
++10 waita BuyFirst
++20 shot j_shop
++10 tapa Play
++10 waita TurnHere
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++25 shot j_weak
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player
++5 option TestAim 1 @Ted
++5 trya FIRE
++5 gonea FIRE
++30 shot j_kill1
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player
++5 option TestAim 1 @Fred
++5 trya FIRE
++5 gonea FIRE
++30 shot j_kill2
++40 waita TurnOrScore
++10 option TestWeapon Baby Missile
++5 option TestAim 20 @Player
++5 trya FIRE
++5 gonea FIRE
++40 waita TurnOrScore
++40 waita Leave
++20 shot j_results
++60 quit

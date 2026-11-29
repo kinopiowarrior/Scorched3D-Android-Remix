@@ -1,0 +1,110 @@
+# Every weapon, Classic game, the hidden ones, part 1 of 6: accessories of the game's data that are weapons
+# and that nobody can buy or fire, set off one after another beside the target furthest off
+# ("option TestInvoke <name>": as if the player had set them off).  The log has "AdminSimAction: <name> set
+# off at ..." twice for each - the game's own side and the phone's.  Written by tests/tools/make_crash_tests.py.
+#   WeaponMuzzle, DriveOverDestroy, Lightning, Meteor, WeaponDeathAnimation, Fire At Tank, Bomb At Tank, TreeExplode, TestPowerUpWeapon, TestPowerUp, Test Script, Test Puncture, Test Leap Frog, Teleport Test, Team Action Test, Type Action Test, GroupWin, TestWeaponPosition, TestNumberParser, BoidsLaser, Twist Meteor, Powder Keg Blast, Shotgun Pellet, Shotgun Spread
+60 waita Play
++5 tapa Play
++20 waita Start game
++5 tapa Targets
++5 tapa 7
++5 tapa Start game
++30 waita FIRE
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke WeaponMuzzle
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke DriveOverDestroy
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Lightning
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Meteor
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke WeaponDeathAnimation
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Fire At Tank
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Bomb At Tank
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke TreeExplode
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke TestPowerUpWeapon
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke TestPowerUp
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Test Script
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Test Puncture
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Test Leap Frog
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Teleport Test
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Team Action Test
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Type Action Test
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke GroupWin
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke TestWeaponPosition
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke TestNumberParser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke BoidsLaser
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Twist Meteor
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Powder Keg Blast
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Shotgun Pellet
++110 trya Next round
++5 trya Next round
++5 waita FIRE
++5 option TestInvoke Shotgun Spread
++110 trya Next round
++60 shot end
++10 quit

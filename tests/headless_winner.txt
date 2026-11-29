@@ -1,0 +1,18 @@
+# The winners over the score table: each one's tank, turning, with its name under it.  The whole model is inside
+# its place whatever its shape - nothing of it is cut: it is made as big as fits, by how far its furthest corner is
+# from the axis it turns about and how tall it is.  Run with S3D_TEST_WINNERS="name,name[,name]" to see any of the
+# game's models there (the tall ones, the long ones), upright and on the side.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa Off
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++10 option TestKillAll 1
++10 waita Next round
++30 shot winners
++15 shot winners_turned
++15 shot winners_turned_more
++10 quit

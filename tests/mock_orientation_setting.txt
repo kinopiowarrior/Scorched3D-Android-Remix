@@ -1,0 +1,26 @@
+# second start, landscape with the camera hole on the left; the system does
+# not report onNativeWindowResized (the other signals must do): the screen
+# orientation setting (Settings) turns the screen, the system follows the
+# request, and the row that was tapped stays in view
+100 shot menu
++500 waita Settings
++300 tapa Settings
++1500 waita Battery
++300 draga 0 -700 20 toggle:Slow motion
++2000 waita Portrait
++500 shot settings_land
++300 tapa Portrait
++800 expect_orientation 7
++300 follow_orientation
++1500 expect_size 900 2000
++1000 waita Landscape
++500 shot settings_portrait
++300 tapa Landscape
++800 expect_orientation 6
++300 follow_orientation
++1500 expect_size 2000 900
++1000 waita Auto
++500 shot settings_land2
++300 tapa Auto
++800 expect_orientation 13
++500 shot auto

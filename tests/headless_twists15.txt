@@ -1,0 +1,35 @@
+# One of version 15's twists, forced with S3D_TEST_TWIST=<n> (11 Musical chairs, 12 Thunderstorm, 13 Heavy shells,
+# 14 Twisters, 15 Supply drop, 16 Most wanted, 17 Sudden death): three turns of a game against the phone, with the
+# chip at the top of the screen tapped for what the twist means.  What each has to leave in the log is in
+# tests/tools/items15.py.
+60 waita Play
++5 tapa Play
++10 waita Start game
++5 tapa On
++5 tapa Start game
++30 waita BuyFirst
++10 tapa Play
++30 waita FIRE
++5 waita Twist
++5 tapa Twist
++15 shot twist_explained
++25 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++30 shot turn1
++40 waita TurnOrScore
++30 waita FIRE
++5 shot turn2_begins
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++30 shot turn2
++40 waita TurnOrScore
++30 waita FIRE
++5 shot turn3_begins
++5 option TestAim far
++5 tapa FIRE
++5 gonea FIRE
++30 shot turn3
++40 waita TurnOrScore
++10 quit

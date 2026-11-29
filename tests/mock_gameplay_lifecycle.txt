@@ -1,0 +1,54 @@
+# second start (data already extracted): the menu, a game set up, its first
+# shop and a turn, the window resized, the app in the background (the game is
+# saved), BACK, leaving the game and the app
+100 shot menu
++500 waita Play
++300 tapa Play
++800 waita Start game
++1500 shot setup
++300 tapa Start game
++3000 waita BuyFirst
++2500 shot shop
++300 tapa BuyFirst
++800 tapa Play
++2000 waita FIRE
++3000 shot game1
++300 draga 300 0 20 GameView
++800 tapa FIRE
++800 gonea FIRE
++3000 shot fired
++500 waita FIRE
+# the window shrinks (an inset appears): touches must follow the new size
++500 resize 2340 1080
++2500 shot resized
++300 tapa VIEW
++2500 shot view_after_resize
++300 tapa VIEW
++300 tapa VIEW
++800 resize 2400 1080
+# home button and back
++1500 background
++2500 expect_still
++0 foreground
++2500 shot resumed
+# BACK opens the game's menu, BACK again closes it
++500 key 4
++500 waita Resume
++1500 shot back_menu
++300 key 4
++500 gonea Resume
++1500 shot back_closed
++300 key 24
+# the menu button, Leave game: back at the main menu with the game to
+# continue; BACK there asks, and quits
++500 tapa MENU
++1000 tapa Leave game
++1500 shot leave_confirm
++300 tapa Leave
++1500 waita Continue
++1500 shot menu_again
++300 key 4
++500 waita Quit
++1500 shot quit_confirm
++300 tapa Quit
++6000 shot after_quit

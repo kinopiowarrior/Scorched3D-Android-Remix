@@ -1,7 +1,8 @@
-# The music through two slow turns: the log says which piece the game asks for and when ("Music: mix3_loop1.ogg
+# The Reordered music through two slow turns: the log says which piece the game asks for and when ("Music: mix3_loop1.ogg
 # (state 7, hold 12.0)" as the shots fly; the aiming piece comes back once the hold has run out, some seconds
 # into the next turn).  The tests have no sound: this is the timing only.
 60 waita Play
++1 option MusicPlaybackStyle 1
 +5 tapa Play
 +20 waita Start game
 # (no twist: the round is to be as plain as the script takes it to be)

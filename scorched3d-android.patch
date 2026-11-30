@@ -1868604,7 +1868604,7 @@ index 5757084..c63b93b 100644
  protected:
  	Model* model_;
 diff --git a/src/client/graph/OptionsDisplay.cpp b/src/client/graph/OptionsDisplay.cpp
-index 776d0b3..60cfb24 100644
+index 776d0b3..7d3eda1 100644
 --- a/src/client/graph/OptionsDisplay.cpp
 +++ b/src/client/graph/OptionsDisplay.cpp
 @@ -284,6 +284,19 @@ OptionsDisplay::OptionsDisplay() :
@@ -1868627,7 +1868627,16 @@ index 776d0b3..60cfb24 100644
  	noFog_(
  		options_,
  		"NoFog",
-@@ -778,7 +791,7 @@ OptionsDisplay::OptionsDisplay() :
+@@ -439,6 +452,8 @@ OptionsDisplay::OptionsDisplay() :
+ 		"Do not play any music.",
+ 		RWAccess, false
+ 	),
++	musicPlaybackStyle_(options_, "MusicPlaybackStyle",
++		"Music playback style: Original (0) or Reordered (1).", RWAccess, 0, 0, 1, 1),
+ 	soundVolume_(
+ 		options_,
+ 		"SoundVolume",
+@@ -778,7 +793,7 @@ OptionsDisplay::OptionsDisplay() :
  	tankDetail_(
  		options_,
  		"TankDetail",
@@ -1868637,10 +1868646,19 @@ index 776d0b3..60cfb24 100644
  	),
  	effectsDetail_(
 diff --git a/src/client/graph/OptionsDisplay.hpp b/src/client/graph/OptionsDisplay.hpp
-index 7e0deaa..4d772b3 100644
+index 7e0deaa..aa0e1cf 100644
 --- a/src/client/graph/OptionsDisplay.hpp
 +++ b/src/client/graph/OptionsDisplay.hpp
-@@ -390,6 +390,10 @@ public:
+@@ -193,6 +193,8 @@ public:
+ 	bool               getNoSound()      { return noSound_; }
+ 	OptionEntryBool&   getNoSoundEntry() { return noSound_; }
+ 
++	OptionEntryInt& getMusicPlaybackStyleEntry() { return musicPlaybackStyle_; }
++	bool usesReorderedMusic() { return musicPlaybackStyle_.getValue() == 1; }
+ 	bool               getNoMusic()      { return noMusic_; }
+ 	OptionEntryBool&   getNoMusicEntry() { return noMusic_; }
+ 
+@@ -390,6 +392,10 @@ public:
  
  	int                getFramesPerSecondLimit()      { return framesPerSecondLimit_; }
  	OptionEntryInt&    getFramesPerSecondLimitEntry() { return framesPerSecondLimit_; }
@@ -1868651,7 +1868669,7 @@ index 7e0deaa..4d772b3 100644
  
  	int                getLandDetailError()      { return landDetialError_; }
  	OptionEntryInt&    getLandDetailErrorEntry() { return landDetialError_; }
-@@ -471,6 +475,8 @@ protected:
+@@ -471,6 +477,8 @@ protected:
  
  	// BEGIN OpenGL
  	OptionEntryInt  framesPerSecondLimit_;
@@ -1868660,6 +1868678,14 @@ index 7e0deaa..4d772b3 100644
  	OptionEntryBool noFog_;
  	OptionEntryBool detailTexture_;
  	OptionEntryBool noGLTexSubImage_;
+@@ -499,6 +507,7 @@ protected:
+ 	OptionEntryBool       noChannelTextSound_;
+ 	OptionEntryBool       noSound_;
+ 	OptionEntryBool       noMusic_;
++	OptionEntryBoundedInt musicPlaybackStyle_;
+ 	OptionEntryBoundedInt soundVolume_;
+ 	OptionEntryBoundedInt ambientSoundVolume_;
+ 	OptionEntryBoundedInt musicVolume_;
 diff --git a/src/client/graph/ParticleEngine.cpp b/src/client/graph/ParticleEngine.cpp
 index 88b8d8f..bc40cf1 100644
 --- a/src/client/graph/ParticleEngine.cpp
@@ -1870584,7 +1870610,7 @@ index df9124f..285e5d6 100644
  
  	landShader_->use_fixed();
 diff --git a/src/client/landscape/LandscapeMusicManager.cpp b/src/client/landscape/LandscapeMusicManager.cpp
-index b894d87..a0d0037 100644
+index b894d87..f3ca589 100644
 --- a/src/client/landscape/LandscapeMusicManager.cpp
 +++ b/src/client/landscape/LandscapeMusicManager.cpp
 @@ -28,6 +28,11 @@
@@ -1870609,7 +1870635,7 @@ index b894d87..a0d0037 100644
  {
  	addMusics();
  }
-@@ -184,6 +190,49 @@ void LandscapeMusicManager::simulate(const unsigned state, float simTime)
+@@ -184,6 +190,51 @@ void LandscapeMusicManager::simulate(const unsigned state, float simTime)
  		break;
  	}
  
@@ -1870623,15 +1870649,17 @@ index b894d87..a0d0037 100644
 +	// seconds from the first shot, and five after the last has landed),
 +	// and both pieces keep their place while the other one is heard:
 +	// through a round they are listened to, not sampled.
-+	bool roundMusic = playState == LandscapeMusicType::StatePlaying || playState == LandscapeMusicType::StateWait;
-+	if (playState == LandscapeMusicType::StateWait)
++	const bool reordered = OptionsDisplay::instance()->usesReorderedMusic();
++	const bool roundMusic = reordered && (playState == LandscapeMusicType::StatePlaying ||
++		playState == LandscapeMusicType::StateWait);
++	if (roundMusic && playState == LandscapeMusicType::StateWait)
 +	{
 +		if (lastPlayState_ != int(LandscapeMusicType::StateWait) && waitHold_ <= 0.0f) waitHold_ = 12.0f;
 +		lastPlayState_ = int(LandscapeMusicType::StateWait);
 +		waitHold_ -= simTime;
 +		if (waitHold_ < 5.0f) waitHold_ = 5.0f;
 +	}
-+	else if (playState == LandscapeMusicType::StatePlaying)
++	else if (roundMusic && playState == LandscapeMusicType::StatePlaying)
 +	{
 +		lastPlayState_ = int(LandscapeMusicType::StatePlaying);
 +		if (waitHold_ > 0.0f)
@@ -1870659,7 +1870687,7 @@ index b894d87..a0d0037 100644
  	// Find which music entry we should be playing in this state
  	MusicStateEntry* wantedEntry = nullptr;
  	if (!OptionsDisplay::instance()->getNoMusic() &&
-@@ -197,6 +246,26 @@ void LandscapeMusicManager::simulate(const unsigned state, float simTime)
+@@ -197,6 +248,26 @@ void LandscapeMusicManager::simulate(const unsigned state, float simTime)
  		}
  	}
  
@@ -1870686,7 +1870714,7 @@ index b894d87..a0d0037 100644
  	// Find if we are currently playing this music
  	bool found = false;
  	std::list<MusicPlayingEntry *> remove;
-@@ -221,10 +290,35 @@ void LandscapeMusicManager::simulate(const unsigned state, float simTime)
+@@ -221,10 +292,35 @@ void LandscapeMusicManager::simulate(const unsigned state, float simTime)
  			wantedGain = 0;
  			if (playingEntry->currentGain == 0)
  			{
@@ -1884011,7 +1884039,7 @@ index 0000000..f69b198
 +#endif
 diff --git a/src/client/touch/MobileSettings.cpp b/src/client/touch/MobileSettings.cpp
 new file mode 100644
-index 0000000..f611646
+index 0000000..64f1abc
 --- /dev/null
 +++ b/src/client/touch/MobileSettings.cpp
 @@ -0,0 +1,892 @@
@@ -1884096,7 +1884124,7 @@ index 0000000..f611646
 +		&o->getFrameTimerEntry(),
 +		&o->getFocusPauseEntry(), &o->getInvertElevationEntry(), &o->getInvertMouseEntry(),
 +		&o->getStorePlayerCameraEntry(), &o->getToolTipTimeEntry(), &o->getDepthBufferBitsEntry(),
-+		&o->getNoSoundEntry(), &o->getNoMusicEntry(), &o->getSoundChannelsEntry(),
++		&o->getNoSoundEntry(), &o->getNoMusicEntry(), &o->getMusicPlaybackStyleEntry(), &o->getSoundChannelsEntry(),
 +		&o->getNoCountDownSoundEntry(), &o->getNoChannelTextSoundEntry(), &o->getHostDescriptionEntry(),
 +		&o->getValidateServerIpEntry(), &o->getClientLogToFileEntry(), &o->getShowContextHelpEntry(),
 +		&o->getShowContextInfoEntry(), &o->getAccessorySortKeyEntry(), &o->getBuyTabEntry() };
@@ -1885000,10 +1885028,10 @@ index 0000000..9f6dc56
 +#endif
 diff --git a/src/client/touch/MobileSettingsDialog.cpp b/src/client/touch/MobileSettingsDialog.cpp
 new file mode 100644
-index 0000000..11a6a39
+index 0000000..64a2995
 --- /dev/null
 +++ b/src/client/touch/MobileSettingsDialog.cpp
-@@ -0,0 +1,1510 @@
+@@ -0,0 +1,1515 @@
 +////////////////////////////////////////////////////////////////////////////////
 +//    Scorched3D (c) 2000-2011 / Android port additions
 +//
@@ -1885172,6 +1885200,9 @@ index 0000000..11a6a39
 +void MobileSettingsDialog::buildTabs()
 +{
 +	OptionsDisplay *o = OptionsDisplay::instance();
++	static const int musicStyles[] = { 0, 1 };
++	const Row musicStyle = choice("Music playback style", nullptr, o->getMusicPlaybackStyleEntry(),
++		"Original|Reordered", musicStyles, 2);
 +	static const int lowMedHigh[] = { 0, 1, 2 };
 +
 +	// What most players ever want to change, on one page: three kinds of
@@ -1885231,6 +1885262,7 @@ index 0000000..11a6a39
 +			volume.special = SpecialSoundVolume;
 +			tab.rows.push_back(volume);
 +			tab.rows.push_back(toggle("Music", nullptr, o->getNoMusicEntry(), true));
++			tab.rows.push_back(musicStyle);
 +		}
 +		{
 +			Row row = makeRow(KindChoice, "Screen orientation",
@@ -1885432,6 +1885464,7 @@ index 0000000..11a6a39
 +		tab.rows.push_back(slider("Ambient volume", "Wind, water and birds.",
 +			o->getAmbientSoundVolumeEntry(), 0, 128, false, true));
 +		tab.rows.push_back(toggle("Music", nullptr, o->getNoMusicEntry(), true));
++		tab.rows.push_back(musicStyle);
 +		tab.rows.push_back(toggle("Sound", "All sound.", o->getNoSoundEntry(), true, ApplyRestart));
 +		static const int channels[] = { 4, 8, 16, 32 };
 +		tab.rows.push_back(choice("Sound channels", "Sounds that can play at once.",
@@ -1896958,7 +1896991,7 @@ index f626567..b6b8f12 100644
  			false,
  			false
 diff --git a/src/common/common/DefinesScorched.hpp b/src/common/common/DefinesScorched.hpp
-index ba91420..b49c4e8 100644
+index ba91420..9bf9de2 100644
 --- a/src/common/common/DefinesScorched.hpp
 +++ b/src/common/common/DefinesScorched.hpp
 @@ -35,6 +35,28 @@ namespace S3D
@@ -1896985,7 +1897018,7 @@ index ba91420..b49c4e8 100644
 +	// (Plain characters and not a string like its neighbours: this file is
 +	// read into every one of the game's sources, and a string here is one
 +	// more thing for each of them to build as the game starts.)
-+	const char *const ScorchedPortVersion = "30";
++	const char *const ScorchedPortVersion = "31";
 +
  	#ifdef __DATE__
  	const std::string ScorchedBuildTime = __DATE__;

@@ -6,8 +6,8 @@ set -euo pipefail
 PORT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=${WORK:-$HOME/work}
 OUT=${1:?usage: make_dist.sh <outdir>}
-VERSION_NAME=${VERSION_NAME:-44.3-mobile.30}
-VERSION_CODE=${VERSION_CODE:-30}
+VERSION_NAME=${VERSION_NAME:-44.3-mobile.31}
+VERSION_CODE=${VERSION_CODE:-31}
 LIB=$WORK/build-android-arm64/game/libscorched3d.so
 if [ -n "${ANDROID_NDK:-}" ]; then
   SYSROOT_LIBS=${SYSROOT_LIBS:-$ANDROID_NDK/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/24}

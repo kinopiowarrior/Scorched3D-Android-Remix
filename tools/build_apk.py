@@ -201,8 +201,8 @@ def main():
     ap.add_argument("--keydir", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--icons", help="directory from make_icons.py (generated when omitted)")
-    ap.add_argument("--version-code", type=int, default=30)
-    ap.add_argument("--version-name", default="44.3-mobile.30")
+    ap.add_argument("--version-code", type=int, default=31)
+    ap.add_argument("--version-name", default="44.3-mobile.31")
     ap.add_argument("--removed", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "removed_files.txt"),
                     help="list of asset paths earlier versions had and this one has not")
     args = ap.parse_args()

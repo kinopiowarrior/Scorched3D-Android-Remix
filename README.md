@@ -6,18 +6,19 @@ An unofficial, native Android remix of Scorched3D 44.3. Aim your turret, set you
 
 [Download the latest Android APK](https://github.com/kinopiowarrior/Scorched3D-Android-Remix/releases/latest) · [Build instructions and version history](PORT-NOTES.md#building)
 
-## Screenshots
+## Gameplay screenshots
 
-| Castle | Terraces | Alcatraz |
-| --- | --- | --- |
-| [![Castle surrounded by water](docs/images/castle.jpg)](docs/images/castle.jpg) | [![Red rock terrain on Terraces](docs/images/terraces.jpg)](docs/images/terraces.jpg) | [![Alcatraz Island in the fog](docs/images/alcatraz.jpg)](docs/images/alcatraz.jpg) |
+**Lining up a missile on Terraces**
 
-<details>
-<summary>Android map picker in portrait</summary>
+![A tank aims across Terraces with turret angle, barrel elevation and power controls visible](docs/images/aiming.webp)
 
-<a href="docs/images/map-picker.webp"><img src="docs/images/map-picker.webp" alt="The Land menu on Android with terrain thumbnails and Steppes selected" width="300"></a>
+**Firing the Volcano on Steppes**
 
-</details>
+![A Volcano projectile leaves a bright trail above the tanks on Steppes](docs/images/volcano-shot.webp)
+
+**A Nuke hits its target**
+
+![A Nuke explodes around a tank, with damage numbers visible inside the blast](docs/images/nuke-impact.webp)
 
 ## How it plays
 

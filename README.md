@@ -1,8 +1,23 @@
 # Scorched3D Android Remix
 
+<img src="docs/images/scorched3d-logo.png" alt="Scorched3D title-screen logo" width="480">
+
 An unofficial, native Android remix of Scorched3D 44.3. Aim your turret, set your power, and trade shots across destructible terrain. This edition brings nearby multiplayer, new round rules, and short single-player challenges together with maps, weapons, and tank models from six community modpacks.
 
 [Download the latest Android APK](https://github.com/kinopiowarrior/Scorched3D-Android-Remix/releases/latest) · [Build instructions and version history](PORT-NOTES.md#building)
+
+## Screenshots
+
+| Castle | Terraces | Alcatraz |
+| --- | --- | --- |
+| [![Castle surrounded by water](docs/images/castle.jpg)](docs/images/castle.jpg) | [![Red rock terrain on Terraces](docs/images/terraces.jpg)](docs/images/terraces.jpg) | [![Alcatraz Island in the fog](docs/images/alcatraz.jpg)](docs/images/alcatraz.jpg) |
+
+<details>
+<summary>Android map picker in portrait</summary>
+
+<a href="docs/images/map-picker.webp"><img src="docs/images/map-picker.webp" alt="The Land menu on Android with terrain thumbnails and Steppes selected" width="300"></a>
+
+</details>
 
 ## How it plays
 
